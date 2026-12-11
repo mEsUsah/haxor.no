@@ -39,6 +39,7 @@ fieldLayouts:
 fs: iconsAndBadges
 handle: iconsAndBadges
 name: 'Icons and Badges'
+propagationMethod: all
 sortOrder: 4
 subpath: ''
 titleTranslationKeyFormat: null

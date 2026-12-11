@@ -64,6 +64,7 @@ fieldLayouts:
 fs: thumbnails
 handle: thumbnails
 name: Thumbnails
+propagationMethod: all
 sortOrder: 3
 subpath: ''
 titleTranslationKeyFormat: null
