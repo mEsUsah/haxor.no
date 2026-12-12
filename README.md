@@ -49,7 +49,7 @@ After=network.target mysql.service
 [Service]
 User=www-data
 WorkingDirectory=/var/www/www.haxor.no
-ExecStart=/usr/bin/php8.2 craft queue/listen --verbose
+ExecStart=/usr/bin/php8.4 craft queue/listen --verbose
 Restart=always
 RestartSec=5
 

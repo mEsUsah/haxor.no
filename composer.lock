@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "cf049732884d52d2c7d4533bf8057662",
+    "content-hash": "c46e630e8a5a99c35a72cf92094bea15",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -11283,15 +11283,15 @@
     "aliases": [],
     "minimum-stability": "dev",
     "stability-flags": {
-        "mesusah/craft-tryhackme": 20,
-        "mesusah/craft-ai-search": 20
+        "mesusah/craft-ai-search": 20,
+        "mesusah/craft-tryhackme": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,
-    "platform": [],
-    "platform-dev": [],
+    "platform": {},
+    "platform-dev": {},
     "platform-overrides": {
-        "php": "8.2"
+        "php": "8.4"
     },
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.11.0"
 }
