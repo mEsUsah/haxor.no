@@ -83,6 +83,16 @@
  * Use them with e.g. bg-(image:--subject-icon) bg-(size:--subject-icon-size).
  */
 @layer components {
+    /* CTF difficulty, set with data-difficulty="<level>" */
+    [data-difficulty] {
+        --difficulty-color: #000;
+    }
+    [data-difficulty="veryeasy"] { --difficulty-color: var(--color-accent); }
+    [data-difficulty="easy"] { --difficulty-color: var(--color-success); }
+    [data-difficulty="medium"] { --difficulty-color: var(--color-warning); }
+    [data-difficulty="hard"] { --difficulty-color: var(--color-danger); }
+    [data-difficulty="insane"] { --difficulty-color: var(--color-insane); }
+
     [data-subject] {
         --subject-icon: none;
         --subject-icon-size: 80%;

@@ -47,11 +47,15 @@
 
             {% if ctfWriteup %}
                 {% set ctfPlatformImgUrl = entry.ctfImage.one().getUrl(ctfImageOptions) %}
-                <div class="ctfWriteup__platform ctfWriteup__platform--{{ entry.ctfPlatform.one().slug }}"></div>
-                <div class="ctfWriteup__image ctfWriteup__image--{{ entry.ctfDifficulty }}" style="background-image: url('{{ ctfPlatformImgUrl }}');"></div>
-                <div class="ctfWriteup__metadata">
-                    <p>{{ entry.ctfPoints }} Points</p>
-                    <p class="ctfWriteup__difficulty ctfWriteup__difficulty--{{ entry.ctfDifficulty }}">{{ entry.ctfDifficulty|capitalize }}</p>
+                {% set platformClasses = {
+                    thm: 'w-[200px] bg-[url(/resources/svg/tryhackme_white.svg)]',
+                    htb: 'w-[150px] bg-[url(/resources/svg/hackthebox_white.svg)]',
+                } %}
+                <div class="absolute left-1/2 top-[10%] h-[70px] -translate-x-1/2 -translate-y-1/2 bg-center bg-no-repeat max-md:top-[11%] max-md:h-[35px] {{ platformClasses[entry.ctfPlatform.one().slug] ?? '' }}"></div>
+                <div data-difficulty="{{ entry.ctfDifficulty }}" class="absolute left-1/2 top-[40%] size-[200px] -translate-x-1/2 -translate-y-1/2 rounded-full border-6 border-solid bg-white bg-cover bg-center bg-no-repeat max-md:top-1/2 max-md:size-[100px] max-md:border-4 {{ entry.ctfDifficulty == 'info' ? 'border-white' : 'border-(--difficulty-color)' }}" style="background-image: url('{{ ctfPlatformImgUrl }}');"></div>
+                <div class="absolute left-2.5 top-2.5 z-1 rounded-[25px] text-[12px] font-semibold text-white opacity-90">
+                    <p class="m-0">{{ entry.ctfPoints }} Points</p>
+                    <p data-difficulty="{{ entry.ctfDifficulty }}" class="m-0 mt-1 relative w-fit rounded-xl bg-white py-px pr-[7px] pl-4 font-semibold text-(--difficulty-color) before:absolute before:left-[5px] before:top-1/2 before:size-2 before:-translate-y-1/2 before:rounded-full before:bg-(--difficulty-color) before:content-['']">{{ entry.ctfDifficulty|capitalize }}</p>
                 </div>
             {% endif %}
         {% endif %}
