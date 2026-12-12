@@ -11,3 +11,5 @@ plugins/tryhackme
 
 # Vite build files
 #/web/dist/*
+# JS test coverage
+/coverage

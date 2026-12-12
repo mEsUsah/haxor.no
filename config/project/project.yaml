@@ -8,28 +8,28 @@ fs:
     hasUrls: true
     name: 'Icons and Badges'
     settings:
-      path: uploads/iconsAndBadges
+      path: '@webroot/uploads/iconsAndBadges'
     type: craft\fs\Local
     url: '@web/uploads/iconsAndBadges'
   images:
     hasUrls: true
     name: Images
     settings:
-      path: uploads/images
+      path: '@webroot/uploads/images'
     type: craft\fs\Local
     url: '@web/uploads/images'
   pdf:
     hasUrls: true
     name: "PDF's"
     settings:
-      path: uploads/pdf
+      path: '@webroot/uploads/pdf'
     type: craft\fs\Local
     url: '@web/uploads/pdf'
   thumbnails:
     hasUrls: true
     name: Thumbnails
     settings:
-      path: uploads/thumbnails
+      path: '@webroot/uploads/thumbnails'
     type: craft\fs\Local
     url: '@web/uploads/thumbnails'
 meta:

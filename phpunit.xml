@@ -9,10 +9,12 @@
     <testsuites>
         <testsuite name="Feature">
             <directory>tests/Feature</directory>
-            <directory>plugins/craft-tryhackme/tests/Feature</directory>
         </testsuite>
         <testsuite name="Unit">
             <directory>tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Integration">
+            <directory>tests/Integration</directory>
         </testsuite>
     </testsuites>
 </phpunit>

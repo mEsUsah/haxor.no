@@ -29,6 +29,12 @@ return [
         // 'useProjectConfigFile' => false
         'convertFilenamesToAscii' => true,
         'useEmailAsUsername' => true,
+
+        // Filesystem paths use @webroot. Define it explicitly so console
+        // requests (tests, queue worker) resolve the same paths as web requests.
+        'aliases' => [
+            '@webroot' => dirname(__DIR__) . '/web',
+        ],
     ],
 
     // Dev environment settings
