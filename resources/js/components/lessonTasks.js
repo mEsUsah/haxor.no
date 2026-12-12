@@ -118,7 +118,7 @@ export default {
                 let numberOfTasksInChapter = document.querySelectorAll(querystring).length;
                 
                 // Set chapter progress bar
-                const chapterProgressbar = document.querySelector("[data-chapter-target='" + chapterID + "'] .chapter__progress--bar");
+                const chapterProgressbar = document.querySelector("[data-chapter-target='" + chapterID + "'] [data-chapter-progress]");
                 const chapterProgress = (nrOfTasksCompleted / numberOfTasksInChapter) * 100 + "%";
                 chapterProgressbar.style.height = chapterProgress;
             }

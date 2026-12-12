@@ -8,7 +8,7 @@ const header = `
         <div data-site-menu data-target-accordian="hamburger-menu"></div>
     </header>
 `;
-const sidebar = `<div class="article__sidebar lesson"></div>`;
+const sidebar = `<div data-article-sidebar></div>`;
 
 const load = (html) => importFresh('/resources/js/components/menu.js', html);
 const $ = (s) => document.querySelector(s);
@@ -39,12 +39,12 @@ describe('menu', () => {
 
     it('hides the header and sidebar when scrolling down past 100px', async () => {
         (await load(header + sidebar)).init();
-        $('.article__sidebar').classList.add('menuOpen');
+        $('[data-article-sidebar]').classList.add('menuOpen');
 
         scrollTo(300);
 
         expect($('[data-header]').classList.contains('active')).toBe(false);
-        expect($('.article__sidebar').classList.contains('menuOpen')).toBe(false);
+        expect($('[data-article-sidebar]').classList.contains('menuOpen')).toBe(false);
     });
 
     it('shows the header and sidebar again when scrolling up', async () => {
@@ -53,7 +53,7 @@ describe('menu', () => {
         scrollTo(400);
 
         expect($('[data-header]').classList.contains('active')).toBe(true);
-        expect($('.article__sidebar').classList.contains('menuOpen')).toBe(true);
+        expect($('[data-article-sidebar]').classList.contains('menuOpen')).toBe(true);
     });
 
     it('keeps the header visible within the first 100px', async () => {

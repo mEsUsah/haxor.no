@@ -1,11 +1,11 @@
 {% extends "layout/default.twig" %}
 
 {% block body %}
-    <section class="error__wrapper">
-        <img src="/resources/svg/haxor_crash.svg" alt="crashed ship" class="error__icon">
+    <section class="absolute flex size-full flex-col items-center justify-center">
+        <img src="/resources/svg/haxor_crash.svg" alt="crashed ship" class="max-w-[420px] max-sm:max-w-[60%]">
         <h1>Whoops!</h1>
         {% if statusCode is defined %}
-            <p class="error__code">{{ statusCode }}</p>
+            <p class="m-0 -translate-y-[24%] rotate-2 border-3 border-dashed border-danger px-[7px] py-[18px] font-mono text-[60px] font-semibold leading-4 text-danger">{{ statusCode }}</p>
         {% endif %}
     </section>
 {% endblock body %}

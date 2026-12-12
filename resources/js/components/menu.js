@@ -2,7 +2,7 @@ export default {
 	init() {
         let lastScrollTop = 0;
         let hamburgerButton = document.querySelector("[data-menu-button]");
-        let sidebar = document.querySelector(".article__sidebar");
+        let sidebar = document.querySelector("[data-article-sidebar]");
         const header = document.querySelector("[data-header]");
         const menu = document.querySelector("[data-menu-content]");
 

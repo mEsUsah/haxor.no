@@ -20,30 +20,31 @@
 } %}
 
 {% if imageBlocks|length %}
-    <div class="content-width content-width--medium">
-        <div class="siema__wrapper">
-            <div class="siema">
+    {# Slider behaviour in resources/js/components/siema.js #}
+    <div>
+        <div data-siema class="relative mx-auto my-5 pb-4">
+            <div data-siema-track>
                 {% for imageBlock in imageBlocks %}
                     {% set image = imageBlock.image.one() %}
                     {% set caption = imageBlock.imageCapt %}
                     {% set portrait = image.height > image.width %}
-                    <div class="siema__content">
+                    <div class="relative overflow-hidden">
                         {% if portrait %}
-                            <img src="{{ image.getUrl(imageFormatBackground) }}" class="siema__background" alt="blur background" aria-hidden="true">
+                            <img src="{{ image.getUrl(imageFormatBackground) }}" class="absolute z-0 h-[120%] w-[120%] object-cover blur-[20px]" alt="blur background" aria-hidden="true">
                         {% endif %}
 
-                        <figure class="siema__figure {{portrait ? 'siema__figure--portrait' : 'siema__figure--landscape'}}">
-                            <picture>
-                                <img class="siema__image {{portrait ? 'siema__image--portrait' : ''}}"
+                        <figure class="relative m-0">
+                            <picture class="flex justify-center">
+                                <img class="w-full {{ portrait ? 'h-0' : 'h-auto' }}" {{ portrait ? 'data-siema-portrait' }}
                                     src="{{ image.getUrl(portrait ? imageFormatPortrait : imageFormat) }}" 
                                     alt="{{ image.alt }}"
                                 >
                             </picture>
     
                             {% if caption|length or (image.credits is defined and image.credits|length) %}
-                                <figcaption class="image__caption image__caption--siema">
+                                <figcaption class="m-1 text-right text-[12px] leading-3 max-md:text-[10px] [&_a]:text-black [&_p]:m-0">
                                     {% if caption|length %}
-                                        <span class="siema__figurecaption-text">
+                                        <span>
                                             {{ caption }}
                                             {% if image.credits is defined and image.credits|length %}
                                                 {{ image.credits  }}
@@ -56,9 +57,9 @@
                     </div>
                 {% endfor %}
             </div>
-            <div class="siema__arrow siema__arrow-right" data-siema-right></div>
-            <div class="siema__arrow siema__arrow-left" data-siema-left></div>
-            <div class="siema__dots--wrapper" data-siema-dots></div>
+            <div class="absolute top-1/2 size-10 cursor-pointer rounded-full bg-black bg-[url(/resources/svg/arrow.svg)] bg-[length:50%] bg-center bg-no-repeat opacity-60 md:opacity-100 right-2.5 -translate-y-1/2 md:translate-x-[150%]" data-siema-right></div>
+            <div class="absolute top-1/2 size-10 cursor-pointer rounded-full bg-black bg-[url(/resources/svg/arrow.svg)] bg-[length:50%] bg-center bg-no-repeat opacity-60 md:opacity-100 left-2.5 rotate-180 -translate-y-1/2 md:-translate-x-[150%]" data-siema-left></div>
+            <div class="absolute bottom-0 left-1/2 flex -translate-x-1/2 justify-center" data-siema-dots></div>
         </div>
     </div>
 {% endif %}

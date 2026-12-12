@@ -30,7 +30,7 @@ const chapter = (nr, withProgress = true) => `
     <div class="chapter__wrapper chapter__wrapper--lesson" data-chapter-target="${nr}" id="ch_${nr}">
         <div class="chapter__start">
             <h2 class="chapter__headline">Chapter ${nr}</h2>
-            ${withProgress ? '<div class="chapter__progress--wrapper"><div class="chapter__progress--bar"></div></div>' : ''}
+            ${withProgress ? '<div><div data-chapter-progress></div></div>' : ''}
         </div>
     </div>`;
 const taskDone = (ch, t) => `
@@ -81,7 +81,7 @@ const $ = (s) => document.querySelector(s);
 const task = (ch, t) => $(`[data-lesson-ch="${ch}"][data-lesson-t="${t}"]`);
 const stored = () => JSON.parse(localStorage.getItem('lessonStatus'));
 const lessonBar = () => $('[data-lesson-progress]').style.height;
-const chapterBar = (nr) => $(`[data-chapter-target="${nr}"] .chapter__progress--bar`).style.height;
+const chapterBar = (nr) => $(`[data-chapter-target="${nr}"] [data-chapter-progress]`).style.height;
 
 describe('lessonTasks — inside a lesson', () => {
     beforeEach(() => {
@@ -234,7 +234,7 @@ describe('lessonTasks — inside a lesson', () => {
 
     // BUG (resources/js/components/lessonTasks.js:110 / :123): every chapter > 0 gets its progress
     // recalculated, but a chapter without tasks has no entry in the status object (Object.entries
-    // of undefined throws) and chapter.twig renders no .chapter__progress--bar for it.
+    // of undefined throws) and chapter.twig renders no [data-chapter-progress] for it.
     it.skip('handles a lesson chapter that has no tasks', async () => {
         const lesson = await load(lessonPage('en', chapter(3, false)));
         expect(() => lesson.init()).not.toThrow();

@@ -37,11 +37,11 @@ vi.mock('siema', () => ({ default: FakeSiema }));
 // Mirrors templates/components/contentBlocks/imageSlider.twig
 const slider = (slides, { portrait = false, controls = true } = {}) => `
     <div class="content-width content-width--medium">
-        <div class="siema__wrapper">
-            <div class="siema">${Array.from({ length: slides }, (_, i) => `
+        <div data-siema>
+            <div data-siema-track>${Array.from({ length: slides }, (_, i) => `
                 <div class="siema__content">
                     <figure class="siema__figure ${portrait ? 'siema__figure--portrait' : 'siema__figure--landscape'}">
-                        <picture><img class="siema__image ${portrait ? 'siema__image--portrait' : ''}" src="/img/${i}.webp" alt="" ${portrait ? 'width="1248"' : ''}></picture>
+                        <picture><img ${portrait ? 'data-siema-portrait' : ''} src="/img/${i}.webp" alt="" ${portrait ? 'width="1248"' : ''}></picture>
                     </figure>
                 </div>`).join('')}
             </div>
@@ -54,7 +54,7 @@ const slider = (slides, { portrait = false, controls = true } = {}) => `
 
 const load = (html) => importFresh('/resources/js/components/siema.js', html);
 const dots = (root = document) => [...root.querySelectorAll('[data-siema-dot]')];
-const activeDots = (root = document) => dots(root).filter((d) => d.classList.contains('siema__dot--active')).map((d) => d.dataset.siemaDot);
+const activeDots = (root = document) => dots(root).filter((d) => d.classList.contains('is-active')).map((d) => d.dataset.siemaDot);
 
 describe('siema', () => {
     beforeEach(() => {
@@ -65,19 +65,19 @@ describe('siema', () => {
         (await load(slider(3) + slider(2))).init();
 
         expect(instances).toHaveLength(2);
-        const wrappers = document.querySelectorAll('.siema__wrapper');
+        const wrappers = document.querySelectorAll('[data-siema]');
         expect(instances[0].options).toMatchObject({
-            selector: wrappers[0].querySelector('.siema'),
+            selector: wrappers[0].querySelector('[data-siema-track]'),
             perPage: 1, startIndex: 0, loop: true, draggable: true, duration: 200,
         });
-        expect(instances[1].options.selector).toBe(wrappers[1].querySelector('.siema'));
+        expect(instances[1].options.selector).toBe(wrappers[1].querySelector('[data-siema-track]'));
     });
 
     it('renders one dot per real slide (ignoring loop clones), first one active', async () => {
         (await load(slider(4))).init();
 
         expect(dots().map((d) => d.dataset.siemaDot)).toEqual(['0', '1', '2', '3']);
-        expect(dots().every((d) => d.classList.contains('siema__dot'))).toBe(true);
+        expect(dots().every((d) => d.classList.contains('rounded-full'))).toBe(true);
         expect(activeDots()).toEqual(['0']);
     });
 
@@ -111,7 +111,7 @@ describe('siema', () => {
 
     it('keeps dots of separate sliders independent', async () => {
         (await load(slider(3) + slider(3))).init();
-        const [first, second] = document.querySelectorAll('.siema__wrapper');
+        const [first, second] = document.querySelectorAll('[data-siema]');
 
         click(dots(second)[1]);
 
@@ -128,7 +128,7 @@ describe('siema', () => {
     it('sizes portrait images to the 1248x700 landscape ratio, and again on resize', async () => {
         const siema = await load(slider(2, { portrait: true }));
         // Grab the real image before Siema adds its loop clones (which aren't resized).
-        const image = document.querySelector('.siema__image--portrait');
+        const image = document.querySelector('[data-siema-portrait]');
         siema.init();
 
         expect(image.style.height).toBe('700px');

@@ -9,6 +9,12 @@
 
 {% set terminalComment = terminalComment|capitalize ~ " - " ~ block.terminalUserName ~ "@" ~ block.terminalHostName %}
 
-<div class="contentBlocks__terminalDump contentBlocks__terminalDump--{{block.terminalColor == "" ? "default" : block.terminalColor }}" data-terminal-info="{{terminalComment}}">
+{% set terminalClasses = {
+    attacker: "border-4 border-danger before:text-danger",
+    victim: "border-4 border-accent before:text-accent",
+    neutral: "border-4 border-success before:text-success",
+} %}
+
+<div class="relative mx-auto my-2.5 max-w-[700px] overflow-hidden rounded-[5px] before:absolute before:left-[5px] before:z-2 before:text-[12px] before:content-[attr(data-terminal-info)] max-md:m-2.5 {{ terminalClasses[block.terminalColor] ?? "border-2 border-black before:content-none" }}" data-terminal-info="{{terminalComment}}">
     <pre class="command-line language-{{block.terminalLanguage}}"  {{block.terminalInputOnly == false ? 'data-output="2-100"'}}><code class="language-{{block.terminalLanguage}}" data-user="{{ block.terminalUserName }}}">{{block.terminalDump}}</code></pre>
 </div> 

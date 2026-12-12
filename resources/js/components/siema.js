@@ -1,11 +1,13 @@
 import Siema from 'siema';
 
+// Navigation dot; "is-active" marks the current slide.
+const DOT_CLASSES = "mx-[3px] size-3 cursor-pointer rounded-full bg-black [&.is-active]:size-2 [&.is-active]:border-2 [&.is-active]:border-solid [&.is-active]:border-black [&.is-active]:bg-white";
+
 export default {
     _siemaWrappers: null,
     init(){
-        this._siemaWrappers = document.querySelectorAll(".siema__wrapper");
-        this._siemaImagesPortrait = document.querySelectorAll(".siema__image--portrait");
-        this._siemaImagesLandscape = document.querySelector(".siema__image--landscape");
+        this._siemaWrappers = document.querySelectorAll("[data-siema]");
+        this._siemaImagesPortrait = document.querySelectorAll("[data-siema-portrait]");
 
 
         if (!this._siemaWrappers) {
@@ -14,7 +16,7 @@ export default {
 
         for (const wrapper of this._siemaWrappers) {
             const siema = new Siema({
-                selector    : wrapper.querySelector('.siema'),
+                selector    : wrapper.querySelector('[data-siema-track]'),
                 duration    : 200,
                 easing      : 'ease-out',
                 perPage     : 1,
@@ -39,7 +41,7 @@ export default {
                     activeDot.classList.add(siema.activeClass);
                 },
             });
-            siema.activeClass = "siema__dot--active";
+            siema.activeClass = "is-active";
     
             const rightArrow = wrapper.querySelector("[data-siema-right]");
             const leftArrow  = wrapper.querySelector("[data-siema-left]");
@@ -54,14 +56,14 @@ export default {
             }
             
             const dots  = wrapper.querySelector("[data-siema-dots]");
-            const nodes = wrapper.querySelector('.siema').childNodes[0].childElementCount - 2;
+            const nodes = wrapper.querySelector('[data-siema-track]').childNodes[0].childElementCount - 2;
             
             if (dots && nodes > 1){
                 for (let i = 0; i < nodes; i++) {
                     const dot = document.createElement("div");
                     
                     dot.setAttribute("data-siema-dot", i);
-                    dot.classList.add("siema__dot");
+                    dot.className = DOT_CLASSES;
 
                     if (i === 0) {
                         dot.classList.add(siema.activeClass);

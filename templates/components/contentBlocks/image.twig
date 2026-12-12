@@ -42,7 +42,7 @@
 
 {% set image = block.image.one() %}
 
-<div class="contentBlocks__image--wrapper">
+<div class="mx-auto w-fit">
         {% if image|length %}
             {% if block.imageIsFigure %}
                 <picture>
@@ -50,7 +50,7 @@
                     <source media="(max-width:500px)" srcset="{{ image.getUrl(figureMobile) }}">
                     <source media="(max-width:800px)" srcset="{{ image.getUrl(figureIpad) }}">
                     <source media="(min-width:800px)" srcset="{{ image.getUrl(figureDesktop) }}">
-                    <img class="contentBlocks__image--figure" src="{{ image.getUrl() }}" alt="{{altText}}">
+                    <img class="max-h-[600px] max-w-full max-md:m-2.5 max-md:max-w-[calc(100%-20px)] max-md:shadow-none" src="{{ image.getUrl() }}" alt="{{altText}}">
                 </picture>
             {% else %}
                 <picture>
@@ -58,11 +58,11 @@
                     <source media="(max-width:500px)" srcset="{{ image.getUrl(imageMobile) }}">
                     <source media="(max-width:800px)" srcset="{{ image.getUrl(imageIpad) }}">
                     <source media="(min-width:800px)" srcset="{{ image.getUrl(imageDesktop) }}">
-                    <img class="contentBlocks__image--cropped" src="{{ image.getUrl() }}" alt="{{altText}}">
+                    <img class="m-0 max-w-full" src="{{ image.getUrl() }}" alt="{{altText}}">
                 </picture>
             {% endif %}
             {% if block.imageCapt|length %}
-                <figcaption class="contentBlocks__image--caption">
+                <figcaption class="mx-1 mb-3.5 mt-0 text-right text-[12px] leading-3 max-md:text-[10px] [&_a]:text-black [&_a]:no-underline [&_p]:m-0">
                     {{block.imageCapt}}
                     {% if image.credits is defined and image.credits|length %}
                         {{ image.credits  }}

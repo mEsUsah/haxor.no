@@ -2,18 +2,16 @@
 {% set chapterTaskNr = chapterTaskNr|default(null) %}
 {% set tasksInChapter = craft.haxorLesson.getChapterTaskN(entry, chapter) %}
 
-<div class="chapter__wrapper {{ tasksInChapter > 0 ? "chapter__wrapper--lesson" }}" data-chapter-target="{{ chapter }}" id="ch_{{ chapter }}">
-    <div class="chapter__start">
-        <h2 class="chapter__headline" data-bookmark>{{ block.headline }} </h2>
+<div class="mt-[30px] max-w-full overflow-visible text-[18px] {{ tasksInChapter > 0 ? "max-sm:ml-3.5" }}" data-chapter-target="{{ chapter }}" id="ch_{{ chapter }}">
+    <div class="relative mx-auto block max-w-content">
+        <h2 class="mx-2.5 my-0 font-display text-[42px] leading-10 max-md:mb-[3px] max-md:-mt-1 max-md:text-[36px] max-md:leading-9 [&_p]:m-0" data-bookmark>{{ block.headline }} </h2>
         {% if block.subtitle|length or chapterTaskNr >= 0  %}
-            <p class="chapter__subtitle">{{ block.subtitle }}</p>
+            <p class="my-0 ml-5 mr-2.5 font-display text-[18px]">{{ block.subtitle }}</p>
         {% endif %}
-        {% if tasksInChapter > 0 %} {# Check if this article is a lesson #}
-            <div class="chapter__progress--wrapper">
-                <div class="chapter__progress--bar"></div>
+        {% if tasksInChapter > 0 %} {# Lesson: progress of the tasks in this chapter, set by lessonTasks.js #}
+            <div class="absolute -left-1.5 top-0 h-10 w-1.5 rounded-[3px] border-2 border-black">
+                <div class="absolute bottom-0 left-0 w-full bg-success transition-[height] duration-500" data-chapter-progress></div>
             </div>
         {% endif %}
-        
-
     </div>
 </div>

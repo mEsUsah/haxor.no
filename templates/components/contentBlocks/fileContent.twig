@@ -1,5 +1,5 @@
-<div class="contentBlocks__fileContent--wrapper">
-    <div class="contentBlocks__fileContent--header">
+<div class="mx-auto my-2.5 max-w-[700px] overflow-hidden rounded-[5px] border-2 border-black max-md:m-2.5">
+    <div class="bg-black py-2 pl-4 pr-2 text-white">
         {{block.fileName}}
     </div>
     <pre rel="{{block.fileType != 'editorconfig' ? block.fileType|upper : ''}}" {{block.lineNumbers? 'class="line-numbers"'}}><code class="language-{{block.fileType}}">{{block.fileContent}}</code></pre>

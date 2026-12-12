@@ -18,25 +18,29 @@
 
 
 {% if contentBlocks|length %}
-    <div class="article__wrapper">
-        <div class="article__sidebar {{ entry.sectionId == 10 ? "lesson" }}">
-            <h3>{{ 'Content'|t }}:</h3>
-            <a href="#" data-chapter-button="0" class="active">{{ firstChapter }}</a>
+    {# "active" is set on the current chapter link by chapterHighlight.js #}
+    {% set sidebarLinkClasses = "block w-fit py-[3px] pl-2 pr-5 text-black no-underline hover:text-shadow-[0_0_1px_#000] [&.active]:rounded-[5px] [&.active]:bg-[#2d2d2d] [&.active]:font-normal [&.active]:text-white [&_p]:m-0" %}
+    <div class="flex h-fit max-w-[1250px] items-start justify-between">
+        {# "menuOpen" is toggled by menu.js while the header is visible #}
+        <div data-article-sidebar class="sticky top-[50px] transition-all duration-250 max-md:hidden [&.menuOpen]:top-[175px] {{ entry.sectionId == 10 ? "ml-3" }}">
+            <h3 class="m-0 pl-2 font-display text-[22px] font-normal">{{ 'Content'|t }}:</h3>
+            <a href="#" data-chapter-button="0" class="active {{ sidebarLinkClasses }}">{{ firstChapter }}</a>
             {% set chapterNr = 0 %}
             {% for block in contentBlocks.all() %}
                 {% if block.type == "chapter" %}
                     {% set chapterNr = chapterNr + 1 %}
-                    <a href="#ch_{{chapterNr}}" data-chapter-button="{{chapterNr}}">{{ block.headline }}</a>
+                    <a href="#ch_{{chapterNr}}" data-chapter-button="{{chapterNr}}" class="{{ sidebarLinkClasses }}">{{ block.headline }}</a>
                 {% endif %}
             {% endfor %}
             {% if entry.sectionId == 10 %}
-                <div class="lesson__progress--wrapper">
-                    <div class="lesson__progress--bar" data-lesson-progress></div>
+                {# Height is set by lessonTasks.js #}
+                <div class="absolute -left-3 top-0 h-full w-1.5 rounded-[3px] border-2 border-black">
+                    <div class="absolute bottom-0 h-[40%] w-full bg-success transition-[height] duration-500" data-lesson-progress></div>
                 </div>
             {% endif %}
             
         </div>
-        <div class="article__content">
+        <div class="w-full max-w-[720px] max-md:max-w-none">
             {% if includedContentType|length %}
                 {% include "components/contentBlocks/"~ includedContentType ~".twig" with {includedContent: includedContent|length ? includedContent : null} %}         
             {% endif %}
