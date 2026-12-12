@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c46e630e8a5a99c35a72cf92094bea15",
+    "content-hash": "4933e06721f2ebd84c4d58b3e0b41fb9",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -3112,57 +3112,6 @@
                 "rss": "https://github.com/mesusah/craft-ai-search/releases.atom"
             },
             "time": "2026-08-12T21:49:26+00:00"
-        },
-        {
-            "name": "mesusah/craft-haxor",
-            "version": "2.0.0",
-            "dist": {
-                "type": "path",
-                "url": "plugins/haxor",
-                "reference": "dd0e53115b83eeddf29641ce342f5ba5a29bae1f"
-            },
-            "require": {
-                "craftcms/cms": "^5.0.0"
-            },
-            "type": "craft-plugin",
-            "extra": {
-                "name": "Haxor.no",
-                "handle": "haxor",
-                "developer": "mEsUsah",
-                "developerUrl": "https://www.haxor.no",
-                "documentationUrl": "https://github.com/mEsUsah/haxor.no/blob/master/plugins/haxor/README.md",
-                "changelogUrl": "https://raw.githubusercontent.com/mEsUsah/haxor/master/CHANGELOG.md",
-                "class": "mesusah\\crafthaxor\\Haxor"
-            },
-            "autoload": {
-                "psr-4": {
-                    "mesusah\\crafthaxor\\": "src/"
-                }
-            },
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "mEsUsah",
-                    "homepage": "https://www.haxor.no"
-                }
-            ],
-            "description": "Site-specific plugin for haxor.no",
-            "keywords": [
-                "cms",
-                "craft",
-                "craft-plugin",
-                "craftcms",
-                "haxor"
-            ],
-            "support": {
-                "docs": "https://github.com/mEsUsah/haxor.no/blob/master/plugins/haxor/README.md",
-                "issues": "https://github.com/mEsUsah/haxor/issues"
-            },
-            "transport-options": {
-                "relative": true
-            }
         },
         {
             "name": "mesusah/craft-text2mathml",

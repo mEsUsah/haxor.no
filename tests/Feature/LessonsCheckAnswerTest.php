@@ -3,7 +3,7 @@ namespace Tests\Feature;
 
 use PHPUnit\Framework\TestCase;
 use craft\elements\Entry;
-use mesusah\crafthaxor\Haxor;
+use modules\haxor\Haxor;
 use Tests\utils\HttpClient;
 
 /** GET /actions/haxor/lessons/check-answer checks answers to lesson tasks. */

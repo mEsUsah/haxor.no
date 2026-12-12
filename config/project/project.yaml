@@ -1,4 +1,4 @@
-dateModified: 1796972647
+dateModified: 1797076166
 email:
   fromEmail: stanley.skarshaug@gmail.com
   fromName: craft_test
@@ -201,10 +201,6 @@ plugins:
     edition: standard
     enabled: true
     schemaVersion: 5.6.0.0
-  haxor:
-    edition: standard
-    enabled: true
-    schemaVersion: 1.0.0
   text2mathml:
     edition: standard
     enabled: true

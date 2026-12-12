@@ -1,16 +1,14 @@
 <?php
 /**
- * haxor plugin for Craft CMS 3.x
- *
- * Plugin for haxor.no
+ * Site module for haxor.no
  *
  * @link      haxor.no
  * @copyright Copyright (c) 2021 Stanley Skarshaug
  */
 
-namespace mesusah\crafthaxor\services;
+namespace modules\haxor\services;
 
-use mesusah\crafthaxor\Haxor;
+use modules\haxor\Haxor;
 
 use Craft;
 use craft\base\Component;

@@ -3,8 +3,8 @@ namespace Tests\Integration;
 
 use Craft;
 use PHPUnit\Framework\TestCase;
-use mesusah\crafthaxor\Haxor;
-use mesusah\crafthaxor\variables\HaxorVariable;
+use modules\haxor\Haxor;
+use modules\haxor\variables\HaxorVariable;
 use Tests\utils\CacheSnapshot;
 
 final class HaxorVariableTest extends TestCase

@@ -3,7 +3,7 @@ namespace Tests\Feature;
 
 use Craft;
 use PHPUnit\Framework\TestCase;
-use mesusah\crafthaxor\Haxor;
+use modules\haxor\Haxor;
 use Tests\utils\CacheSnapshot;
 use Tests\utils\HttpClient;
 

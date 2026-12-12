@@ -1,19 +1,18 @@
 <?php
 /**
- * haxor plugin for Craft CMS 4.x
- *
- * Plugin for haxor.no
+ * Site module for haxor.no
  *
  * @link      haxor.no
- * @copyright Copyright (c) 2022 Stanley Skarshaug
+ * @copyright Copyright (c) 2021 Stanley Skarshaug
  */
 
-namespace mesusah\crafthaxor\controllers;
+namespace modules\haxor\controllers;
 
-use mesusah\crafthaxor\Haxor;
+use modules\haxor\Haxor;
 
 use Craft;
 use craft\web\Controller;
+use craft\elements\Entry;
 
 /**
  * Default Controller
@@ -35,7 +34,7 @@ use craft\web\Controller;
  * @package   Haxor
  * @since     1.0.0
  */
-class ThmController extends Controller
+class LessonsController extends Controller
 {
 
     // Protected Properties
@@ -46,21 +45,41 @@ class ThmController extends Controller
      *         The actions must be in 'kebab-case'
      * @access protected
      */
-    protected array|int|bool $allowAnonymous = ['index'];
+    protected array|int|bool $allowAnonymous = ['check-answer'];
 
     // Public Methods
     // =========================================================================
 
     /**
-     * Handle a request going to our plugin's index action URL,
-     * e.g.: actions/haxor/thm
+     * Check a submitted answer to a lesson task,
+     * e.g.: actions/haxor/lessons/check-answer
      *
      * @return mixed
      */
-
-    public function actionIndex()
+    public function actionCheckAnswer()
     {
-        $locations = ["no","se","dk","fi","is"];
-        return $this->asJson(Haxor::getInstance()->thm->getScoreboard($locations));
+        $lessonID =  Craft::$app->request->getQueryParam("le");
+        $chapterID =  Craft::$app->request->getQueryParam("ch");
+        $taskID =  Craft::$app->request->getQueryParam("t");
+        $answer = strtolower(Craft::$app->request->getQueryParam("a"));
+        
+        if(isset($lessonID) && isset($chapterID) && isset($taskID) && isset($answer))
+        {
+            $entry = Entry::find()->id($lessonID)->one();
+            if(!$entry){
+                return false;
+            }
+
+            $correctAnswer = strtolower(Haxor::getInstance()->lessons->getTaskAnswer($entry, $chapterID, $taskID));
+            if(!$correctAnswer){
+                return false;
+            }
+            
+            if($answer == $correctAnswer){
+                return "correct";
+            } else {
+                return "incorrect";
+            }
+        }
     }
 }

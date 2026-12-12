@@ -23,7 +23,6 @@
     "require": {
         "craftcms/cms": "^5.11.5.1",
         "vlucas/phpdotenv": "^5",
-        "mesusah/craft-haxor": "^2.0.0",
         "mesusah/craft-tryhackme": "dev-master",
         "mesusah/craft-text2mathml": "^1.0.0",
         "mesusah/craft-ai-search": "dev-master",
@@ -35,6 +34,11 @@
         "yiisoft/yii2-shell": "^2.0.3",
         "craftcms/generator": "^2.1",
         "phpunit/phpunit": "^10.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "modules\\": "modules/"
+        }
     },
     "autoload-dev": {
         "psr-4": {
@@ -64,10 +68,6 @@
         ]
     },
     "repositories": [
-        {
-            "type": "path",
-            "url": "plugins/haxor/"
-        },
         {
             "type": "vcs",
             "url": "git@github.com:mEsUsah/craft-ai-search.git"

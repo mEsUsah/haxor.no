@@ -1,16 +1,14 @@
 <?php
 /**
- * haxor plugin for Craft CMS 4.x
- *
- * Plugin for haxor.no
+ * Site module for haxor.no
  *
  * @link      haxor.no
  * @copyright Copyright (c) 2022 Stanley Skarshaug
  */
 
-namespace mesusah\crafthaxor\controllers;
+namespace modules\haxor\controllers;
 
-use mesusah\crafthaxor\Haxor;
+use modules\haxor\Haxor;
 
 use Craft;
 use craft\web\Controller;
@@ -35,7 +33,7 @@ use craft\web\Controller;
  * @package   Haxor
  * @since     1.0.0
  */
-class ArticlesController extends Controller
+class ThmController extends Controller
 {
 
     // Protected Properties
@@ -46,19 +44,21 @@ class ArticlesController extends Controller
      *         The actions must be in 'kebab-case'
      * @access protected
      */
-    protected array|int|bool $allowAnonymous = ['all'];
+    protected array|int|bool $allowAnonymous = ['index'];
 
     // Public Methods
     // =========================================================================
 
     /**
      * Handle a request going to our plugin's index action URL,
-     * e.g.: actions/haxor/articles/all
+     * e.g.: actions/haxor/thm
      *
      * @return mixed
      */
-    public function actionAll()
+
+    public function actionIndex()
     {
-        return $this->asJson(Haxor::getInstance()->articles->getAll());
+        $locations = ["no","se","dk","fi","is"];
+        return $this->asJson(Haxor::getInstance()->thm->getScoreboard($locations));
     }
 }

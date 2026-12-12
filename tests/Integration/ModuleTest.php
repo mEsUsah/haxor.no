@@ -6,23 +6,29 @@ use PHPUnit\Framework\TestCase;
 use craft\elements\Entry;
 use craft\events\ModelEvent;
 use craft\web\twig\variables\CraftVariable;
-use mesusah\crafthaxor\Haxor;
-use mesusah\crafthaxor\services\ArticlesService;
-use mesusah\crafthaxor\services\HackerRankService;
-use mesusah\crafthaxor\services\LessonsService;
-use mesusah\crafthaxor\services\ThmService;
-use mesusah\crafthaxor\variables\HackerRankVariable;
-use mesusah\crafthaxor\variables\HaxorVariable;
-use mesusah\crafthaxor\variables\LessonVariable;
+use modules\haxor\Haxor;
+use modules\haxor\services\ArticlesService;
+use modules\haxor\services\HackerRankService;
+use modules\haxor\services\LessonsService;
+use modules\haxor\services\ThmService;
+use modules\haxor\variables\HackerRankVariable;
+use modules\haxor\variables\HaxorVariable;
+use modules\haxor\variables\LessonVariable;
 use Tests\utils\CacheSnapshot;
 use yii\base\Event;
 
-final class PluginTest extends TestCase
+final class ModuleTest extends TestCase
 {
-    public function test_plugin_is_installed_and_enabled(): void
+    public function test_module_is_bootstrapped(): void
     {
-        $this->assertTrue(Craft::$app->getPlugins()->isPluginEnabled('haxor'));
-        $this->assertInstanceOf(Haxor::class, Haxor::getInstance());
+        $this->assertInstanceOf(Haxor::class, Craft::$app->getModule('haxor', false));
+        $this->assertSame(Craft::$app->getModule('haxor'), Haxor::getInstance());
+    }
+
+    public function test_old_plugin_is_gone(): void
+    {
+        $this->assertNull(Craft::$app->getPlugins()->getPlugin('haxor'));
+        $this->assertFalse(Craft::$app->getPlugins()->isPluginInstalled('haxor'));
     }
 
     public function test_registers_services(): void

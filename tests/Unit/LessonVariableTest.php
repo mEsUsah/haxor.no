@@ -2,7 +2,7 @@
 namespace Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
-use mesusah\crafthaxor\variables\LessonVariable;
+use modules\haxor\variables\LessonVariable;
 use Tests\utils\Fakes;
 
 /** craft.haxorLesson.* in templates delegates to the lessons service. */

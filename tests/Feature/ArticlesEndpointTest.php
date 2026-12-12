@@ -2,7 +2,7 @@
 namespace Tests\Feature;
 
 use PHPUnit\Framework\TestCase;
-use mesusah\crafthaxor\Haxor;
+use modules\haxor\Haxor;
 use Tests\utils\HttpClient;
 
 /** GET /actions/haxor/articles/all feeds the frontpage article list. */

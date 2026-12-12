@@ -4,7 +4,7 @@ namespace Tests\Integration;
 use Craft;
 use craft\helpers\App;
 use PHPUnit\Framework\TestCase;
-use mesusah\crafthaxor\services\ArticlesService;
+use modules\haxor\services\ArticlesService;
 use Tests\utils\CacheSnapshot;
 
 final class ArticlesServiceTest extends TestCase

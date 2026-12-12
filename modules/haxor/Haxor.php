@@ -1,54 +1,55 @@
 <?php
 /**
- * haxor plugin for Craft CMS
- *
- * Plugin for haxor.no
+ * Site module for haxor.no
  *
  * @link      haxor.no
  * @copyright Copyright (c) 2021 Stanley Skarshaug
  */
 
-namespace mesusah\crafthaxor;
+namespace modules\haxor;
 
-use mesusah\crafthaxor\services\ArticlesService;
-use mesusah\crafthaxor\services\LessonsService;
-use mesusah\crafthaxor\services\ThmService;
-use mesusah\crafthaxor\services\HackerRankService;
-use mesusah\crafthaxor\variables\HaxorVariable;
-use mesusah\crafthaxor\variables\LessonVariable;
-use mesusah\crafthaxor\variables\HackerRankVariable;
+use modules\haxor\services\ArticlesService;
+use modules\haxor\services\LessonsService;
+use modules\haxor\services\ThmService;
+use modules\haxor\services\HackerRankService;
+use modules\haxor\variables\HaxorVariable;
+use modules\haxor\variables\LessonVariable;
+use modules\haxor\variables\HackerRankVariable;
 
 use Craft;
-use craft\base\Plugin;
 use craft\web\twig\variables\CraftVariable;
 use craft\elements\Entry;
 use craft\events\ModelEvent;
 use craft\helpers\ElementHelper;
 
 use yii\base\Event;
+use yii\base\Module;
 
 /**
+ * Registered and bootstrapped in config/app.php as "haxor", so controller
+ * actions live at actions/haxor/<controller>/<action>.
+ *
+ * @property-read ArticlesService $articles
+ * @property-read LessonsService $lessons
+ * @property-read ThmService $thm
+ * @property-read HackerRankService $hackerRank
+ *
  * @author    Stanley Skarshaug
- * @package   Haxor
- * @since     1.0.0
  */
-class Haxor extends Plugin
+class Haxor extends Module
 {
-    /**
-     * @var Haxor
-     */
-    public static $plugin;
-
-    public string $schemaVersion = '1.0.0';
-
-    public bool $hasCpSettings = false;
-
-    public bool $hasCpSection = false;
-
     public function init()
     {
+        Craft::setAlias('@modules/haxor', __DIR__);
+
+        // The module only has web controllers
+        if (Craft::$app->getRequest()->getIsConsoleRequest()) {
+            $this->controllerNamespace = 'modules\\haxor\\console\\controllers';
+        } else {
+            $this->controllerNamespace = 'modules\\haxor\\controllers';
+        }
+
         parent::init();
-        self::$plugin = $this;
 
         $this->setComponents([
             'lessons' => LessonsService::class,

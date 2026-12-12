@@ -3,10 +3,10 @@ namespace Tests\Integration;
 
 use Craft;
 use PHPUnit\Framework\TestCase;
-use mesusah\crafthaxor\services\HackerRankService;
-use mesusah\crafthaxor\services\ThmService;
-use mesusah\crafthaxor\variables\HackerRankVariable;
-use mesusah\crafthaxor\variables\HaxorVariable;
+use modules\haxor\services\HackerRankService;
+use modules\haxor\services\ThmService;
+use modules\haxor\variables\HackerRankVariable;
+use modules\haxor\variables\HaxorVariable;
 use Tests\utils\CacheSnapshot;
 
 /**

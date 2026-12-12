@@ -2,7 +2,7 @@
 namespace Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
-use mesusah\crafthaxor\services\ArticlesService;
+use modules\haxor\services\ArticlesService;
 use Tests\utils\Fakes;
 
 final class ArticlesServiceIntroTest extends TestCase
