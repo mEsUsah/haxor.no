@@ -41,8 +41,8 @@
     --color-accent-light: rgba(3, 168, 244, 0.4);
     --color-accent-dark: #34495e;
 
-    --width-content: 1000px;
-    --width-sidebar: 200px;
+    --container-content: 1000px;
+    --container-sidebar: 200px;
 
     --animate-shake: shake 0.82s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
     --animate-spin: spin 1s linear infinite;
@@ -66,4 +66,12 @@
 /* Vue: hide templates until mounted */
 [v-cloak] {
     display: none !important;
+}
+
+/* Language flags (header menu) */
+@utility bg-flag-no {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 800'%3E%3Cpath fill='%23ef2b2d' d='M0 0h1100v800H0z'/%3E%3Cpath fill='%23fff' d='M300 0h200v800H300z'/%3E%3Cpath fill='%23fff' d='M0 300h1100v200H0z'/%3E%3Cpath fill='%23002868' d='M350 0h100v800H350z'/%3E%3Cpath fill='%23002868' d='M0 350h1100v100H0z'/%3E%3C/svg%3E");
+}
+@utility bg-flag-uk {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='a'%3E%3Cpath d='M0 0v30h60V0z'/%3E%3C/clipPath%3E%3CclipPath id='b'%3E%3Cpath d='M30 15h30v15zv15H0zH0V0zV0h30z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23a)'%3E%3Cpath fill='%23012169' d='M0 0v30h60V0z'/%3E%3Cpath stroke='%23fff' stroke-width='6' d='M0 0l60 30m0-30L0 30'/%3E%3Cpath stroke='%23C8102E' stroke-width='4' d='M0 0l60 30m0-30L0 30' clip-path='url(%23b)'/%3E%3Cpath stroke='%23fff' stroke-width='10' d='M30 0v30M0 15h60'/%3E%3Cpath stroke='%23C8102E' stroke-width='6' d='M30 0v30M0 15h60'/%3E%3C/g%3E%3C/svg%3E");
 }

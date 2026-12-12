@@ -24,7 +24,6 @@
     "axios": "^1.7.3",
     "babel-plugin-import-directory": "^1.1.0",
     "chart.js": "^3.5.1",
-    "hamburgers": "^1.2.1",
     "jsdom": "^26.1.0",
     "pixelmatch": "^8.0.0",
     "pngjs": "^7.0.0",

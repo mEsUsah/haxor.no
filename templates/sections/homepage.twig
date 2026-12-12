@@ -8,7 +8,7 @@
     <div class="articleList__search">
         <div class="articleList__search-form">
             <input type="search" aria-label="search" :placeholder="searchPlaceholder" v-model="searchQuery" @keyup.enter="askAi"/>
-            <div class="articleList__search-toggle mobile--hidden">
+            <div class="articleList__search-toggle max-md:hidden">
                 <span class="articleList__search-toggle-label">{{ 'AI-search'|t }}</span>
                 <button type="button"
                     class="lightswitch"
@@ -22,7 +22,7 @@
                 </button>
             </div>
         </div>
-        <div class="articleList__search-toggle articleList__search-toggle--mobile desktop--hidden">
+        <div class="articleList__search-toggle articleList__search-toggle--mobile md:hidden">
             <button type="button"
                 class="lightswitch"
                 :class="{ 'is-on': aiSearchEnabled }"
@@ -36,7 +36,7 @@
             <span class="articleList__search-toggle-label">{{ 'AI-search'|t }}</span>
         </div>
         <button v-if="!aiSearchEnabled" @click="showFilters = !showFilters"
-            class="articleList__filters-button desktop--hidden"
+            class="articleList__filters-button md:hidden"
             :class="showFilters ? 'active' : ''"
         >Filter</button>
         <div v-if="!aiSearchEnabled" class="articleList__filters-wrapper"

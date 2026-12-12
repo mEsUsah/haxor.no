@@ -4,7 +4,7 @@
 {% set livePreview = craft.app.request.isPreview %}
 {% set gtmId = 'GTM-5WM4TRN' %}
 
-<html lang="{{currentSite.language }}">
+<html lang="{{currentSite.language }}" class="scroll-smooth">
     <head>
         <meta charset="UTF-8" name='viewport' content='initial-scale=1.0, maximum-scale=5.0, user-scalable=yes' >
         {% include "partials/analyticsHead" with {
@@ -19,7 +19,7 @@
         <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500&family=Raleway:wght@200;300;700&display=swap" rel="stylesheet">
     </head >
 
-    <body data-site-language="{{ currentSite.language }}">
+    <body data-site-language="{{ currentSite.language }}" class="relative m-0 bg-page p-0 font-sans">
         {% include "partials/analyticsHead" with {
             devMode: devMode,
             livePreview: livePreview,
@@ -30,7 +30,7 @@
             {% include "partials/header" %}
         {% endblock header %}
         
-        <main>
+        <main class="relative mx-auto mb-[70px] mt-[125px] min-h-[calc(100vh-135px)] max-w-content md:mb-[30px] md:mt-[145px]">
             {% block body %}
             {% endblock body %}
         </main>
@@ -39,7 +39,7 @@
             {% include "partials/footer" %}
         {% endblock footer %}
 
-        <div data-modal-shadow class="modal__shadow"></div>
+        <div data-modal-shadow class="fixed inset-0 z-999 hidden h-screen w-screen cursor-pointer bg-black/50 [&.active]:block"></div>
 
 
         {{ craft.vite.script("resources/js/site.js") }}

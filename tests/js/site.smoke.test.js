@@ -13,7 +13,7 @@ vi.mock('chart.js', () => {
 const layout = `
     <header data-header class="active">
         <button class="hamburger" type="button" data-menu-button data-button-accordian="hamburger-menu"></button>
-        <div class="menu__wrapper" data-target-accordian="hamburger-menu"></div>
+        <div data-site-menu data-target-accordian="hamburger-menu"></div>
     </header>
     <main></main>
     <div data-modal-shadow class="modal__shadow"></div>
@@ -32,7 +32,7 @@ describe('site.js (real components)', () => {
         const button = document.querySelector('[data-menu-button]');
         button.click();
         expect(button.classList.contains('is-active')).toBe(true);
-        expect(document.querySelector('.menu__wrapper').classList.contains('is-active')).toBe(true);
+        expect(document.querySelector('[data-site-menu]').classList.contains('is-active')).toBe(true);
         expect(() => window.dispatchEvent(new Event('scroll'))).not.toThrow();
     });
 });

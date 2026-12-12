@@ -5,7 +5,7 @@ import { importFresh, click } from '../helpers.js';
 const header = `
     <header data-header class="active">
         <button class="hamburger hamburger--collapse" type="button" data-menu-button data-button-accordian="hamburger-menu"></button>
-        <div class="menu__wrapper" data-target-accordian="hamburger-menu"></div>
+        <div data-site-menu data-target-accordian="hamburger-menu"></div>
     </header>
 `;
 const sidebar = `<div class="article__sidebar lesson"></div>`;

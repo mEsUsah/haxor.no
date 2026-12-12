@@ -24,7 +24,7 @@ export default {
                 }
             });
         });
-        let siteMenu = document.querySelector(".menu__wrapper");
+        let siteMenu = document.querySelector("[data-site-menu]");
         let siteHamburgerButton = document.querySelector("[data-menu-button]");
         chapterButtonsMenu.forEach(button => {
             button.addEventListener("click", () => {
