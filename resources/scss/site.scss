@@ -1,48 +1,52 @@
-// Main styles
-@import "base/_fonts.scss";
-@import "base/_variables.scss";
-@import "base/_mixins.scss";
-@import "base/_general.scss";
-@import "base/_icons.scss";
-@import "base/utility.scss";
+// Legacy styles, being migrated to Tailwind (resources/css/site.css).
+// Loaded in the "legacy" layer so Tailwind utilities override them.
+@layer legacy {
+    // Main styles
+    @import "base/_fonts.scss";
+    @import "base/_variables.scss";
+    @import "base/_mixins.scss";
+    @import "base/_general.scss";
+    @import "base/_icons.scss";
+    @import "base/utility.scss";
 
-// Libraries
-@import "lib/prism.scss";
+    // Libraries
+    @import "lib/prism.scss";
 
-// Spesific styles
-@import "components/article.scss";
-@import "components/articleBanner.scss";
-@import "components/articleUpdated.scss";
-@import "components/articleTeaser.scss";
-@import "components/articleList.scss";
-@import "components/articleFilter.scss";
-@import "components/category.scss";
-@import "components/entryLink.scss";
-@import "components/error.scss";
-@import "components/formula.scss";
-@import "components/footer.scss";
-@import "components/gameScreen.scss";
-@import "components/hamburger.scss";
-@import "components/infoBox.scss";
-@import "components/lightswitch.scss";
-@import "components/portfolio.scss";
-@import "components/thmScoreboard.scss";
-@import "components/modal.scss";
-@import "components/_bookList.scss";
-@import "components/_certList.scss";
-@import "components/_chapter.scss";
-@import "components/_contentBlocks.scss";
-@import "components/_courseList.scss";
-@import "components/_ctfWriteup.scss";
-@import "components/_ctfWriteups.scss";
-@import "components/_header.scss";
-@import "components/_lesson.scss";
-@import "components/_menu.scss";
-@import "components/siema.scss";
+    // Spesific styles
+    @import "components/article.scss";
+    @import "components/articleBanner.scss";
+    @import "components/articleUpdated.scss";
+    @import "components/articleTeaser.scss";
+    @import "components/articleList.scss";
+    @import "components/articleFilter.scss";
+    @import "components/category.scss";
+    @import "components/entryLink.scss";
+    @import "components/error.scss";
+    @import "components/formula.scss";
+    @import "components/footer.scss";
+    @import "components/gameScreen.scss";
+    @import "components/hamburger.scss";
+    @import "components/infoBox.scss";
+    @import "components/lightswitch.scss";
+    @import "components/portfolio.scss";
+    @import "components/thmScoreboard.scss";
+    @import "components/modal.scss";
+    @import "components/_bookList.scss";
+    @import "components/_certList.scss";
+    @import "components/_chapter.scss";
+    @import "components/_contentBlocks.scss";
+    @import "components/_courseList.scss";
+    @import "components/_ctfWriteup.scss";
+    @import "components/_ctfWriteups.scss";
+    @import "components/_header.scss";
+    @import "components/_lesson.scss";
+    @import "components/_menu.scss";
+    @import "components/siema.scss";
 
 
 
-// Portfolio
-@import "portfolio/portfolioTask.scss";
-@import "portfolio/prefix2netmask.scss";
-@import "portfolio/service2port.scss";
+    // Portfolio
+    @import "portfolio/portfolioTask.scss";
+    @import "portfolio/prefix2netmask.scss";
+    @import "portfolio/service2port.scss";
+}

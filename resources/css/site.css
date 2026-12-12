@@ -1,0 +1,69 @@
+/*
+ * Site styles (Tailwind CSS v4).
+ *
+ * Migration from SCSS: the old styles in resources/scss are loaded in the
+ * "legacy" layer, below Tailwind's utilities, so utilities always win.
+ * Preflight (Tailwind's base reset) is off until the SCSS is gone.
+ */
+@layer theme, base, legacy, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@source "../../templates";
+@source "../js";
+
+@theme {
+    /* Breakpoints match the old SCSS mixins: phoneOnly (≤450px), ipadOrSmaller (≤800px) */
+    --breakpoint-*: initial;
+    --breakpoint-sm: 450px;
+    --breakpoint-md: 800px;
+    --breakpoint-lg: 1000px;
+
+    --font-sans: "Open Sans", "Segoe UI", Tahoma, sans-serif;
+    --font-display: "Oswald", "Segoe UI", Tahoma, sans-serif;
+    --font-raleway: "Raleway", "Segoe UI", Tahoma, sans-serif;
+    --font-regensburg: "Regensburg", serif;
+
+    --color-page: rgb(231, 231, 231);
+    --color-main: #000;
+    --color-menu-top: #3a3a3a;
+    --color-menu-bottom: #303231;
+    --color-highlight: #7a7e7c;
+    --color-content: #303030;
+    --color-content-bg: rgb(238, 231, 221);
+    --color-insane: #a91ce1;
+    --color-critical: #af1010;
+    --color-danger: #e74c3c;
+    --color-warning: #ff9800;
+    --color-success: #4caf50;
+    --color-accent: #03a9f4;
+    --color-accent-light: rgba(3, 168, 244, 0.4);
+    --color-accent-dark: #34495e;
+
+    --width-content: 1000px;
+    --width-sidebar: 200px;
+
+    --animate-shake: shake 0.82s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    --animate-spin: spin 1s linear infinite;
+
+    @keyframes shake {
+        10%, 90% { transform: translate3d(-1px, 0, 0); }
+        20%, 80% { transform: translate3d(2px, 0, 0); }
+        30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+        40%, 60% { transform: translate3d(4px, 0, 0); }
+    }
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+}
+
+@font-face {
+    font-family: "Regensburg";
+    src: url("/resources/font/regensburg.ttf") format("truetype");
+}
+
+/* Vue: hide templates until mounted */
+[v-cloak] {
+    display: none !important;
+}

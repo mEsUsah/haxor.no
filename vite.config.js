@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import vue from '@vitejs/plugin-vue'
+import tailwindcss from '@tailwindcss/vite';
 import dotenv from 'dotenv';
 import fs from 'fs';
 
@@ -28,6 +29,7 @@ export default ({ mode }) => {
 
     return defineConfig({
         plugins: [
+            tailwindcss(),
             vue(),
             liveReload([
                 __dirname + '/templates/**/*.twig',
@@ -49,7 +51,8 @@ export default ({ mode }) => {
                     site: './resources/js/site.js',
                     phoneticAlphabet: './resources/js/portfolio/phonenticAlphabet/index.js',
                     qCodes: './resources/js/portfolio/qCodes/index.js',
-                    styles: './resources/scss/site.scss',
+                    styles: './resources/css/site.css',
+                    legacyStyles: './resources/scss/site.scss',
                 },
                 output: {
                     // entryFileNames: `js/site.js`,

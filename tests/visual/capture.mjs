@@ -1,0 +1,82 @@
+// Full-page screenshots of key pages at desktop and mobile widths, used to
+// compare the site before and after styling changes.
+//
+//   ddev npm run dev            (in another terminal; dev uses the Vite server)
+//   ddev exec node tests/visual/capture.mjs <name> [page-filter]
+//
+// Screenshots go to tests/visual/shots/<name>/ (gitignored): <page>.<viewport>.png
+// (full page) and <page>.<viewport>.top.png (first screen).
+import { chromium } from '@playwright/test';
+import { mkdir } from 'node:fs/promises';
+
+const BASE = process.env.PRIMARY_SITE_URL || 'https://haxor.no.ddev.site';
+
+export const PAGES = {
+    'home-en': '/en/',
+    'home-no': '/no/',
+    'article': '/en/article/hosting-geoserver',
+    'article-formula': '/en/article/resistors-in-circuits',
+    'article-lists': '/en/article/python-level-up',
+    'article-chart': '/en/article/cpu-vs-gpu-for-vr',
+    'article-quote': '/no/artikkel/git-og-github',
+    'article-tryhackme': '/en/article/tryhackme',
+    'about-me': '/en/about-me',
+    'about-blog': '/en/about-blog',
+    'ctf-writeups': '/en/ctf-writeup',
+    'ctf-writeup': '/en/ctf-writeup/fixit',
+    'courses': '/no/kurs',
+    'books': '/no/book',
+    'lesson': '/no/leksjon/microbit-skumrings-rele',
+    'portfolio-qcodes': '/en/portfolio/q-codes',
+    'portfolio-phonetic': '/en/portfolio/phonetic-alphabet',
+    'portfolio-service2port': '/en/portfolio/service2port',
+    'portfolio-prefix2netmask': '/en/portfolio/prefix2netmask',
+    'portfolio-thm': '/en/portfolio/thm-scoreboard',
+    'portfolio-snake': '/no/portfolio/snake',
+    'not-found': '/en/this-page-does-not-exist',
+};
+
+const VIEWPORTS = {
+    desktop: { width: 1440, height: 900 },
+    mobile: { width: 390, height: 844 },
+};
+
+const [name = 'current', filter = ''] = process.argv.slice(2);
+const outDir = new URL(`./shots/${name}/`, import.meta.url).pathname;
+await mkdir(outDir, { recursive: true });
+
+const browser = await chromium.launch();
+for (const [vpName, viewport] of Object.entries(VIEWPORTS)) {
+    const context = await browser.newContext({
+        viewport,
+        ignoreHTTPSErrors: true,
+        reducedMotion: 'reduce',
+        isMobile: vpName === 'mobile',
+        hasTouch: vpName === 'mobile',
+    });
+    for (const [pageName, path] of Object.entries(PAGES)) {
+        if (filter && !pageName.includes(filter)) continue;
+        const page = await context.newPage();
+        try {
+            await page.goto(BASE + path, { waitUntil: 'load', timeout: 30000 });
+            // Load lazy images and let Vue apps fetch their data.
+            await page.evaluate(async () => {
+                for (let y = 0; y < document.body.scrollHeight; y += 600) {
+                    window.scrollTo(0, y);
+                    await new Promise((r) => setTimeout(r, 50));
+                }
+                window.scrollTo(0, 0);
+            });
+            await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
+            await page.waitForTimeout(1500);
+            await page.screenshot({ path: `${outDir}${pageName}.${vpName}.png`, fullPage: true });
+            await page.screenshot({ path: `${outDir}${pageName}.${vpName}.top.png` });
+            console.log(`ok   ${pageName}.${vpName}`);
+        } catch (e) {
+            console.log(`FAIL ${pageName}.${vpName}: ${e.message.split('\n')[0]}`);
+        }
+        await page.close();
+    }
+    await context.close();
+}
+await browser.close();

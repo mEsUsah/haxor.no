@@ -14,3 +14,4 @@ plugins/tryhackme
 /.npm-cache
 # JS test coverage
 /coverage
+/tests/visual/shots
