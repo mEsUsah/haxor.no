@@ -19,36 +19,34 @@ describe('ArticleItem', () => {
         const a = wrapper.get('a');
 
         expect(a.attributes('href')).toBe('https://haxor.test/articles/sqli');
-        expect(a.classes()).toEqual(expect.arrayContaining(['articleList__item', 'category__color--security']));
-        expect(wrapper.get('.articleList__item--image').element.style.backgroundImage).toMatch(/^url\("?\/img\/sqli\.webp"?\)$/);
-        expect(wrapper.get('.articleList__item--headline').text()).toBe('SQL injection 101');
-        expect(wrapper.get('.articleList__item--teaser').text()).toBe('Learn the basics');
+        expect(a.attributes('data-subject')).toBe('security');
+        expect(wrapper.get('[data-article-image]').element.style.backgroundImage).toMatch(/^url\("?\/img\/sqli\.webp"?\)$/);
+        expect(wrapper.get('[data-article-headline]').text()).toBe('SQL injection 101');
+        expect(wrapper.get('[data-article-teaser]').text()).toBe('Learn the basics');
     });
 
-    it('shows a single category icon and no flag for English articles', () => {
+    it('centres the subject icon and shows no flag for English articles', () => {
         const wrapper = mount(ArticleItem, { props: { article: article() } });
 
-        expect(wrapper.get('.category__icon').classes()).toEqual(
-            expect.arrayContaining(['category__icon--security', 'entry__category--single']),
-        );
-        expect(wrapper.find('.flag__icon--flagNo').exists()).toBe(false);
+        expect(wrapper.get('[data-article-subject]').classes()).toContain('-translate-x-1/2');
+        expect(wrapper.find('[data-article-flag]').exists()).toBe(false);
     });
 
-    it('shows the Norwegian flag next to the category icon for nb articles', () => {
+    it('shows the Norwegian flag next to the subject icon for nb articles', () => {
         const wrapper = mount(ArticleItem, { props: { article: article({ language: 'nb' }) } });
 
-        expect(wrapper.get('.category__icon').classes()).toContain('entry__category--twoOfTwo');
-        expect(wrapper.get('.flag__icon--flagNo').classes()).toContain('entry__category--oneOfTwo');
+        expect(wrapper.get('[data-article-subject]').classes()).toContain('translate-x-[calc(-50%+15px)]');
+        expect(wrapper.find('[data-article-flag]').exists()).toBe(true);
     });
 
     it('omits the teaser when the article has none', () => {
         const wrapper = mount(ArticleItem, { props: { article: article({ teaser: null }) } });
-        expect(wrapper.find('.articleList__item--teaser').exists()).toBe(false);
+        expect(wrapper.find('[data-article-teaser]').exists()).toBe(false);
     });
 
     it('escapes the title as text', () => {
         const wrapper = mount(ArticleItem, { props: { article: article({ title: '<img src=x onerror=alert(1)>' }) } });
-        expect(wrapper.find('.articleList__item--headline img').exists()).toBe(false);
-        expect(wrapper.get('.articleList__item--headline').text()).toBe('<img src=x onerror=alert(1)>');
+        expect(wrapper.find('[data-article-headline] img').exists()).toBe(false);
+        expect(wrapper.get('[data-article-headline]').text()).toBe('<img src=x onerror=alert(1)>');
     });
 });

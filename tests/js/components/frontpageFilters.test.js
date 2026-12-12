@@ -43,10 +43,10 @@ async function mountPage(api) {
     await settle();
 }
 
-const listTitles = () => $$('.articleList__container .articleList__item--headline').map((e) => e.textContent);
+const listTitles = () => $$('[data-article-list] [data-article-headline]').map((e) => e.textContent);
 const aiRequests = () => axios.get.mock.calls.filter(([url]) => url === '/actions/ai-search/ask');
 const searchInput = () => $('input[type=search]');
-const aiToggle = () => $('.articleList__search-form .lightswitch');
+const aiToggle = () => $('[data-search-form] [data-ai-switch]');
 
 async function type(value) {
     searchInput().value = value;
@@ -60,7 +60,7 @@ async function pressEnter() {
 }
 
 async function toggleFilter(name) {
-    const box = $(`.article-filter--${name}`);
+    const box = $(`[data-filter="${name}"]`);
     box.checked = !box.checked;
     box.dispatchEvent(new Event('change'));
     await settle();
@@ -88,7 +88,7 @@ describe('frontpageFilters', () => {
             await vi.advanceTimersByTimeAsync(0);
 
             expect(axios.get).toHaveBeenCalledWith('/actions/haxor/articles/all');
-            expect($('.thmScoreboard__loading-spinner')).not.toBeNull();
+            expect($('[data-loading]')).not.toBeNull();
             expect(listTitles()).toEqual([]);
         });
 
@@ -103,8 +103,8 @@ describe('frontpageFilters', () => {
             expect(listTitles()).toEqual(articles.map((a) => a.title));
 
             await settle();
-            expect($('.thmScoreboard__loading-spinner')).toBeNull();
-            const items = $$('.articleList__revealItem');
+            expect($('[data-loading]')).toBeNull();
+            const items = $$('[data-reveal]');
             expect(items.every((i) => i.classList.contains('is-revealed'))).toBe(true);
             expect(items.map((i) => i.style.transitionDelay)).toEqual(['0ms', '60ms', '120ms', '180ms']);
             expect(items[0].getAttribute('href')).toBe('/a/sqli');
@@ -114,17 +114,17 @@ describe('frontpageFilters', () => {
             const many = Array.from({ length: 20 }, (_, i) => ({ ...articles[0], uuid: `m${i}`, title: `T${i}` }));
             await mountPage({ list: many });
 
-            expect($$('.articleList__revealItem').at(-1).style.transitionDelay).toBe('900ms');
+            expect($$('[data-reveal]').at(-1).style.transitionDelay).toBe('900ms');
         });
 
         it('builds one filter per distinct subject and language', async () => {
             await mountPage();
 
-            const filters = $$('.articleList__filters');
-            expect([...filters[0].querySelectorAll('input')].map((i) => i.className)).toEqual([
-                'article-filter article-filter--security',
-                'article-filter article-filter--programming',
-                'article-filter article-filter--networking',
+            const filters = $$('[data-filters]');
+            expect([...filters[0].querySelectorAll('input')].map((i) => i.dataset.filter)).toEqual([
+                'security',
+                'programming',
+                'networking',
             ]);
             expect([...filters[1].querySelectorAll('input')].map((i) => i.getAttribute('aria-label'))).toEqual([
                 'Select English filter',
@@ -135,9 +135,9 @@ describe('frontpageFilters', () => {
         it('renders nothing (and no filters) for an empty article list', async () => {
             await mountPage({ list: [] });
 
-            expect($('.thmScoreboard__loading-spinner')).toBeNull();
+            expect($('[data-loading]')).toBeNull();
             expect(listTitles()).toEqual([]);
-            expect($$('.article-filter')).toHaveLength(0);
+            expect($$('[data-filter]')).toHaveLength(0);
         });
 
         it('keeps the spinner and logs when the article request fails', async () => {
@@ -145,7 +145,7 @@ describe('frontpageFilters', () => {
             await mountPage({ list: error });
 
             expect(console.log).toHaveBeenCalledWith(error);
-            expect($('.thmScoreboard__loading-spinner')).not.toBeNull();
+            expect($('[data-loading]')).not.toBeNull();
             expect(listTitles()).toEqual([]);
         });
     });
@@ -156,7 +156,7 @@ describe('frontpageFilters', () => {
 
             await toggleFilter('security');
             expect(listTitles()).toEqual(['SQL injection 101', 'Cross-site scripting']);
-            expect($('.article-filter--security').getAttribute('aria-label')).toBe('Deselect security filter');
+            expect($('[data-filter="security"]').getAttribute('aria-label')).toBe('Deselect security filter');
 
             await toggleFilter('security');
             expect(listTitles()).toHaveLength(4);
@@ -178,7 +178,7 @@ describe('frontpageFilters', () => {
 
             await toggleFilter('nb');
             expect(listTitles()).toHaveLength(4);
-            expect($('.article-filter--nb').getAttribute('aria-label')).toBe('Select Norwegian filter');
+            expect($('[data-filter="nb"]').getAttribute('aria-label')).toBe('Select Norwegian filter');
         });
 
         it('subject and language filters are AND-ed', async () => {
@@ -191,7 +191,7 @@ describe('frontpageFilters', () => {
 
         it('clears the list immediately on change, then fills it after 200ms', async () => {
             await mountPage();
-            const box = $('.article-filter--programming');
+            const box = $('[data-filter="programming"]');
             box.checked = true;
             box.dispatchEvent(new Event('change'));
             await vi.advanceTimersByTimeAsync(0);
@@ -203,16 +203,16 @@ describe('frontpageFilters', () => {
 
         it('the mobile "Filter" button toggles the filter panel', async () => {
             await mountPage();
-            const button = $('.articleList__filters-button');
+            const button = $('[data-filters-button]');
 
             button.click();
             await settle(0);
             expect(button.classList.contains('active')).toBe(true);
-            expect($('.articleList__filters-wrapper').classList.contains('active')).toBe(true);
+            expect($('[data-filters-wrapper]').classList.contains('active')).toBe(true);
 
             button.click();
             await settle(0);
-            expect($('.articleList__filters-wrapper').classList.contains('active')).toBe(false);
+            expect($('[data-filters-wrapper]').classList.contains('active')).toBe(false);
         });
     });
 
@@ -265,7 +265,7 @@ describe('frontpageFilters', () => {
             await settle();
 
             expect(aiRequests()).toHaveLength(0);
-            expect($('.articleList__aiResult')).toBeNull();
+            expect($('[data-ai-result]')).toBeNull();
         });
     });
 
@@ -279,15 +279,15 @@ describe('frontpageFilters', () => {
             await enableAi();
 
             expect(searchInput().getAttribute('placeholder')).toBe('✨ Search or ask using AI...');
-            expect($$('.lightswitch').every((b) => b.classList.contains('is-on'))).toBe(true);
+            expect($$('[data-ai-switch]').every((b) => b.classList.contains('is-on'))).toBe(true);
             expect(aiToggle().getAttribute('aria-checked')).toBe('true');
-            expect($('.articleList__filters-wrapper')).toBeNull();
+            expect($('[data-filters-wrapper]')).toBeNull();
             expect(listTitles()).toEqual([]);
         });
 
         it('both the desktop and mobile switches toggle it', async () => {
             await mountPage();
-            $('.articleList__search-toggle--mobile .lightswitch').click();
+            $('[data-ai-toggle-mobile] [data-ai-switch]').click();
             await settle();
             expect(aiToggle().classList.contains('is-on')).toBe(true);
         });
@@ -299,8 +299,8 @@ describe('frontpageFilters', () => {
             await pressEnter();
 
             expect(aiRequests()).toEqual([['/actions/ai-search/ask', { params: { query: 'what is sqli?' } }]]);
-            expect($('.articleList__aiResult-header').textContent).toBe('AI Answer');
-            expect($('.articleList__aiResult .thmScoreboard__loading-spinner')).not.toBeNull();
+            expect($('[data-ai-result-header]').textContent).toBe('AI Answer');
+            expect($('[data-ai-result] [data-loading]')).not.toBeNull();
         });
 
         it('does not ask for queries shorter than 2 characters', async () => {
@@ -326,24 +326,24 @@ describe('frontpageFilters', () => {
             await vi.advanceTimersByTimeAsync(0);
 
             // Spinner is gone, but nothing is shown yet.
-            expect($('.articleList__aiResult .thmScoreboard__loading-spinner')).toBeNull();
-            expect($('.articleList__aiResult-answer')).toBeNull();
-            expect($('.articleList__aiResult-error')).toBeNull();
+            expect($('[data-ai-result] [data-loading]')).toBeNull();
+            expect($('[data-ai-answer]')).toBeNull();
+            expect($('[data-ai-error]')).toBeNull();
 
             await vi.advanceTimersByTimeAsync(500);
-            const answer = $('.articleList__aiResult-answer');
+            const answer = $('[data-ai-answer]');
             expect(answer.querySelector('strong').textContent).toBe('prepared statements');
             expect(answer.querySelector('script')).toBeNull();
             expect(answer.querySelector('img').hasAttribute('onerror')).toBe(false);
 
             // Matched articles (unknown uids dropped) appear in source order, not yet revealed.
             expect(listTitles()).toEqual(['Cross-site scripting', 'SQL injection 101']);
-            expect($$('.articleList__revealItem').map((i) => i.style.transitionDelay)).toEqual(['0ms', '150ms']);
-            expect($$('.articleList__revealItem.is-revealed')).toHaveLength(0);
+            expect($$('[data-reveal]').map((i) => i.style.transitionDelay)).toEqual(['0ms', '150ms']);
+            expect($$('[data-reveal].is-revealed')).toHaveLength(0);
 
             await settle();
             expect(answer.style.maxHeight).toBe('321px');
-            expect($$('.articleList__revealItem.is-revealed')).toHaveLength(2);
+            expect($$('[data-reveal].is-revealed')).toHaveLength(2);
         });
 
         it('grows the result box from the spinner\'s height', async () => {
@@ -353,7 +353,7 @@ describe('frontpageFilters', () => {
             await type('sqli');
             await pressEnter();
 
-            expect($('.articleList__aiResult-body').style.minHeight).toBe('80px');
+            expect($('[data-ai-result-body]').style.minHeight).toBe('80px');
         });
 
         it('shows the "no results" message when there is no answer', async () => {
@@ -363,8 +363,8 @@ describe('frontpageFilters', () => {
             await pressEnter();
             await settle();
 
-            expect($('.articleList__aiResult-error').textContent).toBe(NO_RESULTS_MESSAGE);
-            expect($('.articleList__aiResult-answer')).toBeNull();
+            expect($('[data-ai-error]').textContent).toBe(NO_RESULTS_MESSAGE);
+            expect($('[data-ai-answer]')).toBeNull();
             // Sources are still matched even without an answer.
             expect(listTitles()).toEqual(['SQL injection 101']);
         });
@@ -376,7 +376,7 @@ describe('frontpageFilters', () => {
             await pressEnter();
             await settle();
 
-            expect($('.articleList__aiResult-error').textContent).toBe(NO_RESULTS_MESSAGE);
+            expect($('[data-ai-error]').textContent).toBe(NO_RESULTS_MESSAGE);
             expect(listTitles()).toEqual([]);
         });
 
@@ -389,8 +389,8 @@ describe('frontpageFilters', () => {
             await settle();
 
             expect(console.log).toHaveBeenCalledWith(error);
-            expect($('.articleList__aiResult-error').textContent).toBe(ERROR_MESSAGE);
-            expect($('.articleList__aiResult .thmScoreboard__loading-spinner')).toBeNull();
+            expect($('[data-ai-error]').textContent).toBe(ERROR_MESSAGE);
+            expect($('[data-ai-result] [data-loading]')).toBeNull();
             expect(listTitles()).toEqual([]);
         });
 
@@ -402,15 +402,15 @@ describe('frontpageFilters', () => {
             await type('first');
             await pressEnter();
             await settle();
-            expect($('.articleList__aiResult-error').textContent).toBe(ERROR_MESSAGE);
+            expect($('[data-ai-error]').textContent).toBe(ERROR_MESSAGE);
 
             reply = Promise.resolve({ data: { answer: 'Second answer', sources: [] } });
             await type('second');
             await pressEnter();
-            expect($('.articleList__aiResult-error')).toBeNull();
+            expect($('[data-ai-error]')).toBeNull();
             await settle();
 
-            expect($('.articleList__aiResult-answer').textContent.trim()).toBe('Second answer');
+            expect($('[data-ai-answer]').textContent.trim()).toBe('Second answer');
         });
 
         it('asking again before the previous answer is revealed only shows the newest answer', async () => {
@@ -428,7 +428,7 @@ describe('frontpageFilters', () => {
             await pressEnter();
             await settle();
 
-            expect($('.articleList__aiResult-answer').textContent.trim()).toBe('New answer');
+            expect($('[data-ai-answer]').textContent.trim()).toBe('New answer');
             expect(listTitles()).toEqual(['Brannmur i hjemmenettet']);
         });
 
@@ -449,7 +449,7 @@ describe('frontpageFilters', () => {
             pending[0]({ data: { answer: 'Old answer', sources: [] } });
             await settle();
 
-            expect($('.articleList__aiResult-answer').textContent.trim()).toBe('New answer');
+            expect($('[data-ai-answer]').textContent.trim()).toBe('New answer');
         });
 
         it('switching AI search off resets the answer and replays the filtered list', async () => {
@@ -459,22 +459,22 @@ describe('frontpageFilters', () => {
             await type('sqli');
             await pressEnter();
             await settle();
-            expect($('.articleList__aiResult-answer')).not.toBeNull();
+            expect($('[data-ai-answer]')).not.toBeNull();
 
             aiToggle().click();
             await vi.advanceTimersByTimeAsync(0);
-            expect($('.articleList__aiResult')).toBeNull();
+            expect($('[data-ai-result]')).toBeNull();
             // List is cleared and re-filtered (search "sqli" + programming subject → nothing).
             expect(listTitles()).toEqual([]);
             expect(searchInput().getAttribute('placeholder')).toBe('Search');
 
             await type('');
             expect(listTitles()).toEqual(['Vue reactivity']);
-            expect($$('.articleList__revealItem.is-revealed')).toHaveLength(1);
+            expect($$('[data-reveal].is-revealed')).toHaveLength(1);
 
             // Turning it back on starts from a clean slate.
             await enableAi();
-            expect($('.articleList__aiResult')).toBeNull();
+            expect($('[data-ai-result]')).toBeNull();
         });
 
         it('switching AI off while an answer is pending cancels its reveal', async () => {
@@ -489,7 +489,7 @@ describe('frontpageFilters', () => {
             aiToggle().click();
             await settle();
 
-            expect($('.articleList__aiResult')).toBeNull();
+            expect($('[data-ai-result]')).toBeNull();
             expect(listTitles()).toEqual([]);
         });
     });

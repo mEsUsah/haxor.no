@@ -6,7 +6,6 @@
 {% if entry.articleSubject|length %}
     {% set theme = entry.articleSubject.one().slug %}
 {% endif %}
-{% set themeClass = "category__icon--" ~ theme  %}
 
 {% if ctfWriteup %}
     {% set image = entry.ctfPlatform.one().articleImage.one() %}
@@ -42,7 +41,7 @@
 
             {% if showCategory %}
                 <div class="articleBanner__categoryIcon">
-                    <div class="category__icon {{ themeClass }}"></div>
+                    <div data-subject="{{ theme }}" class="h-[inherit] bg-(image:--subject-icon) bg-(position:--subject-icon-position) bg-(size:--subject-icon-size) bg-no-repeat"></div>
                 </div>
             {% endif %}
 

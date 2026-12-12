@@ -17,7 +17,7 @@
             <div class="bookList__item--illustrationWrapper">
                 <img class="bookList__item--image" src="{{book.bookImage.one().getUrl(thumb)}}" alt="book cover" loading="lazy">
                 <div class="bookList__item--categoryIcon">
-                    <div class="category__icon category__icon--{{ theme }}"></div>
+                    <div data-subject="{{ theme }}" class="h-[inherit] bg-(image:--subject-icon) bg-(position:--subject-icon-position) bg-(size:--subject-icon-size) bg-no-repeat"></div>
                 </div>
             </div>
             

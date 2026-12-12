@@ -26,7 +26,7 @@
 <div class="certList__item-modal-wrapper" data-target-modal="{{blockIndex}}-{{loop.index0}}">
     <div class="certList__item-icon"></div>
     <div class="certList__item-categoryIcon">
-        <div class="category__icon category__icon--{{ theme }}"></div>
+        <div data-subject="{{ theme }}" class="h-[inherit] bg-(image:--subject-icon) bg-(position:--subject-icon-position) bg-(size:--subject-icon-size) bg-no-repeat"></div>
     </div>
     <div class="certList__item-modal-wrapper-close" data-close-modal="{{blockIndex}}-{{loop.index0}}"></div>
     <div class="certList__item-modal-content">

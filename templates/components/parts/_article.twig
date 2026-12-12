@@ -1,7 +1,8 @@
+{# Article card. Keep in sync with resources/js/veiws/ArticleItem.vue (frontpage). #}
 {% set articleImage = article.articleImage.one() %}
 {% set imageFocalX = articleImage.focalPoint["x"] %}
 {% set imageFocalY = articleImage.focalPoint["y"] %}
-{% set modifier = modifier|default(NULL) %}
+{% set inline = inline|default(false) %}
 {% set articleListThumb = {
     mode: "crop",
     width: 310,
@@ -16,23 +17,26 @@
 {% else %}
     {% set theme = "default" %}
 {% endif %}
+{% set isNorwegian = article.site.handle == "default" %}
 
-<a href="{{ article.getUrl() }}" class="articleList__item category__color--{{theme}} {{modifier ? modifier}}" >
-    <div class="articleList__item--image" style="background-image: url('{{ articleImage.getUrl(articleListThumb) }}');"></div>
-    <div class="articleList__item--headline">{{article.title}}</div>
-    <i class="category__icon category__icon--{{ theme }} {{article.site.handle == "default" or article.site.handle == "haxorNoKids"  ? "entry__category--twoOfTwo" : "entry__category--single"}}" ></i>
+<a href="{{ article.getUrl() }}" data-subject="{{ theme }}"
+    class="group relative {{ inline ? 'm-0' : 'm-[10px_1%]' }} w-full max-w-[310px] min-w-[220px] overflow-hidden rounded-[3px] bg-(--subject-color) text-center text-white no-underline shadow-[0_0_5px_rgba(0,0,0,0.15)]">
+    <div class="h-[210px] max-w-full bg-cover bg-center transition-all duration-250 ease-out md:group-hover:opacity-30 md:group-hover:grayscale" style="background-image: url('{{ articleImage.getUrl(articleListThumb) }}');"></div>
+    <div class="absolute left-1/2 top-2 w-[200px] -translate-x-1/2 font-raleway font-bold text-shadow-[0_0_3px_#000]">{{article.title}}</div>
+    <i aria-hidden="true" class="absolute left-1/2 top-1/2 h-[60px] w-[60px] {{ isNorwegian ? 'translate-x-[calc(-50%+15px)]' : '-translate-x-1/2' }} translate-y-[80%] scale-40 rounded-full bg-white bg-(image:--subject-icon) bg-(position:--subject-icon-position) bg-(size:--subject-icon-size) bg-no-repeat transition-[translate,scale] duration-300 ease-[cubic-bezier(0.175,0.885,0.32,1.175)] md:group-hover:-translate-x-1/2 md:group-hover:-translate-y-[90%] md:group-hover:scale-100 md:group-hover:delay-100"></i>
 
     {% if article.teaser|length %}
-        <div class="articleList__item--teaser">{{article.teaser}}</div>
+        <div class="absolute left-1/2 top-[55%] box-border -translate-x-1/2 font-raleway font-light opacity-0 transition-all duration-250 ease-out md:group-hover:opacity-100 max-md:top-[30%] max-md:w-[200px] max-md:rounded max-md:bg-black/50 max-md:p-[5px] max-md:opacity-100 max-md:text-shadow-[0_0_3px_#000]">{{article.teaser}}</div>
     {% endif %}
 
-    {% if article.site.handle == "default" or article.site.handle == "haxorNoKids" %}
-        <i class="flag__icon--flagNo entry__category--oneOfTwo"></i>
+    {% if isNorwegian %}
+        <i aria-hidden="true" class="absolute left-1/2 top-[72%] box-border h-[22px] w-[22px] translate-x-[calc(-50%-15px)] translate-y-[89%] rounded-full border border-white bg-flag-no bg-[length:35px_26px] bg-[position:-7px_-3px] transition-[translate] duration-300 ease-[cubic-bezier(0.175,0.885,0.32,1.175)] md:group-hover:-translate-x-[170%] md:group-hover:-translate-y-[455%] md:group-hover:delay-100"></i>
     {% endif %}
 
-    {% if article.sectionId == 10 %}
-        <div class="articleList__item--progress-wrapper">
-            <div class="articleList__item--progress-bar" data-lesson-module-id="{{article.id}}" data-lesson-module-tasks="{{ craft.haxorLesson.getEntryTaskN(article) }}"></div>
+    {% if article.section.handle == "lesson" %}
+        {# Height of the bar is set by lessonTasks.js from the reader's progress #}
+        <div class="absolute bottom-[15px] left-[15px] box-border h-[calc(100%-30px)] w-2.5 rounded-[3px] border-2 border-black bg-content-bg">
+            <div class="absolute bottom-0 left-0 w-full bg-success transition-[height] duration-500" data-lesson-module-id="{{article.id}}" data-lesson-module-tasks="{{ craft.haxorLesson.getEntryTaskN(article) }}"></div>
         </div>
     {% endif %}
 </a>

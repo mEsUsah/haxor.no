@@ -75,3 +75,128 @@
 @utility bg-flag-uk {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='a'%3E%3Cpath d='M0 0v30h60V0z'/%3E%3C/clipPath%3E%3CclipPath id='b'%3E%3Cpath d='M30 15h30v15zv15H0zH0V0zV0h30z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23a)'%3E%3Cpath fill='%23012169' d='M0 0v30h60V0z'/%3E%3Cpath stroke='%23fff' stroke-width='6' d='M0 0l60 30m0-30L0 30'/%3E%3Cpath stroke='%23C8102E' stroke-width='4' d='M0 0l60 30m0-30L0 30' clip-path='url(%23b)'/%3E%3Cpath stroke='%23fff' stroke-width='10' d='M30 0v30M0 15h60'/%3E%3Cpath stroke='%23C8102E' stroke-width='6' d='M30 0v30M0 15h60'/%3E%3C/g%3E%3C/svg%3E");
 }
+
+/*
+ * Article subjects (category "theme"). The subject comes from content, so it is
+ * set with data-subject="<slug>" and exposed as variables:
+ *   --subject-icon, --subject-icon-size, --subject-icon-position, --subject-color
+ * Use them with e.g. bg-(image:--subject-icon) bg-(size:--subject-icon-size).
+ */
+@layer components {
+    [data-subject] {
+        --subject-icon: none;
+        --subject-icon-size: 80%;
+        --subject-icon-position: center;
+        --subject-color: #000;
+    }
+    [data-subject="linux"] {
+        --subject-icon: url("/resources/svg/linux.svg");
+        --subject-color: #ffa000;
+    }
+    [data-subject="python"] {
+        --subject-icon: url("/resources/svg/python.svg");
+        --subject-color: #3b77aa;
+    }
+    [data-subject="arduino"] {
+        --subject-icon: url("/resources/svg/arduino.svg");
+        --subject-color: #00979c;
+    }
+    [data-subject="simulator"] {
+        --subject-icon: url("/resources/svg/joystick.svg");
+        --subject-color: #8f00c7;
+    }
+    [data-subject="networking"] {
+        --subject-icon: url("/resources/svg/network.svg");
+    }
+    [data-subject="android"] {
+        --subject-icon: url("/resources/svg/android_head.svg");
+        --subject-icon-size: 70%;
+        --subject-icon-position: 55% 45%;
+    }
+    [data-subject="web"] {
+        --subject-icon: url("/resources/svg/web.svg");
+        --subject-icon-size: 100%;
+        --subject-color: #2196f3;
+    }
+    [data-subject="windows"] {
+        --subject-icon: url("/resources/svg/windows.svg");
+        --subject-icon-size: 60%;
+    }
+    [data-subject="kids"] {
+        --subject-icon: url("/resources/svg/teddybear.svg");
+        --subject-icon-position: 50% 75%;
+    }
+    [data-subject="microbit"] {
+        --subject-icon: url("data:image/svg+xml,%3csvg role='img' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3e%3ctitle%3emicro:bit icon%3c/title%3e%3cpath d='M6.857 5.143A6.865 6.865 0 000 12a6.864 6.864 0 006.857 6.857h10.287A6.863 6.863 0 0024 12c0-3.781-3.075-6.857-6.856-6.857zm0 2.744h10.287A4.117 4.117 0 0121.257 12a4.119 4.119 0 01-4.113 4.116H6.857A4.12 4.12 0 012.743 12a4.118 4.118 0 014.114-4.113zm10.168 2.729a1.385 1.385 0 10.003 2.77 1.385 1.385 0 00-.003-2.77zm-10.166 0a1.385 1.385 0 10-.003 2.771 1.385 1.385 0 00.003-2.77Z'/%3e%3c/svg%3e");
+        --subject-color: #99c2f7;
+    }
+    [data-subject="mods"], [data-subject="modifikasjon"] {
+        --subject-icon: url("/resources/svg/screwdriver.svg");
+        --subject-icon-size: 70%;
+        --subject-color: #4caf50;
+    }
+    [data-subject="computers"] {
+        --subject-icon: url("/resources/svg/computer.svg");
+        --subject-icon-size: 70%;
+    }
+    [data-subject="thoughts"] {
+        --subject-icon: url("/resources/svg/thinking.svg");
+        --subject-icon-size: 70%;
+        --subject-color: #ca0000;
+    }
+    [data-subject="prosjektledelse"] {
+        --subject-icon: url("/resources/svg/user_group.svg");
+        --subject-icon-size: 70%;
+    }
+    [data-subject="security"] {
+        --subject-icon: url("/resources/svg/lock.svg");
+        --subject-icon-size: 69%;
+        --subject-icon-position: 50% 40%;
+    }
+    [data-subject="cooling"] {
+        --subject-icon: url("/resources/svg/cooling.svg");
+        --subject-icon-size: 120%;
+    }
+    [data-subject="php"] {
+        --subject-icon: url("/resources/svg/php.svg");
+        --subject-icon-size: 78%;
+        --subject-icon-position: 50% 60%;
+        --subject-color: #5459c5;
+    }
+    [data-subject="instrument"] {
+        --subject-icon: url("/resources/svg/tone.svg");
+        --subject-icon-size: 58%;
+        --subject-icon-position: 46% 48%;
+    }
+    [data-subject="gaming"] {
+        --subject-icon: url("/resources/svg/gamepad.svg");
+        --subject-icon-position: 50% 40%;
+    }
+    [data-subject="devops"] {
+        --subject-icon: url("/resources/svg/devops.svg");
+        --subject-icon-size: 90%;
+    }
+    [data-subject="dsa"] {
+        --subject-icon: url("/resources/svg/dsa.svg");
+        --subject-icon-position: 60% 50%;
+    }
+    [data-subject="info"] {
+        --subject-icon: url("data:image/svg+xml,%3csvg aria-hidden='true' focusable='false' data-prefix='fas' data-icon='info' role='img' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 512' class=''%3e%3cpath fill='currentColor' d='M20 424.229h20V279.771H20c-11.046 0-20-8.954-20-20V212c0-11.046 8.954-20 20-20h112c11.046 0 20 8.954 20 20v212.229h20c11.046 0 20 8.954 20 20V492c0 11.046-8.954 20-20 20H20c-11.046 0-20-8.954-20-20v-47.771c0-11.046 8.954-20 20-20zM96 0C56.235 0 24 32.235 24 72s32.235 72 72 72 72-32.235 72-72S135.764 0 96 0z' class=''%3e%3c/path%3e%3c/svg%3e");
+        --subject-icon-size: 20%;
+    }
+    [data-subject="radio"] {
+        --subject-icon: url("/resources/svg/radio.svg");
+        --subject-icon-size: 60%;
+    }
+    /* Language filters on the frontpage */
+    [data-subject="nb"] {
+        --subject-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 800'%3E%3Cpath fill='%23ef2b2d' d='M0 0h1100v800H0z'/%3E%3Cpath fill='%23fff' d='M300 0h200v800H300z'/%3E%3Cpath fill='%23fff' d='M0 300h1100v200H0z'/%3E%3Cpath fill='%23002868' d='M350 0h100v800H350z'/%3E%3Cpath fill='%23002868' d='M0 350h1100v100H0z'/%3E%3C/svg%3E");
+        --subject-icon-size: 150%;
+        --subject-icon-position: 40% center;
+    }
+    [data-subject="en"] {
+        --subject-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='a'%3E%3Cpath d='M0 0v30h60V0z'/%3E%3C/clipPath%3E%3CclipPath id='b'%3E%3Cpath d='M30 15h30v15zv15H0zH0V0zV0h30z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23a)'%3E%3Cpath fill='%23012169' d='M0 0v30h60V0z'/%3E%3Cpath stroke='%23fff' stroke-width='6' d='M0 0l60 30m0-30L0 30'/%3E%3Cpath stroke='%23C8102E' stroke-width='4' d='M0 0l60 30m0-30L0 30' clip-path='url(%23b)'/%3E%3Cpath stroke='%23fff' stroke-width='10' d='M30 0v30M0 15h60'/%3E%3Cpath stroke='%23C8102E' stroke-width='6' d='M30 0v30M0 15h60'/%3E%3C/g%3E%3C/svg%3E");
+        --subject-icon-size: 200%;
+        --subject-icon-position: 60% center;
+    }
+}

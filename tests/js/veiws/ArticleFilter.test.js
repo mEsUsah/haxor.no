@@ -3,12 +3,13 @@ import { mount } from '@vue/test-utils';
 import ArticleFilter from '../../../resources/js/veiws/ArticleFilter.vue';
 
 describe('ArticleFilter', () => {
-    it('renders a checkbox styled by its name', () => {
+    it('renders a checkbox showing the icon for its name', () => {
         const wrapper = mount(ArticleFilter, { props: { name: 'security', subject: 'security' } });
         const input = wrapper.get('input');
 
         expect(input.attributes('type')).toBe('checkbox');
-        expect(input.classes()).toEqual(['article-filter', 'article-filter--security']);
+        expect(input.attributes('data-filter')).toBe('security');
+        expect(input.attributes('data-subject')).toBe('security');
         expect(input.element.checked).toBe(false);
     });
 

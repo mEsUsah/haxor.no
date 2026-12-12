@@ -34,9 +34,12 @@ export const PAGES = {
     'portfolio-thm': '/en/portfolio/thm-scoreboard',
     'portfolio-snake': '/no/portfolio/snake',
     'not-found': '/en/this-page-does-not-exist',
-    // Interactions: [path, selector to click before the screenshot]
+    // Interactions: [path, selector to click before the screenshot, 'click' | 'hover']
     'menu-open': ['/en/article/hosting-geoserver', '[data-menu-button]'],
     'menu-open-no': ['/no/', '[data-menu-button]'],
+    'home-card-hover': ['/en/', '[data-frontpage-filter-vue] a[href*="/article/"]', 'hover'],
+    'home-filters-open': ['/en/', '[data-frontpage-filter-vue] button:has-text("Filter")'],
+    'home-ai-on': ['/en/', '[data-frontpage-filter-vue] button[role=switch]:visible'],
 };
 
 const VIEWPORTS = {
@@ -58,7 +61,7 @@ for (const [vpName, viewport] of Object.entries(VIEWPORTS)) {
         hasTouch: vpName === 'mobile',
     });
     for (const [pageName, target] of Object.entries(PAGES)) {
-        const [path, click] = Array.isArray(target) ? target : [target];
+        const [path, selector, action = 'click'] = Array.isArray(target) ? target : [target];
         if (filter && !filter.split(',').some((f) => pageName.includes(f))) continue;
         const page = await context.newPage();
         try {
@@ -73,9 +76,12 @@ for (const [vpName, viewport] of Object.entries(VIEWPORTS)) {
             });
             await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
             await page.waitForTimeout(1500);
-            if (click) {
-                await page.click(click);
-                await page.waitForTimeout(800);
+            if (selector) {
+                const element = page.locator(selector).first();
+                if (await element.isVisible()) {
+                    await (action === 'hover' ? element.hover() : element.click());
+                    await page.waitForTimeout(800);
+                }
             }
             await page.screenshot({ path: `${outDir}${pageName}.${vpName}.png`, fullPage: true });
             await page.screenshot({ path: `${outDir}${pageName}.${vpName}.top.png` });
