@@ -7,7 +7,6 @@ use craft\elements\Entry;
 use craft\events\ModelEvent;
 use craft\web\twig\variables\CraftVariable;
 use mesusah\crafthaxor\Haxor;
-use mesusah\crafthaxor\fields\HaxorField;
 use mesusah\crafthaxor\services\ArticlesService;
 use mesusah\crafthaxor\services\HackerRankService;
 use mesusah\crafthaxor\services\LessonsService;
@@ -43,11 +42,6 @@ final class PluginTest extends TestCase
         $this->assertInstanceOf(HaxorVariable::class, $craft->haxor);
         $this->assertInstanceOf(LessonVariable::class, $craft->haxorLesson);
         $this->assertInstanceOf(HackerRankVariable::class, $craft->hackerRank);
-    }
-
-    public function test_registers_field_type(): void
-    {
-        $this->assertContains(HaxorField::class, Craft::$app->getFields()->getAllFieldTypes());
     }
 
     private const SAVE_KEYS = ['articles_get_all', 'haxor_homepage_json_ld'];

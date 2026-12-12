@@ -5,7 +5,7 @@ import { importFresh, click } from '../helpers.js';
 const header = `
     <header data-header class="active">
         <button class="hamburger hamburger--collapse" type="button" data-menu-button data-button-accordian="hamburger-menu"></button>
-        <div class="menu__wrapper" data-target-accordian="hamburger-menu" data-menu-content></div>
+        <div class="menu__wrapper" data-target-accordian="hamburger-menu"></div>
     </header>
 `;
 const sidebar = `<div class="article__sidebar lesson"></div>`;
@@ -25,8 +25,10 @@ afterEach(() => {
 });
 
 describe('menu', () => {
-    it('toggles the hamburger button on click', async () => {
-        (await load(header)).init();
+    // Note: templates never render [data-menu-content], so in production this listener is never
+    // attached — the hamburger is toggled by accordian.js via data-button-accordian instead.
+    it('toggles the hamburger button on click when [data-menu-content] exists', async () => {
+        (await load(header.replace('data-target-accordian="hamburger-menu"', 'data-target-accordian="hamburger-menu" data-menu-content'))).init();
         const button = $('[data-menu-button]');
 
         click(button);
@@ -60,9 +62,15 @@ describe('menu', () => {
         expect($('[data-header]').classList.contains('active')).toBe(true);
     });
 
-    it('keeps the header visible while the menu is open, even when scrolling down', async () => {
+    it('does not wire the hamburger without [data-menu-content] (real header markup)', async () => {
         (await load(header)).init();
         click($('[data-menu-button]'));
+        expect($('[data-menu-button]').classList.contains('is-active')).toBe(false);
+    });
+
+    it('keeps the header visible while the menu is open, even when scrolling down', async () => {
+        (await load(header)).init();
+        $('[data-menu-button]').classList.add('is-active'); // set by accordian.js in production
         scrollTo(1000);
         expect($('[data-header]').classList.contains('active')).toBe(true);
     });
