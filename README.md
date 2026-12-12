@@ -18,21 +18,28 @@ cd haxor.no
 ddev start
 ddev composer install
 
-# Install and build frontend dependencies
-npm install
-npm run prod
+# Install frontend dependencies (Node 22, runs inside ddev)
+ddev npm install
+
+# Start the Vite dev server (needed in dev for CSS/JS)
+ddev npm run dev
 
 # Build Database
 ddev craft install
 ```
 
 ## Testing
-To run all test i dev, run this command:
+To run all test i dev, run these commands:
 ```bash
 ddev php ./vendor/bin/phpunit
+ddev npm test
 ```
 
 ## Production
+
+### Deploy
+Run `./deploy.sh` on the server. It pulls `master`, installs Composer dependencies, runs `craft up`,
+and builds CSS/JS with `npm ci && npm run prod` (Node 22). `web/dist` is not committed.
 
 ### Queue worker
 Craft's default "run queue automatically" behavior triggers an internal HTTP request back to

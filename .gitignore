@@ -9,7 +9,8 @@ npm-debug.log
 plugins/tryhackme
 .phpunit.cache
 
-# Vite build files
-#/web/dist/*
+# Vite build files (built on deploy)
+/web/dist
+/.npm-cache
 # JS test coverage
 /coverage
