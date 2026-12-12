@@ -1,7 +1,24 @@
-<div class="courseList__item--wrapper">
-    <div class="courseList__item--icon"></div>
-    <div class="courseList__item--header">
-        <div class="courseList__item--illustration">
+{% set diceClasses = {
+    1: 'bg-icon-dice-1', 2: 'bg-icon-dice-2', 3: 'bg-icon-dice-3',
+    4: 'bg-icon-dice-4', 5: 'bg-icon-dice-5', 6: 'bg-icon-dice-6',
+} %}
+{% set gradeClasses = {
+    pass: 'bg-icon-grade-pass', a: 'bg-icon-grade-a', b: 'bg-icon-grade-b',
+    c: 'bg-icon-grade-c', d: 'bg-icon-grade-d', e: 'bg-icon-grade-e',
+} %}
+{% set platformClasses = {
+    linkedinlearning: 'top-[5px] h-5 w-[90px] bg-[url(/resources/svg/linkedin_learning.svg)]',
+    udemy: 'top-[3px] h-5 w-[70px] bg-[url(/resources/svg/udemy_learning.svg)]',
+    noroff: 'top-1 h-5 w-16 bg-[url(/resources/svg/noroff.svg)]',
+    'cisco-netacad': 'top-[5px] h-[25px] w-[109px] bg-[url(/resources/svg/cisco_netacad.svg)]',
+    tryhackme: 'top-2 h-[39px] w-[70px] bg-[url(/resources/svg/tryhackme.svg)]',
+    openedg: 'top-[5px] h-5 w-20 bg-[url(/resources/png/open_edg.png)]',
+} %}
+{% set platform = course.coursePlatform.one() %}
+<div class="relative mx-auto my-10 flex max-w-[720px] flex-col rounded-md border-2 border-solid border-[#cccccc] bg-[#cccccc] pb-[50px] text-black md:border-0 md:p-5 md:pb-[50px] max-md:mx-2.5 max-md:my-0 max-sm:mx-5 max-sm:my-[30px]">
+    <div class="absolute left-0 top-0 z-1 size-[50px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-solid border-[#cccccc] bg-white bg-no-repeat max-sm:size-[30px] bg-[url(/resources/svg/education.svg)] bg-center bg-[length:80%]"></div>
+    <div class="flex flex-col md:flex-row">
+        <div class="relative">
             {% if course.courseTheme|length %}
                 {% set theme = course.courseTheme.one().slug %}
             {% else %}
@@ -10,42 +27,42 @@
             {% set thumb = {
                 transform: 'articleThumbnail',
             } %}
-            <img class="courseList__item--image" src="{{course.courseImage.one().getUrl(thumb)}}" alt="course logo" loading="lazy">
-            <div class="courseList__item--categoryIcon">
+            <img class="h-[150px] w-full rounded-t-[5px] object-cover object-center md:w-[230px] md:rounded-[3px]" src="{{course.courseImage.one().getUrl(thumb)}}" alt="course logo" loading="lazy">
+            <div class="absolute right-[5px] top-[5px] z-1 size-[30px] rounded-full bg-white opacity-90">
                 <div data-subject="{{ theme }}" class="h-[inherit] bg-(image:--subject-icon) bg-(position:--subject-icon-position) bg-(size:--subject-icon-size) bg-no-repeat"></div>
             </div>
             
         </div>
-        <div class="courseList__item--description">
-            <h3>{{course.title}}</h3>
-            <p><span class="courseList__item--platform courseList__item--platform-{{ course.coursePlatform.one().slug }}"></span> - {{course.courseInstructor}} - {{course.courseLengthHours >= 0 ? course.courseLengthHours ~ "t, "}}{{course.courseLengthMinutes}}m</p>
+        <div class="ml-[5px] md:ml-5 [&_p]:m-0 [&_p:nth-of-type(2)]:mt-2.5">
+            <h3 class="m-0 text-[21px] leading-[21px]">{{course.title}}</h3>
+            <p>{% if platform %}<span class="relative inline-block bg-contain bg-left bg-no-repeat {{ platformClasses[platform.slug] ?? '' }}"></span> - {% endif %}{{course.courseInstructor}} - {{course.courseLengthHours >= 0 ? course.courseLengthHours ~ "t, "}}{{course.courseLengthMinutes}}m</p>
             {{course.description}}
         </div>
     </div>
-    <div class="courseList__item--review">
-        <p>
+    <div class="ml-[5px] mt-[5px]">
+        <p class="m-0">
             {% if course.reviewScore is defined and course.reviewScore|length %}
-                <span class="courseList__item--reviewScore courseList__item--reviewScore-{{course.reviewScore}}"></span>
+                <span class="inline-block size-4 rotate-[14deg] bg-cover bg-center bg-no-repeat {{ diceClasses[course.reviewScore ~ ''] ?? '' }}"></span>
             {% endif %}
-            <span class="courseList__item--reviewScoreQuote">"{{course.reviewQuote}}"</span>
+            <span class="font-semibold italic">"{{course.reviewQuote}}"</span>
 
         </p>
         
     </div>
-    <div class="courseList__item--expanded" data-target-accordian="{{chapter}}-{{loop.index0}}">
+    <div class="ml-[5px] max-h-0 overflow-hidden transition-[max-height] duration-250 md:ml-0" data-target-accordian="{{chapter}}-{{loop.index0}}">
         {{course.review}}
         <p>
-            <span class="courseList__item--courseGrade courseList__item--courseGrade-{{course.courseGrade}}"></span>
+            <span class="relative top-1 inline-block size-5 bg-[length:19px] bg-center bg-no-repeat {{ gradeClasses[course.courseGrade ~ ''] ?? '' }}"></span>
             {% if course.courseCertificate is defined and course.courseCertificate|length %}
-                <a href="{{course.courseCertificate.one().getUrl()}}" target="_blank" class="courseList__item--courseDiploma"></a>
+                <a href="{{course.courseCertificate.one().getUrl()}}" target="_blank" class="relative top-1 inline-block size-5 bg-[url(/resources/svg/diploma.svg)] bg-cover bg-center bg-no-repeat"></a>
             {% endif %}
             <span> - {{course.courseCompletedDate|date("j. F Y")}}</span>
         </p>
     </div>
 
     
-    <button class="courseList__item--accordianButton-wrapper" data-button-accordian="{{chapter}}-{{loop.index0}}">
-        <div class="courseList__item--accordianButton-text {{course.courseCertificate|length ? 'courseList__item--accordianButton-textLong'}}">{{'Review'|t}} {{course.courseCertificate|length ? "and certificate"|t : "and result"|t}}</div>
-        <div class="courseList__item--accordianButton-icon"></div>
+    <button class="group absolute bottom-2.5 right-2.5 h-[30px] w-[245px] cursor-pointer border-0 bg-transparent text-white outline-none md:bottom-[14px] md:right-[14px]" data-button-accordian="{{chapter}}-{{loop.index0}}">
+        <div class="absolute right-5 top-1/2 -translate-y-1/2 rounded-l-xl bg-[#ea5252] py-[3px] pl-2.5 pr-5 text-[16px] leading-[16px] font-semibold {{course.courseCertificate|length ? 'w-[193px] rounded-r-xl' : 'w-[181px]'}}">{{'Review'|t}} {{course.courseCertificate|length ? "and certificate"|t : "and result"|t}}</div>
+        <div class="absolute right-0 top-1/2 size-[30px] -translate-y-1/2 rounded-full border-2 border-solid border-[#ea5252] bg-white bg-[url(/resources/svg/plus.svg)] bg-center bg-[length:80%] bg-no-repeat group-[.is-active]:bg-[url(/resources/svg/minus.svg)]"></div>
     </button>
 </div>

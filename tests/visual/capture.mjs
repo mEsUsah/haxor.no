@@ -37,12 +37,16 @@ export const PAGES = {
     'portfolio-thm': '/en/portfolio/thm-scoreboard',
     'portfolio-snake': '/no/portfolio/snake',
     'not-found': '/en/this-page-does-not-exist',
-    // Interactions: [path, selector to click before the screenshot, 'click' | 'hover']
+    // Interactions: [path, selector, 'click' | 'hover' | 'jsclick']. jsclick clicks
+    // through the DOM, for elements that are hidden until hover.
     'menu-open': ['/en/article/hosting-geoserver', '[data-menu-button]'],
     'menu-open-no': ['/no/', '[data-menu-button]'],
     'home-card-hover': ['/en/', '[data-frontpage-filter-vue] a[href*="/article/"]', 'hover'],
     'home-filters-open': ['/en/', '[data-frontpage-filter-vue] button:has-text("Filter")'],
     'home-ai-on': ['/en/', '[data-frontpage-filter-vue] button[role=switch]:visible'],
+    'about-accordion-open': ['/en/about-me', '[data-button-accordian]'],
+    'about-cert-hover': ['/en/about-me', 'div:has(> [data-open-modal])', 'hover'],
+    'about-cert-modal': ['/en/about-me', '[data-open-modal]', 'jsclick'],
 };
 
 const VIEWPORTS = {
@@ -81,7 +85,10 @@ for (const [vpName, viewport] of Object.entries(VIEWPORTS)) {
             await page.waitForTimeout(1500);
             if (selector) {
                 const element = page.locator(selector).first();
-                if (await element.isVisible()) {
+                if (action === 'jsclick') {
+                    await element.evaluate((el) => el.click());
+                    await page.waitForTimeout(800);
+                } else if (await element.isVisible()) {
                     await (action === 'hover' ? element.hover() : element.click());
                     await page.waitForTimeout(800);
                 }

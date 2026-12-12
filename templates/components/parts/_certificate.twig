@@ -9,43 +9,43 @@
     {% else %}
         {% set theme = "default" %}
     {% endif %}
-    <div class="certList__item">
-        <picture>
+    <div class="group relative [&:nth-of-type(5n)>picture]:mr-0">
+        <picture class="mb-[15px] mr-[15px] flex size-[78px] md:size-[215px]">
             <source srcset="{{ badge.getUrl(thumb) }}">
             <img src="{{ badge.getUrl() }}" alt="">
         </picture>
-        <div class="certList__item-modal-button" data-open-modal="{{blockIndex}}-{{loop.index0}}">
-            <div class="certList__item-modal-button-text">Read description</div>
-            <div class="certList__item-modal-button-icon"></div>
-            <div class="certList__item-modal-button-overlay"></div>
+        <div class="cursor-pointer text-white md:hidden md:group-hover:block" data-open-modal="{{blockIndex}}-{{loop.index0}}">
+            <div class="hidden md:absolute md:bottom-[30px] md:left-[5px] md:block md:w-[170px] md:translate-y-1/2 md:rounded-l-xl md:bg-[#ea5252] md:py-[3px] md:pl-2.5 md:pr-5 md:text-center md:font-[Arial] md:text-[16px] md:leading-[16px] md:font-semibold">Read description</div>
+            <div class="hidden md:absolute md:bottom-[30px] md:left-[180px] md:block md:size-[30px] md:translate-y-1/2 md:rounded-full md:border-2 md:border-solid md:border-[#ea5252] md:bg-white md:bg-[url(/resources/svg/plus.svg)] md:bg-center md:bg-[length:80%] md:bg-no-repeat"></div>
+            <div class="absolute left-0 top-0 size-full rounded-full md:hidden"></div>
         </div>
     </div>
 {% endif %}
 
 
-<div class="certList__item-modal-wrapper" data-target-modal="{{blockIndex}}-{{loop.index0}}">
-    <div class="certList__item-icon"></div>
-    <div class="certList__item-categoryIcon">
+<div class="fixed left-0 top-0 z-9999 hidden h-full max-h-screen max-w-screen flex-col rounded-md border-2 border-solid border-[#cccccc] bg-[#cccccc] py-5 pl-5 pr-0 text-black md:left-1/2 md:top-1/2 md:h-fit md:max-h-[80vh] md:w-full md:max-w-[720px] md:-translate-x-1/2 md:-translate-y-1/2 md:pb-0 [&.active]:flex" data-target-modal="{{blockIndex}}-{{loop.index0}}">
+    <div class="absolute left-0 top-0 z-1 size-[50px] rounded-full border-2 border-solid border-[#cccccc] bg-white bg-[url(/resources/svg/diploma.svg)] bg-[position:center_50%] bg-[length:60%] bg-no-repeat md:-translate-x-1/2 md:-translate-y-1/2"></div>
+    <div class="absolute left-[45px] top-0 z-1 size-[30px] rounded-full border-2 border-solid border-[#ccc] bg-white md:left-[18px] md:-translate-y-1/2">
         <div data-subject="{{ theme }}" class="h-[inherit] bg-(image:--subject-icon) bg-(position:--subject-icon-position) bg-(size:--subject-icon-size) bg-no-repeat"></div>
     </div>
-    <div class="certList__item-modal-wrapper-close" data-close-modal="{{blockIndex}}-{{loop.index0}}"></div>
-    <div class="certList__item-modal-content">
-        <div class="certList__item-header">
-            <picture>
+    <div class="absolute right-0 top-0 z-2 block size-[30px] rotate-45 cursor-pointer rounded-full border-2 border-solid border-[#ea5252] bg-white bg-[url(/resources/svg/plus.svg)] bg-center bg-[length:80%] bg-no-repeat md:translate-x-1/2 md:-translate-y-1/2" data-close-modal="{{blockIndex}}-{{loop.index0}}"></div>
+    <div class="overflow-y-auto pb-5 pr-5 md:pb-0">
+        <div class="flex flex-col md:mb-3 md:flex-row">
+            <picture class="mb-5 flex h-[200px] w-full md:m-0 md:w-auto">
                 <source srcset="{{ badge.getUrl(thumb) }}">
-                <img src="{{ badge.getUrl() }}" alt="">
+                <img class="mx-auto size-[200px] md:m-0 md:size-auto" src="{{ badge.getUrl() }}" alt="">
             </picture>
-            <div class="certList__item-description">
-                <h3>{{certificate.title}}</h3>
+            <div class="md:ml-5 [&_p]:mx-0 [&_p]:mb-0 [&_p]:mt-4 [&_p:nth-of-type(2)]:mt-2.5">
+                <h3 class="m-0 text-[21px] leading-[21px]">{{certificate.title}}</h3>
                 {{certificate.description}}
             </div>
         </div>
-        <p class="certList__item-reviewScoreQuote">"{{certificate.reviewQuote}}"</p>
-        <div class="certList__item-cert-review">
+        <p class="my-4 font-semibold italic md:mb-4 md:mt-0">"{{certificate.reviewQuote}}"</p>
+        <div>
             {{certificate.review}}
             <p>
                 {% if certificate.courseCertificateUrl is defined and certificate.courseCertificateUrl|length %}
-                    <a href="{{certificate.courseCertificateUrl}}" target="_blank" class="courseList__item--courseDiploma"></a>
+                    <a href="{{certificate.courseCertificateUrl}}" target="_blank" class="relative top-1 inline-block size-5 bg-[url(/resources/svg/diploma.svg)] bg-cover bg-center bg-no-repeat"></a>
                 {% endif %}
                 <span>{{certificate.courseCompletedDate|date("j. F Y")}}</span>
                 <span> - {{certificate.courseLengthHours >= 0 ? certificate.courseLengthHours ~ "t"}}</span>

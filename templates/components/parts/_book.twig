@@ -1,7 +1,11 @@
-<div class="courseList__item--wrapper">
-    <div class="bookList__item--icon"></div>
-    <div class="courseList__item--header">
-        <div class="bookList__item--illustration">
+{% set diceClasses = {
+    1: 'bg-icon-dice-1', 2: 'bg-icon-dice-2', 3: 'bg-icon-dice-3',
+    4: 'bg-icon-dice-4', 5: 'bg-icon-dice-5', 6: 'bg-icon-dice-6',
+} %}
+<div class="relative mx-auto my-10 flex max-w-[720px] flex-col rounded-md border-2 border-solid border-[#cccccc] bg-[#cccccc] pb-[50px] text-black md:border-0 md:p-5 md:pb-[50px] max-md:mx-2.5 max-md:my-0 max-sm:mx-5 max-sm:my-[30px]">
+    <div class="absolute left-0 top-0 z-1 size-[50px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-solid border-[#cccccc] bg-white bg-no-repeat max-sm:size-[30px] bg-[url(/resources/svg/book.svg)] bg-[position:center_42%] bg-[length:60%]"></div>
+    <div class="flex flex-col md:flex-row">
+        <div class="relative mx-auto w-fit">
             {% if book.courseTheme|length %}
                 {% set theme = book.courseTheme.one().slug %}
             {% else %}
@@ -14,31 +18,31 @@
                 format: 'webp'
             } %}
 
-            <div class="bookList__item--illustrationWrapper">
-                <img class="bookList__item--image" src="{{book.bookImage.one().getUrl(thumb)}}" alt="book cover" loading="lazy">
-                <div class="bookList__item--categoryIcon">
+            <div class="w-min">
+                <img class="h-[190px] max-sm:mt-1.5" src="{{book.bookImage.one().getUrl(thumb)}}" alt="book cover" loading="lazy">
+                <div class="absolute right-[5px] top-[5px] z-1 size-[30px] rounded-full bg-white opacity-90 max-sm:top-[11px]">
                     <div data-subject="{{ theme }}" class="h-[inherit] bg-(image:--subject-icon) bg-(position:--subject-icon-position) bg-(size:--subject-icon-size) bg-no-repeat"></div>
                 </div>
             </div>
             
         </div>
-        <div class="courseList__item--description">
-            <h3>{{book.title}}</h3>
+        <div class="ml-[5px] md:ml-5 [&_p]:m-0 [&_p:nth-of-type(2)]:mt-2.5">
+            <h3 class="m-0 text-[21px] leading-[21px]">{{book.title}}</h3>
             <p>{{book.writer}} - {{book.numberOfPages}} sider</p>
             {{book.description}}
         </div>
     </div>
-    <div class="courseList__item--review">
-        <p>
+    <div class="ml-[5px] mt-[5px]">
+        <p class="m-0">
             {% if book.reviewScore is defined and book.reviewScore|length %}
-                <span class="courseList__item--reviewScore courseList__item--reviewScore-{{book.reviewScore}}"></span>
+                <span class="inline-block size-4 rotate-[14deg] bg-cover bg-center bg-no-repeat {{ diceClasses[book.reviewScore ~ ''] ?? '' }}"></span>
             {% endif %}
-            <span class="courseList__item--reviewScoreQuote">"{{book.reviewQuote}}"</span>
+            <span class="font-semibold italic">"{{book.reviewQuote}}"</span>
 
         </p>
         
     </div>
-    <div class="courseList__item--expanded" data-target-accordian="{{chapter}}-{{loop.index0}}">
+    <div class="ml-[5px] max-h-0 overflow-hidden transition-[max-height] duration-250 md:ml-0" data-target-accordian="{{chapter}}-{{loop.index0}}">
         {{book.review}}
         <p>
             <span>{{book.postDate |date("j. F Y")}}</span>
@@ -46,8 +50,8 @@
     </div>
 
     
-    <button class="courseList__item--accordianButton-wrapper" data-button-accordian="{{chapter}}-{{loop.index0}}">
-        <div class="courseList__item--accordianButton-text courseList__item--accordianButton-textShort">{{ 'Review'|t }}</div>
-        <div class="courseList__item--accordianButton-icon"></div>
+    <button class="group absolute bottom-2.5 right-2.5 h-[30px] w-[245px] cursor-pointer border-0 bg-transparent text-white outline-none md:bottom-[14px] md:right-[14px]" data-button-accordian="{{chapter}}-{{loop.index0}}">
+        <div class="absolute right-5 top-1/2 -translate-y-1/2 rounded-l-xl bg-[#ea5252] py-[3px] pl-2.5 pr-5 text-[16px] leading-[16px] font-semibold w-[97px]">{{ 'Review'|t }}</div>
+        <div class="absolute right-0 top-1/2 size-[30px] -translate-y-1/2 rounded-full border-2 border-solid border-[#ea5252] bg-white bg-[url(/resources/svg/plus.svg)] bg-center bg-[length:80%] bg-no-repeat group-[.is-active]:bg-[url(/resources/svg/minus.svg)]"></div>
     </button>
 </div>
