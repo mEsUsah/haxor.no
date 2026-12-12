@@ -1,13 +1,14 @@
 /*
  * Site styles (Tailwind CSS v4).
  *
- * Migration from SCSS: the old styles in resources/scss are loaded in the
- * "legacy" layer, below Tailwind's utilities, so utilities always win.
- * Preflight (Tailwind's base reset) is off until the SCSS is gone.
+ * Tailwind's preflight reset is deliberately not loaded: the design is built
+ * on the browser's default styles (paragraph and heading margins, lists in
+ * CMS content, content-box sizing).
  */
-@layer theme, base, legacy, components, utilities;
+@layer theme, base, vendor, components, utilities;
 
 @import "tailwindcss/theme.css" layer(theme);
+@import "./prism.css" layer(vendor);
 @import "tailwindcss/utilities.css" layer(utilities);
 
 @source "../../templates";

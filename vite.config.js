@@ -52,7 +52,6 @@ export default ({ mode }) => {
                     phoneticAlphabet: './resources/js/portfolio/phonenticAlphabet/index.js',
                     qCodes: './resources/js/portfolio/qCodes/index.js',
                     styles: './resources/css/site.css',
-                    legacyStyles: './resources/scss/site.scss',
                 },
                 output: {
                     // entryFileNames: `js/site.js`,
