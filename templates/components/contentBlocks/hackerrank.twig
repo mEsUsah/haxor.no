@@ -1,22 +1,36 @@
 {% set hackerRankUser = "mEsUsah" %}
 {% set hackerRankData = craft.hackerRank.getScores(hackerRankUser) %}
 
-<div class="contentBlocks__hackerRank-wrapper">
-    <div class="contentBlocks__hackerRank-headline">
-        <img src="/resources/png/hackerrank_logo.png" alt="hackerrank logo">
-        <p><a href="https://www.hackerrank.com/{{hackerRankUser}}">@{{hackerRankUser}}</a></p>
+{% set iconClasses = {
+    python: 'right-1/2 top-1/2 size-9 bg-[url(/resources/svg/python.svg)]',
+    shell: 'right-1/2 top-1/2 size-[30px] bg-[url(/resources/svg/terminal.svg)]',
+    c: 'right-1/2 top-1/2 size-[30px] bg-[url(/resources/svg/c.svg)]',
+    cpp: 'right-1/2 top-1/2 size-[30px] bg-[url(/resources/svg/cpp.svg)]',
+    java: 'right-1/2 top-1/2 size-[30px] bg-[url(/resources/svg/java.svg)]',
+    databases: 'right-1/2 top-1/2 size-[30px] bg-[url(/resources/svg/database.svg)]',
+    sql: 'right-1/2 top-1/2 size-[30px] bg-[url(/resources/svg/database.svg)]',
+    regex: 'right-1/2 top-1/2 size-[30px] bg-[url(/resources/svg/regex.svg)]',
+    mathematics: 'right-1/2 top-1/2 size-[30px] bg-[url(/resources/svg/algorhythm.svg)]',
+    algorithms: 'right-[46%] top-[52%] size-[30px] bg-[url(/resources/svg/algorhythm.svg)]',
+    'data-structures': 'right-1/2 top-1/2 size-[30px] bg-[url(/resources/svg/datastructures.svg)]',
+} %}
+
+<div class="mx-auto my-5 rounded-md bg-[#cccccc] p-5 max-sm:mx-5 max-sm:my-[30px] max-sm:w-[calc(100%-80px)]">
+    <div>
+        <img class="w-full max-w-[410px]" src="/resources/png/hackerrank_logo.png" alt="hackerrank logo">
+        <p class="mb-0 ml-0 mr-2.5 mt-1 w-full"><a class="block rounded-md bg-[#ea5252] px-[5px] pb-1 pt-px font-semibold text-white no-underline" href="https://www.hackerrank.com/{{hackerRankUser}}">@{{hackerRankUser}}</a></p>
     </div>
 
     {% for score in hackerRankData.scores %}
         {% if score.practice is defined and score.practice.score > 50 %}
-            <div class="contentBlocks__hackerRank-item">
-                <div class="contentBlocks__hackerRank-iconWrapper">
-                    <div class="contentBlocks__hackerRank-icon contentBlocks__hackerRank-icon--{{ score.slug }}"></div>
+            <div class="my-2.5 flex flex-row items-center">
+                <div class="relative block size-[50px] bg-[url(/resources/svg/hackerrank-badge.svg)] bg-contain bg-center bg-no-repeat">
+                    <div class="absolute block -translate-y-1/2 translate-x-1/2 bg-contain bg-no-repeat {{ iconClasses[score.slug] ?? 'right-1/2 top-1/2 size-[30px]' }}"></div>
                 </div>
-                <div class="contentBlocks__hackerRank-dataWrapper">
-                    <p class="contentBlocks__hackerRank-name">{{ score.name }}</p>
-                    <p class="contentBlocks__hackerRank-rank">Rank: {{ score.practice.rank|number_format(0, '.', ' ') }} </p>
-                    <p class="contentBlocks__hackerRank-score">Score: {{ score.practice.score|number_format(0, '.', ' ') }}</p>
+                <div class="ml-2.5">
+                    <p class="m-0 font-display text-[18px]">{{ score.name }}</p>
+                    <p class="m-0 leading-[12px]">Rank: {{ score.practice.rank|number_format(0, '.', ' ') }} </p>
+                    <p class="m-0">Score: {{ score.practice.score|number_format(0, '.', ' ') }}</p>
                 </div>
             </div>
         {% endif %}

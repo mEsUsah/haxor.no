@@ -47,6 +47,8 @@ export const PAGES = {
     'about-accordion-open': ['/en/about-me', '[data-button-accordian]'],
     'about-cert-hover': ['/en/about-me', 'div:has(> [data-open-modal])', 'hover'],
     'about-cert-modal': ['/en/about-me', '[data-open-modal]', 'jsclick'],
+    'lesson-task-done': ['/no/leksjon/microbit-skumrings-rele', '[data-lesson-task-done]'],
+    'lesson-answer-wrong': ['/no/leksjon/microbit-skumrings-rele', '[data-lesson-task-answer-button]'],
 };
 
 const VIEWPORTS = {

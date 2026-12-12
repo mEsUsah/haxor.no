@@ -34,13 +34,13 @@ const chapter = (nr, withProgress = true) => `
         </div>
     </div>`;
 const taskDone = (ch, t) => `
-    <div class="contentBlocks__task--wrapper" data-lesson-id="42" data-lesson-ch="${ch}" data-lesson-t="${t}">
+    <div data-lesson-task data-lesson-id="42" data-lesson-ch="${ch}" data-lesson-t="${t}">
         <div class="contentBlocks__task--text">Do the thing</div>
         <button class="contentBlocks__task--button" data-lesson-task-done>Complete</button>
         <div class="lessonTask__icon"></div>
     </div>`;
 const sendInAnswer = (ch, t) => `
-    <div class="contentBlocks__task--wrapper" data-lesson-id="42" data-lesson-ch="${ch}" data-lesson-t="${t}">
+    <div data-lesson-task data-lesson-id="42" data-lesson-ch="${ch}" data-lesson-t="${t}">
         <form method="get" baseUrl="https://haxor.test/" onsubmit="return false;">
             <div class="contentBlocks__task--content">
                 <label for="a">What is the flag?</label>

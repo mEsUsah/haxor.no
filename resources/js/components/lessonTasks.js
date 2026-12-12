@@ -1,7 +1,7 @@
 export default {
     _lessonTaskDoneButtons  : document.querySelectorAll("[data-lesson-task-done]"),
     _lessonTaskAnswerButtons: document.querySelectorAll("[data-lesson-task-answer-button]"),
-    _lessonTaskDoneWrapper  : document.querySelectorAll(".contentBlocks__task--wrapper"),
+    _lessonTaskDoneWrapper  : document.querySelectorAll("[data-lesson-task]"),
     _lessonProgress         : document.querySelector("[data-lesson-progress]"),
     _chapters               : document.querySelectorAll("[data-chapter-target]"),
     _lessonModuleId         : document.querySelectorAll("[data-lesson-module-id]"),
