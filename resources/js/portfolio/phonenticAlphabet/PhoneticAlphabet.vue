@@ -18,8 +18,8 @@
             
             
             <div class="score-board">
-                <span class="portfolioTask__score">{{ score }} / {{ attempts }}</span>
-                <span class="portfolioTask__score">Streak: {{ streak }}</span>
+                <span data-score class="mr-1.5 inline-block rounded-sm bg-[rgb(73,73,167)] p-3.5 text-white">{{ score }} / {{ attempts }}</span>
+                <span data-score class="mr-1.5 inline-block rounded-sm bg-[rgb(73,73,167)] p-3.5 text-white">Streak: {{ streak }}</span>
             </div>
             
             <div class="word-display">

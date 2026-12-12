@@ -1,9 +1,9 @@
 <article>
-    <div class="portfolio__container {{ entry.selfcontained ? "portfolio__container--selfcontained" }}">
-        <div class="portfolio__wrapper {{ entry.selfcontained ? "portfolio__wrapper--selfcontained" }}">
+    <div class="mx-auto mt-[135px] w-full max-w-[1020px] max-md:mb-6 {{ entry.selfcontained ? 'max-md:mt-[125px]' }}">
+        <div class="relative flex flex-row justify-center {{ entry.selfcontained ? 'm-0 mb-[75px] p-0' : 'm-2.5 rounded-lg bg-[#cccccc] p-2.5 pb-[100px] max-md:pb-10' }}">
             {% if not entry.selfcontained %}
-                <div class="portfolio__title">{{ entry.title }}</div>
-                <div class="portfolio__titleBorder"></div>
+                <div class="absolute -bottom-0.5 left-[30px] max-w-[1300px] font-display text-[110px] leading-[100px] uppercase text-[#e7e7e7] text-shadow-[0_0_3px_#a3a3a3] max-md:left-2 max-md:max-w-full max-md:text-[40px] max-md:leading-[40px]">{{ entry.title }}</div>
+                <div class="absolute -bottom-1 h-1 w-[calc(100%-18px)] bg-[#e7e7e7]"></div>
             {% endif %}
             {% include "components/portfolio/" ~ entry.slug ~ ".twig" with {
                 noMobile: entry.noMobile,

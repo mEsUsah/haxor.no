@@ -1,42 +1,42 @@
 <div data-thm-vue>
     <section v-if="loaded">
-        <form class="thmScoreboard__filters">
-            <div v-for="country in countries" class="thmScoreboard__filterCountry">
+        <form data-thm-filters class="mt-[18px] flex h-[50px] flex-row items-center justify-between rounded-[5px] bg-[#cccccc] px-2.5">
+            <div v-for="country in countries" class="flex flex-row items-center">
                 <input type="checkbox" 
                     :id="'thmScoreboard__country--' + country" 
                     :value="country" v-model="checkedCountries">
-                <label :for="'thmScoreboard__country--' + country"><span :class="'thmScoreboard__flag thmScoreboard__flag--' + country"></span></label>
+                <label class="h-6" :for="'thmScoreboard__country--' + country"><span class="inline-block h-6 w-[38px] bg-cover bg-center bg-no-repeat" :data-flag="country"></span></label>
             </div>
         </form>
-        <table class="thmScoreboard__table">
-            <thead>
+        <table data-thm-table class="mt-[18px] w-full border-collapse max-md:mx-2.5 max-md:mt-0 max-md:max-w-[calc(100vw-20px)] max-md:text-[12px]">
+            <thead class="[&_th]:text-left">
                 <tr>
                     <th></th>
                     <th>Username</th>
                     <th></th>
-                    <th class="thmScoreboard__score">Points</th>
+                    <th class="whitespace-nowrap max-md:pl-2.5">Points</th>
                     <th></th>
                 </tr>
             </thead>
             <tbody>
-                <tr v-for="score, index in filterCountries" :id="score.username">
-                    <th>[[index+1]]</th>
+                <tr v-for="score, index in filterCountries" :id="score.username" class="group/row transition-colors duration-250 hover:bg-[#cccccc] target:*:bg-[#2d2d2d] target:*:text-white [&>td]:h-10 [&>td]:p-0.5 [&>td]:align-middle [&>td:last-child]:rounded-r-lg">
+                    <th class="w-2.5 rounded-l-lg pl-2.5 text-left font-semibold">[[index+1]]</th>
                     <td>
                         <img :src="score.avatar" 
                             alt="$[[score.username]]s avatar" 
-                            class="thmScoreboard__avatar"> 
-                        <span><a :href="'https://tryhackme.com/p/' + score.username"  :class="{thmScoreboard__me: myAccount(score.username)}">[[ score.username ]]</a></span>
+                            class="mb-1 ml-0 mr-[18px] mt-1 size-9 rounded-lg border border-solid border-transparent bg-[#212c42] object-cover align-middle max-md:mr-1 group-target/row:border-white"> 
+                        <span><a :href="'https://tryhackme.com/p/' + score.username"  class="text-inherit no-underline hover:text-black hover:text-shadow-[0_0_1px_#000] group-target/row:hover:text-white group-target/row:hover:text-shadow-[0_0_2px_white] data-me:relative data-me:after:absolute data-me:after:bottom-5 data-me:after:left-[43px] data-me:after:h-[26px] data-me:after:w-[35px] data-me:after:bg-icon-arrow-red data-me:after:bg-no-repeat data-me:after:content-[''] max-md:data-me:after:bottom-[14px] max-md:data-me:after:left-[5px] data-me:before:absolute data-me:before:bottom-[35px] data-me:before:left-[78px] data-me:before:w-[200px] data-me:before:font-semibold data-me:before:text-[#ea5252] data-me:before:text-shadow-none data-me:before:content-['This_is_me!'] max-md:data-me:before:bottom-[31px] max-md:data-me:before:left-[42px]" :data-me="myAccount(score.username) ? '' : null">[[ score.username ]]</a></span>
                     </td>
-                    <td><span :class="'thmScoreboard__flag thmScoreboard__flag--' + score.country"></span></td>
-                    <td><span class="thmScoreboard__score">[[ makeReadableScore(score.points) ]]</span></td>
-                    <td><a :href="'#' + score.username" class="thmScoreboard__userLink"></a></td>
+                    <td><span class="inline-block h-6 w-[38px] bg-cover bg-center bg-no-repeat" :data-flag="score.country"></span></td>
+                    <td><span data-thm-score class="whitespace-nowrap max-md:pl-2.5">[[ makeReadableScore(score.points) ]]</span></td>
+                    <td><a :href="'#' + score.username" data-thm-user-link class="float-right mr-2.5 block size-5 rounded-md border border-solid border-transparent bg-icon-link bg-[length:18px_18px] bg-center bg-no-repeat p-0.5 text-right no-underline opacity-0 transition-all duration-150 hover:border-black group-hover/row:opacity-100 group-target/row:bg-icon-link-white group-target/row:hover:border-white group-target/row:hover:bg-transparent"></a></td>
                 </tr>
             </tbody>
         </table>
     </section>
     <section v-else>
-        <div class="thmScoreboard__loading">
-            <div class="thmScoreboard__loading-spinner"></div>
+        <div data-thm-loading class="my-[50px] flex h-[100px] w-full flex-row items-center justify-center">
+            <div data-thm-spinner class="size-[100px] animate-spin bg-[url(/resources/svg/refresh.svg)] bg-cover bg-no-repeat"></div>
         </div>
     </section>
 </div>

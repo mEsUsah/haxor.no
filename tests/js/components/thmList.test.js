@@ -35,7 +35,7 @@ async function mountWith(res) {
     await flushPromises();
 }
 
-const usernames = () => $$('.thmScoreboard__table tbody tr').map((tr) => tr.id);
+const usernames = () => $$('[data-thm-table] tbody tr').map((tr) => tr.id);
 
 describe('thmList', () => {
     beforeEach(() => {
@@ -48,38 +48,38 @@ describe('thmList', () => {
         (await load()).init();
 
         expect(axios.get).toHaveBeenCalledWith('/actions/haxor/thm');
-        expect($('.thmScoreboard__loading-spinner')).not.toBeNull();
-        expect($('.thmScoreboard__table')).toBeNull();
+        expect($('[data-thm-spinner]')).not.toBeNull();
+        expect($('[data-thm-table]')).toBeNull();
     });
 
     it('renders ranked rows with avatar, profile link, flag and space-grouped points', async () => {
         await mountWith(response);
 
-        expect($('.thmScoreboard__loading')).toBeNull();
+        expect($('[data-thm-loading]')).toBeNull();
         expect(usernames()).toEqual(['alice', 'mEsUsah', 'bob', 'carl']);
 
         const first = $('tr#alice');
         expect(first.querySelector('th').textContent).toBe('1');
         expect(first.querySelector('img').getAttribute('src')).toBe('/a/alice.png');
         expect(first.querySelector('a').getAttribute('href')).toBe('https://tryhackme.com/p/alice');
-        expect(first.querySelector('.thmScoreboard__flag').className).toContain('thmScoreboard__flag--no');
-        expect(first.querySelector('.thmScoreboard__score').textContent).toBe('1 234 567');
-        expect(first.querySelector('.thmScoreboard__userLink').getAttribute('href')).toBe('#alice');
+        expect(first.querySelector('[data-flag]').getAttribute('data-flag')).toBe('no');
+        expect(first.querySelector('[data-thm-score]').textContent).toBe('1 234 567');
+        expect(first.querySelector('[data-thm-user-link]').getAttribute('href')).toBe('#alice');
 
-        expect($('tr#bob .thmScoreboard__score').textContent).toBe('4 321');
-        expect($('tr#carl .thmScoreboard__score').textContent).toBe('12');
+        expect($('tr#bob [data-thm-score]').textContent).toBe('4 321');
+        expect($('tr#carl [data-thm-score]').textContent).toBe('12');
     });
 
     it('highlights the site owner\'s account only', async () => {
         await mountWith(response);
 
-        expect($$('.thmScoreboard__me').map((a) => a.textContent.trim())).toEqual(['mEsUsah']);
+        expect($$('[data-me]').map((a) => a.textContent.trim())).toEqual(['mEsUsah']);
     });
 
     it('renders one checked country filter per country', async () => {
         await mountWith(response);
 
-        const boxes = $$('.thmScoreboard__filters input[type=checkbox]');
+        const boxes = $$('[data-thm-filters] input[type=checkbox]');
         expect(boxes.map((b) => b.value)).toEqual(['no', 'se', 'dk']);
         expect(boxes.every((b) => b.checked)).toBe(true);
         expect($('label[for="thmScoreboard__country--se"]')).not.toBeNull();
@@ -100,7 +100,7 @@ describe('thmList', () => {
     it('shows no rows when every country is unchecked', async () => {
         await mountWith(response);
 
-        for (const box of $$('.thmScoreboard__filters input')) {
+        for (const box of $$('[data-thm-filters] input')) {
             box.checked = false;
             box.dispatchEvent(new Event('change'));
             await flushPromises();
@@ -120,7 +120,7 @@ describe('thmList', () => {
     it('handles an empty scoreboard', async () => {
         await mountWith({ data: { scoreboard: [], contries: [] } });
 
-        expect($('.thmScoreboard__table')).not.toBeNull();
+        expect($('[data-thm-table]')).not.toBeNull();
         expect(usernames()).toEqual([]);
     });
 
@@ -129,8 +129,8 @@ describe('thmList', () => {
         await mountWith(error);
 
         expect(console.log).toHaveBeenCalledWith(error);
-        expect($('.thmScoreboard__loading-spinner')).not.toBeNull();
-        expect($('.thmScoreboard__table')).toBeNull();
+        expect($('[data-thm-spinner]')).not.toBeNull();
+        expect($('[data-thm-table]')).toBeNull();
     });
 
     it('is a no-op without the scoreboard block', async () => {

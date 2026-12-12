@@ -28,7 +28,7 @@ async function mountApp({ ordered = true } = {}) {
 
 const letter = (w) => w.get('.letter').text();
 const word = (w) => w.get('.word').text();
-const scores = (w) => w.findAll('.portfolioTask__score').map((s) => s.text());
+const scores = (w) => w.findAll('[data-score]').map((s) => s.text());
 const checkboxes = (w) => w.findAll('.mode-switch input');
 
 async function speak(w, text) {

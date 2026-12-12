@@ -1,8 +1,8 @@
 {% set noMobile = noMobile|default(null) %}
 {% set noMobileImage = noMobileImage|default(null) %}
 
-<div class="gameScreen">
-    <canvas id="gameScreen" height="400" width="400"></canvas>
+<div class="relative mx-auto w-fit">
+    <canvas class="max-w-full rounded-[3px]" id="gameScreen" height="400" width="400"></canvas>
     {% if noMobile and noMobileImage %}
         {% set imageFocalX = noMobileImage.focalPoint["x"] %}
         {% set imageFocalY = noMobileImage.focalPoint["y"] %}
@@ -13,10 +13,10 @@
             quality: 75,
             position: imageFocalX ~ "," ~ imageFocalY,
         } %}
-        <div class="gameScreen__noMobile--image" style="background-image: url('{{ noMobileImage.getUrl(noMobileCover) }}');"></div>
-        <div class="gameScreen__noMobile--blur"></div>
-        <div class="gameScreen__noMobile--text">Beklager, dette spillet kan ikke spilles på mobil</div>
+        <div class="absolute inset-0 z-1 hidden bg-cover bg-center bg-no-repeat max-md:block" style="background-image: url('{{ noMobileImage.getUrl(noMobileCover) }}');"></div>
+        <div class="absolute inset-0 z-2 hidden backdrop-blur-[4px] max-md:block"></div>
+        <div class="absolute left-5 right-5 top-1/2 z-3 hidden -translate-y-1/2 rounded-[10px] bg-[rgba(168,0,0,0.5)] px-[5px] py-2.5 text-center text-[20px] text-white max-md:block">Beklager, dette spillet kan ikke spilles på mobil</div>
     {% endif %}
-    <button class="gameScreen__fullScrBtn" id="fullscreenGame">Fullscreen</button>
+    <button class="mx-auto block cursor-pointer rounded-md border-2 border-solid border-danger bg-danger px-5 py-2.5 text-[18px] text-white" id="fullscreenGame">Fullscreen</button>
 </div>
 <script src="/resources/portfolio/snake/index.min.js?v=1.01"></script>

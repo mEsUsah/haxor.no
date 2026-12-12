@@ -49,6 +49,21 @@ export const PAGES = {
     'about-cert-modal': ['/en/about-me', '[data-open-modal]', 'jsclick'],
     'lesson-task-done': ['/no/leksjon/microbit-skumrings-rele', '[data-lesson-task-done]'],
     'lesson-answer-wrong': ['/no/leksjon/microbit-skumrings-rele', '[data-lesson-task-answer-button]'],
+    'thm-row-target': ['/en/portfolio/thm-scoreboard', 'table tbody a[href^="#"]', 'jsclick'],
+    'prefix2netmask-wrong': ['/en/portfolio/prefix2netmask', '#prefix2netmask__checkbutton'],
+    'service2port-wrong': ['/en/portfolio/service2port', '#service2port__checkbutton'],
+};
+
+// The TryHackMe scoreboard comes from a live API, so it is answered with fixed data.
+const avatar = 'data:image/svg+xml,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="#5a8"/></svg>',
+);
+const THM_SCOREBOARD = {
+    contries: ['no', 'se', 'dk', 'fi', 'is'],
+    scoreboard: [
+        ['alice', 'se', 1234567], ['mEsUsah', 'no', 987654], ['bob', 'dk', 54321],
+        ['carl', 'fi', 4321], ['dina', 'is', 321], ['erik', 'no', 21],
+    ].map(([username, country, points]) => ({ username, country, points, avatar })),
 };
 
 const VIEWPORTS = {
@@ -73,6 +88,7 @@ for (const [vpName, viewport] of Object.entries(VIEWPORTS)) {
         const [path, selector, action = 'click'] = Array.isArray(target) ? target : [target];
         if (filter && !filter.split(',').some((f) => pageName.includes(f))) continue;
         const page = await context.newPage();
+        await page.route('**/actions/haxor/thm', (route) => route.fulfill({ json: THM_SCOREBOARD }));
         try {
             await page.goto(BASE + path, { waitUntil: 'load', timeout: 30000 });
             // Load lazy images and let Vue apps fetch their data.

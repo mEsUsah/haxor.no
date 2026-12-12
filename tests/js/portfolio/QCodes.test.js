@@ -19,7 +19,7 @@ async function mountQuiz() {
 
 const answers = (w) => w.findAll('.answer-btn');
 const display = (w) => w.get('.question-display').text();
-const scores = (w) => w.findAll('.portfolioTask__score').map((s) => s.text());
+const scores = (w) => w.findAll('[data-score]').map((s) => s.text());
 // Buttons are rendered in currentAnswers order; use it to locate the right/wrong option.
 const correctIndex = (w) => w.vm.currentAnswers.findIndex((a) => a.code === w.vm.currentQuestion.code);
 const correctButton = (w) => answers(w)[correctIndex(w)];
