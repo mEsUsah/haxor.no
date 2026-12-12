@@ -16,7 +16,7 @@ use Craft;
 use craft\base\Component;
 
 /**
- * HaxorService Service
+ * ThmService
  *
  * All of your plugin’s business logic should go in services, including saving data,
  * retrieving data, etc. They provide APIs that your controllers, template variables,

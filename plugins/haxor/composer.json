@@ -24,11 +24,6 @@
     "require": {
         "craftcms/cms": "^5.0.0"
     },
-    "require-dev": {
-      "craftcms/cms": "^5.0.0",
-      "codeception/codeception": "^3.0",
-      "vlucas/phpdotenv": "^3.0"
-    },
     "autoload": {
         "psr-4": {
           "mesusah\\crafthaxor\\": "src/"
@@ -41,9 +36,6 @@
         "developerUrl": "https://www.haxor.no",
         "documentationUrl": "https://github.com/mEsUsah/haxor.no/blob/master/plugins/haxor/README.md",
         "changelogUrl": "https://raw.githubusercontent.com/mEsUsah/haxor/master/CHANGELOG.md",
-        "components": {
-            "haxorService": "mesusah\\crafthaxor\\services\\HaxorService"
-        },
         "class": "mesusah\\crafthaxor\\Haxor"
     }
 }

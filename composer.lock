@@ -3119,15 +3119,10 @@
             "dist": {
                 "type": "path",
                 "url": "plugins/haxor",
-                "reference": "9ac41d799c712e73e87f6b3dda2f35fe84b30f98"
+                "reference": "dd0e53115b83eeddf29641ce342f5ba5a29bae1f"
             },
             "require": {
                 "craftcms/cms": "^5.0.0"
-            },
-            "require-dev": {
-                "codeception/codeception": "^3.0",
-                "craftcms/cms": "^5.0.0",
-                "vlucas/phpdotenv": "^3.0"
             },
             "type": "craft-plugin",
             "extra": {
@@ -3137,9 +3132,6 @@
                 "developerUrl": "https://www.haxor.no",
                 "documentationUrl": "https://github.com/mEsUsah/haxor.no/blob/master/plugins/haxor/README.md",
                 "changelogUrl": "https://raw.githubusercontent.com/mEsUsah/haxor/master/CHANGELOG.md",
-                "components": {
-                    "haxorService": "mesusah\\crafthaxor\\services\\HaxorService"
-                },
                 "class": "mesusah\\crafthaxor\\Haxor"
             },
             "autoload": {

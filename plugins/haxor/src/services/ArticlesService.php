@@ -19,7 +19,7 @@ use craft\elements\Entry;
 use craft\elements\User;
 
 /**
- * HaxorService Service
+ * ArticlesService
  *
  * All of your plugin’s business logic should go in services, including saving data,
  * retrieving data, etc. They provide APIs that your controllers, template variables,

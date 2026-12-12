@@ -47,26 +47,13 @@ class LessonsController extends Controller
      *         The actions must be in 'kebab-case'
      * @access protected
      */
-    protected array|int|bool $allowAnonymous = ['index', 'do-something','check-answer'];
+    protected array|int|bool $allowAnonymous = ['check-answer'];
 
     // Public Methods
     // =========================================================================
 
     /**
-     * Handle a request going to our plugin's index action URL,
-     * e.g.: actions/haxor/lessons
-     *
-     * @return mixed
-     */
-    public function actionIndex()
-    {
-        $result = 'Welcome to the LessonController actionIndex() method';
-
-        return $result;
-    }
-
-    /**
-     * Handle a request going to our plugin's actionDoSomething URL,
+     * Check a submitted answer to a lesson task,
      * e.g.: actions/haxor/lessons/check-answer
      *
      * @return mixed
