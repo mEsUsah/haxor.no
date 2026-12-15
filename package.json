@@ -15,28 +15,29 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",
-    "@popperjs/core": "^2.10.2",
-    "@tailwindcss/vite": "^4.3.5",
-    "@vitejs/plugin-vue": "^5.2.4",
-    "@vitest/coverage-v8": "^3.2.7",
+    "@vitest/coverage-v8": "^5.1.2",
     "@vue/test-utils": "^2.6.0",
-    "axios": "^1.7.3",
-    "babel-plugin-import-directory": "^1.1.0",
-    "chart.js": "^3.5.1",
-    "jsdom": "^26.1.0",
+    "jsdom": "^31.3.0",
     "pixelmatch": "^8.0.0",
     "pngjs": "^7.0.0",
-    "resolve-url-loader": "^5.0.0",
-    "tailwindcss": "^4.3.5",
-    "vite": "^6.3.6",
-    "vitest": "^3.2.7",
-    "vue": "^3.5.27",
-    "vue-loader": "^16.8.3"
+    "vitest": "^5.1.2"
   },
   "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "axios": "^1.7.3",
+    "chart.js": "^3.5.1",
     "dompurify": "^3.4.13",
     "dotenv": "^17.2.2",
     "marked": "^15.0.12",
-    "siema": "^1.5.1"
+    "siema": "^1.5.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^6.3.6",
+    "vue": "^3.5.27"
+  },
+  "overrides": {
+    "js-beautify": {
+      "glob": "^15.0.5"
+    }
   }
 }
