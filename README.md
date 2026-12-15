@@ -38,8 +38,17 @@ ddev npm test
 ## Production
 
 ### Deploy
-Run `./deploy.sh` on the server. It pulls `master`, installs Composer dependencies, runs `craft up`,
-and builds CSS/JS with `npm ci && npm run prod` (Node 22). `web/dist` is not committed.
+Run these commands on the server, from `/var/www/www.haxor.no`, as the site user `haxorwww`:
+
+```bash
+git pull origin master
+php8.4 /usr/bin/composer install --no-dev --optimize-autoloader
+php8.4 craft up
+
+# Build CSS/JS (Node 22). web/dist is not committed.
+npm ci --omit=dev --no-audit --no-fund
+npm run prod
+```
 
 ### Queue worker
 Craft's default "run queue automatically" behavior triggers an internal HTTP request back to
@@ -54,7 +63,7 @@ Description=Craft CMS queue listener for www.haxor.no
 After=network.target mysql.service
 
 [Service]
-User=www-data
+User=haxorwww
 WorkingDirectory=/var/www/www.haxor.no
 ExecStart=/usr/bin/php8.4 craft queue/listen --verbose
 Restart=always
