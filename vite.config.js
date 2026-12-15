@@ -43,7 +43,12 @@ export default ({ mode }) => {
             },
         },
 
+        // web/ is served as-is by the web server; letting Vite see it resolves
+        // absolute URLs like /resources/svg/*.svg without copying anything.
+        publicDir: 'web',
+
         build: {
+            copyPublicDir: false,
             manifest: "manifest.json",
             outDir: 'web/dist/',
             rollupOptions: {
