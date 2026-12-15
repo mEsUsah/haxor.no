@@ -83,4 +83,3 @@ sudo systemctl status www-haxor-queue
 ## TODO:
 - Track error pages
 - GDPR Compliance
-- Fix BEM errors
