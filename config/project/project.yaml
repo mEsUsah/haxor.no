@@ -1,4 +1,4 @@
-dateModified: 1797076166
+dateModified: 1797435409
 email:
   fromEmail: stanley.skarshaug@gmail.com
   fromName: craft_test
@@ -32,6 +32,15 @@ fs:
       path: '@webroot/uploads/thumbnails'
     type: craft\fs\Local
     url: '@web/uploads/thumbnails'
+mcp:
+  authorizationRoute: /admin/mcp/auth
+  enabled: true
+  publicAllowDrafts: false
+  publicAllowInactive: false
+  publicAllowRevisions: false
+  publicEnabled: false
+  publicRoute: /mcp
+  route: /admin/mcp
 meta:
   __names__:
     0ab988ee-bd85-4008-b44b-fb921f93c920: 'Image Slider' # Image Slider
