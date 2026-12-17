@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "haxor": {
+      "type": "http",
+      "url": "https://www.haxor.no/admin/mcp/auth"
+    }
+  }
+}
