@@ -1,9 +1,9 @@
 <article>
-    <div class="mx-auto mt-[81px] w-full max-w-[1020px] max-md:mb-6 {{ entry.selfcontained ? 'max-md:mt-[71px]' }}">
-        <div class="relative flex flex-row justify-center {{ entry.selfcontained ? 'm-0 mb-[75px] p-0' : 'm-2.5 bg-surface p-2.5 pb-[100px] max-md:pb-10 dark:border-3 dark:border-solid dark:border-on-image' }}">
+    <div class="mx-auto mt-[81px] w-full max-w-[1020px] max-md:mt-[71px] max-md:mb-6">
+        <div class="relative flex flex-row justify-center {{ entry.selfcontained ? 'm-0 mb-[75px] p-0' : 'm-2.5 bg-surface p-2.5 pb-[100px] max-md:m-0 max-md:pb-10 dark:border-3 dark:border-solid dark:border-on-image max-md:dark:border-x-0 max-md:dark:border-t-0' }}">
             {% if not entry.selfcontained %}
                 {# Placed and styled like the title in components/articleBanner.twig, with the panel in place of the photo #}
-                <div class="absolute -bottom-px left-[30px] max-w-[1300px] font-display text-[110px] leading-[100px] uppercase text-on-image text-shadow-[0_0_3px_rgb(0_0_0/0.4)] dark:text-shadow-[0_0_3px_#000] max-md:-bottom-[3px] max-md:left-[5px] max-md:max-w-full max-md:text-[50px] max-md:leading-[46px] dark:-bottom-[3px] dark:left-[27px] max-md:dark:-bottom-[3px] max-md:dark:left-[2px] [clip-path:inset(-20px_-20px_0_-20px)]">{{ entry.title }}</div>
+                <div class="absolute -bottom-px left-[30px] max-w-[1300px] font-display text-[110px] leading-[100px] uppercase text-on-image text-shadow-[0_0_3px_rgb(0_0_0/0.4)] dark:text-shadow-[0_0_3px_#000] max-md:-bottom-[3px] max-md:left-[5px] max-md:max-w-full max-md:text-[50px] max-md:leading-[46px] dark:-bottom-[3px] dark:left-[27px] max-md:dark:-bottom-[3px] max-md:dark:left-[5px] [clip-path:inset(-20px_-20px_1px_-20px)]">{{ entry.title }}</div>
                 {# The strip the title stands on: it cuts into the bottom of the panel and hides the bottom of the letters, as on article banners.
                    In dark mode it lies on the bottom of the frame. #}
                 <div class="absolute inset-x-0 -bottom-[3px] z-1 h-[5px] bg-page max-md:h-1 dark:h-[3px] dark:bg-on-image max-md:dark:h-[3px]"></div>

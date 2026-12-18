@@ -34,11 +34,11 @@
     {% set imageUrl = image.getUrl(imageOptions) %}
 
     <div class="relative flex">
-        <div class="box-border h-[500px] w-full bg-cover bg-center bg-no-repeat max-md:h-[200px] dark:border-3 dark:border-solid dark:border-on-image" style="background-image: url('{{ imageUrl }}');"></div>
+        <div class="box-border h-[500px] w-full bg-cover bg-center bg-no-repeat max-md:h-[200px] dark:border-3 dark:border-solid dark:border-on-image max-md:dark:border-x-0 max-md:dark:border-t-0" style="background-image: url('{{ imageUrl }}');"></div>
         {# The strip the title stands on. In dark mode it is the bottom of the grey frame around the photo. #}
         <div class="absolute z-1 h-[498px] w-full max-w-[1250px] border-b-5 border-page max-md:h-[199px] max-md:border-b-4 dark:box-border dark:h-[500px] dark:border-b-3 dark:border-on-image max-md:dark:h-[200px] max-md:dark:border-b-3"></div>
         {% if entry.title|length %}
-            <h1 class="absolute -bottom-px left-[30px] m-0 max-w-[1300px] font-display text-[110px] leading-[100px] uppercase text-on-image text-shadow-[0_0_3px_#000] max-md:-bottom-[3px] max-md:left-[5px] max-md:max-w-full max-md:text-[50px] max-md:leading-[46px] dark:bottom-0 max-md:dark:bottom-0 [clip-path:inset(-20px_-20px_0_-20px)]">{{entry.title}}</h1>
+            <h1 class="absolute -bottom-px left-[30px] m-0 max-w-[1300px] font-display text-[110px] leading-[100px] uppercase text-on-image text-shadow-[0_0_3px_#000] max-md:-bottom-[3px] max-md:left-[5px] max-md:max-w-full max-md:text-[50px] max-md:leading-[46px] dark:bottom-0 max-md:dark:bottom-0 [clip-path:inset(-20px_-20px_1px_-20px)]">{{entry.title}}</h1>
 
             {% if showCategory %}
                 <div class="absolute right-2.5 top-2.5 z-1 size-[50px] rounded-full bg-chip opacity-90">
