@@ -73,6 +73,14 @@
     --color-line: light-dark(#d1d5db, #4a4e4c);          /* borders of buttons and answer cards */
     --color-subtle: light-dark(#f3f4f6, #26292a);        /* dividers and soft status backgrounds */
 
+    /* Menu: the colours of the menu on sites.haxor.no, from its daisyUI themes
+       (corporate in light mode, business in dark mode) */
+    --color-menu: light-dark(oklch(100% 0 0), oklch(24.353% 0 0));                    /* panel (base-100) */
+    --color-menu-line: light-dark(oklch(86% 0 0), oklch(20.944% 0 0));               /* left edge (base-300) */
+    --color-menu-ink: light-dark(oklch(22.389% 0.031 278.072), oklch(84.87% 0 0));   /* text, icons, switch (base-content) */
+    --color-menu-active: light-dark(oklch(0% 0 0), oklch(27.441% 0.013 253.041));    /* current page (neutral) */
+    --color-menu-active-ink: light-dark(oklch(100% 0 0), oklch(85.488% 0.002 253.041)); /* its text (neutral-content) */
+
     /* Actions */
     --color-cta: #ea5252;                                /* red "read more / open" labels */
     --color-pill: light-dark(#989898, #5c605e);          /* link pills in CMS text */

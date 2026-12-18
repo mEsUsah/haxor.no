@@ -59,6 +59,22 @@ something that belongs to the page. A raw colour does not change in dark mode.
 | `pill` | `#989898` | `#5c605e` | Link "pills" in CMS text, the links to the course and book overviews. Always with white text. |
 | `score` | `rgb(73 73 167)` | `rgb(73 73 167)` | Score and streak badges in the portfolio quizzes. |
 
+### Menu
+
+The slide-in menu uses the colours of the menu on sites.haxor.no, so both sites
+look alike: its daisyUI themes, corporate in light mode and business in dark
+mode. The values are the themes' own `oklch()` colours.
+
+| Token | Light | Dark | Use for |
+|---|---|---|---|
+| `menu` | white (`base-100`) | `oklch(24% 0 0)` (`base-100`) | The menu panel, the search box. |
+| `menu-line` | `oklch(86% 0 0)` (`base-300`) | `oklch(21% 0 0)` (`base-300`) | The menu's left edge. |
+| `menu-ink` | dark navy (`base-content`) | `oklch(85% 0 0)` (`base-content`) | Menu text and icons, the switch outline. `menu-ink/10` is the hover background, `/20` the search box border, `/50` its placeholder, `/60` section titles. |
+| `menu-active` | black (`neutral`) | dark slate (`neutral`) | The current page and the current chapter. |
+| `menu-active-ink` | white (`neutral-content`) | light grey (`neutral-content`) | Text on `menu-active`. |
+
+The search button stays `success` green with white text in both modes.
+
 ### Status
 
 The same in both modes. Use them for borders, fills and coloured text.
@@ -167,8 +183,7 @@ default margins and list styles.
 
 These stay the same in both modes on purpose, and are written as raw values:
 
-- **The header menu** (`partials/header.twig`) is dark in both modes and uses
-  Tailwind's `neutral-*`, `white` and `white/10` shades.
+- **The header bar** is black in both modes (`bar`), with white icons.
 - **Overlays and shadows:** `bg-black/50` behind modals and the menu, black text
   shadows on text over photos, `rgba(0,0,0,0.15)` box shadows.
 - **Brand colours:** the TryHackMe gold circles (`#f9d641 → #f8bc36`) and avatar
