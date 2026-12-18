@@ -26,7 +26,7 @@
 
     {# The menu slides in from the right below the header; "is-active" while open #}
     <aside id="site-menu" data-site-menu
-        class="invisible fixed bottom-0 right-0 top-[71px] box-border flex w-72 max-w-full translate-x-full flex-col gap-6 overflow-y-auto border-l border-white/10 bg-neutral-900 p-4 text-neutral-200 transition-[translate,visibility] duration-200 ease-out motion-reduce:transition-none [&.is-active]:visible [&.is-active]:translate-x-0">
+        class="invisible fixed bottom-0 right-0 top-[71px] box-border flex w-72 max-w-full max-sm:w-full max-sm:border-l-0 translate-x-full flex-col gap-6 overflow-y-auto border-l border-white/10 bg-neutral-900 p-4 text-neutral-200 transition-[translate,visibility] duration-200 ease-out motion-reduce:transition-none [&.is-active]:visible [&.is-active]:translate-x-0">
 <div class="flex flex-col gap-6">
             {% if currentSite.handle == "default" %}
                 {% set serchUrl = "/" %}
