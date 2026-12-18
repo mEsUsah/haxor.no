@@ -25,6 +25,7 @@ import {
     Tooltip,
     SubTitle
   } from 'chart.js';
+import { themeColor } from './theme';
   
   Chart.register(
     ArcElement,
@@ -52,9 +53,48 @@ import {
     Tooltip,
     SubTitle
   );
+// Colours follow light/dark mode (docs/styleguide.md): lines and titles in the
+// page's text colour, the grid as a faint version of it.
+function palette() {
+    const ink = themeColor("ink");
+    return {
+        ink,
+        muted: 'rgb(113, 113, 113)',
+        grid: ink.replace(/^rgb\((.*)\)$/, 'rgba($1, 0.1)'),
+    };
+}
+
+// Works on a chart config before the chart is made, and on a live chart.
+function paint({ data, options }) {
+    const { ink, muted, grid } = palette();
+
+    data.datasets.forEach((dataset, i) => {
+        dataset.backgroundColor = i === 0 ? ink : muted;
+        dataset.borderColor = ink;
+    });
+    options.plugins ??= {};
+    ((options.plugins.legend ??= {}).labels ??= {}).color = ink;
+    if (options.plugins?.title) options.plugins.title.color = ink;
+    if (options.plugins?.subtitle) options.plugins.subtitle.color = ink;
+    options.scales ??= {};
+    for (const axis of ['x', 'y']) {
+        const scale = (options.scales[axis] ??= {});
+        (scale.ticks ??= {}).color = ink;
+        (scale.grid ??= {}).color = grid;
+    }
+}
+
 export default {
     _chart  : document.querySelectorAll("[data-chart]"),
 	init() {
+        const charts = [];
+        document.addEventListener("themechange", () => {
+            charts.forEach((chart) => {
+                paint(chart);
+                chart.update();
+            });
+        });
+
         if(this._chart){
             this._chart.forEach((element) => {
                 const chartNr = element.getAttribute("data-chart");
@@ -175,10 +215,11 @@ export default {
                         }
                     };
                 }
-                var myChart = new Chart(
+                paint(config);
+                charts.push(new Chart(
                     document.getElementById('chart_' + chartNr),
                     config
-                );
+                ));
             })
         }
     }

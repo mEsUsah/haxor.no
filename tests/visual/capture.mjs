@@ -3,6 +3,7 @@
 //
 //   ddev npm run dev            (in another terminal; dev uses the Vite server)
 //   ddev exec node tests/visual/capture.mjs <name> [page-filter,...]
+//   ddev exec COLOR_SCHEME=dark node tests/visual/capture.mjs <name>   (dark mode)
 //
 // Screenshots go to tests/visual/shots/<name>/ (gitignored): <page>.<viewport>.png
 // (full page) and <page>.<viewport>.top.png (first screen).
@@ -72,6 +73,7 @@ const VIEWPORTS = {
 };
 
 const [name = 'current', filter = ''] = process.argv.slice(2);
+const colorScheme = process.env.COLOR_SCHEME === 'dark' ? 'dark' : 'light';
 const outDir = new URL(`./shots/${name}/`, import.meta.url).pathname;
 await mkdir(outDir, { recursive: true });
 
@@ -81,6 +83,7 @@ for (const [vpName, viewport] of Object.entries(VIEWPORTS)) {
         viewport,
         ignoreHTTPSErrors: true,
         reducedMotion: 'reduce',
+        colorScheme,
         isMobile: vpName === 'mobile',
         hasTouch: vpName === 'mobile',
     });

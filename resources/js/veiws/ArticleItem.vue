@@ -6,7 +6,7 @@
             :style="'background-image: url(' + article.image + ');'"></div>
         <div data-article-headline class="absolute left-1/2 top-2 w-[200px] -translate-x-1/2 font-raleway font-bold text-shadow-[0_0_3px_#000]">{{article.title}}</div>
         <i data-article-subject aria-hidden="true"
-            class="absolute left-1/2 top-1/2 h-[60px] w-[60px] translate-y-[80%] scale-40 rounded-full bg-white bg-(image:--subject-icon) bg-(position:--subject-icon-position) bg-(size:--subject-icon-size) bg-no-repeat transition-[translate,scale] duration-300 ease-[cubic-bezier(0.175,0.885,0.32,1.175)] md:group-hover:-translate-x-1/2 md:group-hover:-translate-y-[90%] md:group-hover:scale-100 md:group-hover:delay-100"
+            class="absolute left-1/2 top-1/2 h-[60px] w-[60px] translate-y-[80%] scale-40 rounded-full bg-chip bg-(image:--subject-icon) bg-(position:--subject-icon-position) bg-(size:--subject-icon-size) bg-no-repeat transition-[translate,scale] duration-300 ease-[cubic-bezier(0.175,0.885,0.32,1.175)] md:group-hover:-translate-x-1/2 md:group-hover:-translate-y-[90%] md:group-hover:scale-100 md:group-hover:delay-100"
             :class="isNorwegian ? 'translate-x-[calc(-50%+15px)]' : '-translate-x-1/2'"></i>
         <div v-if="article.teaser" data-article-teaser
             class="absolute left-1/2 top-[55%] box-border -translate-x-1/2 font-raleway font-light opacity-0 transition-all duration-250 ease-out md:group-hover:opacity-100 max-md:top-[30%] max-md:w-[200px] max-md:rounded max-md:bg-black/50 max-md:p-[5px] max-md:opacity-100 max-md:text-shadow-[0_0_3px_#000]">{{article.teaser}}</div>

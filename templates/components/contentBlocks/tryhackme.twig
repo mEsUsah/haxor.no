@@ -13,10 +13,10 @@
     rooms: 'size-9 bg-[url(/resources/svg/completed.svg)]',
 } %}
 
-<div class="mx-auto my-5 rounded-md bg-[#cccccc] p-5 max-sm:mx-5 max-sm:my-[30px] max-sm:w-[calc(100%-80px)]">
+<div class="mx-auto my-5 rounded-md bg-surface p-5 max-sm:mx-5 max-sm:my-[30px] max-sm:w-[calc(100%-80px)]">
     <div>
         <img class="max-h-20" src="/resources/svg/tryhackme.svg" alt="tryhackme logo">
-        <p class="mb-0 ml-0 mr-2.5 mt-1 w-full"><a class="block rounded-md bg-[#ea5252] px-[5px] pb-1 pt-px font-semibold text-white no-underline" href="https://tryhackme.com/p/{{userData.userName}}">@{{userData.userName}}</a></p>
+        <p class="mb-0 ml-0 mr-2.5 mt-1 w-full"><a class="block rounded-md bg-cta px-[5px] pb-1 pt-px font-semibold text-white no-underline" href="https://tryhackme.com/p/{{userData.userName}}">@{{userData.userName}}</a></p>
     </div>
     <div class="flex flex-row justify-start max-sm:flex-col">
         <div class="flex w-fit flex-col">
@@ -26,8 +26,8 @@
                 </div>
                 <div class="ml-2.5">
                     <p class="m-0 font-display text-[18px]">Rank:</p>
-                    <p class="m-0 leading-[12px]" style="color:#000; font-size:.85em;">World: {{ userData.userRank }}</p>
-                    {% if countryRank > 0 %}<p class="m-0 leading-[12px]" style="color:#000; font-size:.85em;">{{ userData.country|capitalize }}: {{ countryRank }}</p>{% endif %}
+                    <p class="m-0 leading-[12px]" style="font-size:.85em;">World: {{ userData.userRank }}</p>
+                    {% if countryRank > 0 %}<p class="m-0 leading-[12px]" style="font-size:.85em;">{{ userData.country|capitalize }}: {{ countryRank }}</p>{% endif %}
                 </div>
             </div>
             <div class="mb-0 ml-0 mr-[30px] mt-2.5 flex flex-row items-center">
@@ -36,7 +36,7 @@
                 </div>
                 <div class="ml-2.5">
                     <p class="m-0 font-display text-[18px]">Score:</p>
-                    <p class="m-0 leading-[12px]" style="color:#000; font-size:.85em;">{{ userData.points|number_format(0, '.', ' ') }}</p>
+                    <p class="m-0 leading-[12px]" style="font-size:.85em;">{{ userData.points|number_format(0, '.', ' ') }}</p>
                 </div>
             </div>
         </div>
@@ -47,7 +47,7 @@
                 </div>
                 <div class="ml-2.5">
                     <p class="m-0 font-display text-[18px]">Badges:</p>
-                    <p class="m-0 leading-[12px]" style="color:#000; font-size:.85em;">{{ userData.earnedBadges|number_format(0, '.', ' ') }}</p>
+                    <p class="m-0 leading-[12px]" style="font-size:.85em;">{{ userData.earnedBadges|number_format(0, '.', ' ') }}</p>
                 </div>
             </div>
             <div class="mb-0 ml-0 mr-[30px] mt-2.5 flex flex-row items-center">
@@ -56,7 +56,7 @@
                 </div>
                 <div class="ml-2.5">
                     <p class="m-0 font-display text-[18px]">Completed rooms:</p>
-                    <p class="m-0 leading-[12px]" style="color:#000; font-size:.85em;">{{ userData.completedRooms|number_format(0, '.', ' ') }}</p>
+                    <p class="m-0 leading-[12px]" style="font-size:.85em;">{{ userData.completedRooms|number_format(0, '.', ' ') }}</p>
                 </div>
             </div>
         </div>

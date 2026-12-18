@@ -1,7 +1,7 @@
 import Siema from 'siema';
 
 // Navigation dot; "is-active" marks the current slide.
-const DOT_CLASSES = "mx-[3px] size-3 cursor-pointer rounded-full bg-black [&.is-active]:size-2 [&.is-active]:border-2 [&.is-active]:border-solid [&.is-active]:border-black [&.is-active]:bg-white";
+const DOT_CLASSES = "mx-[3px] size-3 cursor-pointer rounded-full bg-ink [&.is-active]:size-2 [&.is-active]:border-2 [&.is-active]:border-solid [&.is-active]:border-ink [&.is-active]:bg-field";
 
 export default {
     _siemaWrappers: null,

@@ -2,8 +2,8 @@
     <div class="qcode-quiz">
         <div class="qcode-quiz__header">
             <div class="score-board">
-                <span data-score class="mr-1.5 inline-block rounded-sm bg-[rgb(73,73,167)] p-3.5 text-white">{{ score }} / {{ attempts }}</span>
-                <span data-score class="mr-1.5 inline-block rounded-sm bg-[rgb(73,73,167)] p-3.5 text-white">Streak: {{ streak }}</span>
+                <span data-score class="mr-1.5 inline-block rounded-sm bg-score p-3.5 text-white">{{ score }} / {{ attempts }}</span>
+                <span data-score class="mr-1.5 inline-block rounded-sm bg-score p-3.5 text-white">Streak: {{ streak }}</span>
             </div>
 
             <div class="mode-selector">
@@ -614,7 +614,7 @@ export default {
     gap: 1.5rem;
     font-size: 1rem;
     font-weight: 600;
-    color: #374151;
+    color: var(--color-content);
 }
 
 .mode-selector {
@@ -632,9 +632,9 @@ export default {
 .filter-btn {
     padding: 0.25rem 0.75rem;
     border-radius: 999px;
-    border: 1.5px solid #9ca3af;
-    background: #fff;
-    color: #6b7280;
+    border: 1.5px solid var(--color-line);
+    background: var(--color-field);
+    color: var(--color-muted);
     font-size: 0.78rem;
     font-weight: 600;
     cursor: pointer;
@@ -656,7 +656,7 @@ export default {
     padding: 0.4rem 1rem;
     border-radius: 999px;
     border: 2px solid #4caf50;
-    background: #fff;
+    background: var(--color-field);
     color: #4caf50;
     font-size: 0.875rem;
     font-weight: 600;
@@ -731,10 +731,10 @@ export default {
 
 .answer-btn {
     padding: 0.9rem 1rem;
-    border: 2px solid #d1d5db;
+    border: 2px solid var(--color-line);
     border-radius: 10px;
-    background: #fff;
-    color: #374151;
+    background: var(--color-field);
+    color: var(--color-content);
     font-size: 0.85rem;
     font-weight: 500;
     cursor: pointer;
@@ -749,7 +749,7 @@ export default {
 
 .answer-btn:hover:not(:disabled) {
     border-color: #667eea;
-    background: #f5f3ff;
+    background: color-mix(in srgb, #667eea 10%, var(--color-field));
     transform: translateY(-1px);
 }
 
@@ -780,7 +780,7 @@ export default {
 
 .answer-line + .answer-line {
     margin-top: 0.2rem;
-    color: #6b7280;
+    color: var(--color-muted);
     font-size: 0.8rem;
 }
 
@@ -880,7 +880,7 @@ export default {
 }
 
 .modal {
-    background: #fff;
+    background: var(--color-field);
     border-radius: 12px;
     width: 100%;
     max-width: 600px;
@@ -895,14 +895,14 @@ export default {
     align-items: center;
     justify-content: space-between;
     padding: 1.25rem 1.5rem;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--color-subtle);
     flex-shrink: 0;
 }
 
 .modal__title {
     font-size: 1.1rem;
     font-weight: 700;
-    color: #111827;
+    color: var(--color-ink);
     margin: 0;
 }
 
@@ -910,14 +910,14 @@ export default {
     background: none;
     border: none;
     font-size: 1.1rem;
-    color: #6b7280;
+    color: var(--color-muted);
     cursor: pointer;
     padding: 0.25rem;
     line-height: 1;
 }
 
 .modal__close:hover {
-    color: #111827;
+    color: var(--color-ink);
 }
 
 .modal__body {
@@ -930,7 +930,7 @@ export default {
     align-items: flex-start;
     gap: 1rem;
     padding: 0.6rem 1.5rem;
-    border-bottom: 1px solid #f3f4f6;
+    border-bottom: 1px solid var(--color-subtle);
 }
 
 .modal__entry:last-child {
@@ -967,7 +967,7 @@ export default {
 .modal__text {
     font-size: 0.875rem;
     font-weight: 500;
-    color: #111827;
+    color: var(--color-ink);
 }
 
 .modal__example {
@@ -984,7 +984,7 @@ export default {
     margin-top: 0.1rem;
     padding-left: 1rem;
     font-size: 0.75rem;
-    color: #9ca3af;
+    color: var(--color-muted);
     font-style: italic;
 }
 
@@ -992,7 +992,7 @@ export default {
     margin-top: 0.4rem;
     padding-left: 1rem;
     font-size: 0.78rem;
-    color: #6b7280;
+    color: var(--color-muted);
     font-style: italic;
     line-height: 1.45;
 }
@@ -1000,7 +1000,7 @@ export default {
 .modal__note {
     padding: 0.6rem 1.5rem;
     font-size: 0.78rem;
-    color: #6b7280;
+    color: var(--color-muted);
 }
 
 .modal__note-asterisk {
@@ -1010,7 +1010,7 @@ export default {
 
 .modal__references {
     padding: 1rem 1.5rem 1.5rem;
-    border-top: 1px solid #f3f4f6;
+    border-top: 1px solid var(--color-subtle);
     margin-top: 0.25rem;
 }
 
@@ -1019,7 +1019,7 @@ export default {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #9ca3af;
+    color: var(--color-muted);
     margin: 0 0 0.5rem;
 }
 
@@ -1034,7 +1034,7 @@ export default {
 
 .modal__references-list li {
     font-size: 0.75rem;
-    color: #6b7280;
+    color: var(--color-muted);
 }
 
 .modal__references-list a {

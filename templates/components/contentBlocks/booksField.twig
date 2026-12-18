@@ -10,7 +10,7 @@
     {% endfor %}
 
     {% if block.linkToAll %}
-        <a href="{{craft.entries().section('bookReviews').one().getUrl()}}" class="mx-auto block w-fit rounded-md bg-[#989898] px-[5px] pb-1 pt-0 font-normal text-white no-underline text-shadow-[0_0_3px_#000] hover:underline">
+        <a href="{{craft.entries().section('bookReviews').one().getUrl()}}" class="mx-auto block w-fit rounded-md bg-pill px-[5px] pb-1 pt-0 font-normal text-white no-underline text-shadow-[0_0_3px_#000] hover:underline">
             {{ 'List of all books I have reviewed'|t }}
         </a>
     {% endif %}

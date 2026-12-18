@@ -1,6 +1,6 @@
-<div class="mb-5 w-full rounded-lg bg-[#cccccc]">
+<div class="mb-5 w-full rounded-lg bg-surface">
     <div class="-my-[5px] mx-0 flex w-full flex-row flex-wrap justify-center">
-        <div class="m-[5px] w-full max-w-[230px] rounded-md bg-[#cccccc] p-5 text-black [&_h2]:m-0 [&_h2]:font-display [&_label]:text-[14px]">
+        <div class="m-[5px] w-full max-w-[230px] rounded-md bg-surface p-5 text-ink [&_h2]:m-0 [&_h2]:font-display [&_label]:text-[14px]">
             <h2>Difficulty selector</h2>
             <div>
                 <input type="radio" name="prefix2netmask__level" id="prefix2netmask__level--1" value="3" >
@@ -19,7 +19,7 @@
                 <label for="prefix2netmask__level--3">Random</label>
             </div>
         </div>
-        <div class="m-[5px] w-full max-w-[230px] rounded-md bg-[#cccccc] p-5 text-black [&_h2]:m-0 [&_h2]:font-display [&_label]:text-[14px]">
+        <div class="m-[5px] w-full max-w-[230px] rounded-md bg-surface p-5 text-ink [&_h2]:m-0 [&_h2]:font-display [&_label]:text-[14px]">
             <h2>Direction selector</h2>
             <div>
                 <input type="radio" name="prefix2netmask__direction" id="prefix2netmask__direction--0" value="0" checked>
@@ -33,17 +33,17 @@
     </div>
 
     <div class="mx-auto flex w-full max-w-[400px] flex-col">
-        <div class="flex w-fit max-w-full flex-row [&_pre]:mr-1.5 [&_pre]:rounded-sm [&_pre]:bg-[#3c3f50] [&_pre]:p-2.5 [&_pre]:text-white">
+        <div class="flex w-fit max-w-full flex-row [&_pre]:mr-1.5 [&_pre]:rounded-sm [&_pre]:bg-code-alt [&_pre]:p-2.5 [&_pre]:text-white">
             <pre id="prefix2netmask__address"></pre>
         </div>
         
         <div class="mb-3.5 flex w-full flex-row">
-            <input class="mr-1.5 box-border w-full rounded-md border-2 border-solid border-success bg-white p-2.5 text-[18px] transition-all duration-200 [&.correct]:bg-success [&.error]:animate-shake [&.error]:border-danger [&.error]:bg-danger [&.error]:text-white [&.error]:backface-hidden" type="text" name="" id="prefix2netmask__input">
+            <input class="mr-1.5 box-border w-full rounded-md border-2 border-solid border-success bg-field p-2.5 text-[18px] transition-all duration-200 [&.correct]:bg-success [&.error]:animate-shake [&.error]:border-danger [&.error]:bg-danger [&.error]:text-white [&.error]:backface-hidden" type="text" name="" id="prefix2netmask__input">
             <button class="relative h-full w-[120px] cursor-pointer rounded-md border-2 border-solid border-success bg-success px-5 py-2.5 text-[18px] text-white transition-[color,background-color] duration-150" id="prefix2netmask__checkbutton">Check!</button>
         </div>
 
         <div>
-            <div class="mr-1.5 inline-block rounded-sm bg-[rgb(73,73,167)] p-3.5 text-white">
+            <div class="mr-1.5 inline-block rounded-sm bg-score p-3.5 text-white">
                 <span id="prefix2netmask__notications--score">0</span> / <span id="prefix2netmask__notications--attempts">0</span>
             </div>
         </div>

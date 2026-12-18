@@ -44,7 +44,7 @@ const rows = [
 
 describe('chart', () => {
     beforeEach(() => {
-        Chart.mockClear();
+        Chart.mockReset();
         Chart.register.mockClear();
     });
 
@@ -67,7 +67,30 @@ describe('chart', () => {
         expect(config.options.plugins.title).toMatchObject({ display: true, text: 'Hash rate' });
         expect(config.options.plugins.subtitle).toMatchObject({ display: true, text: 'per GPU' });
         expect(config.options.plugins.tooltip.enabled).toBe(false);
-        expect(config.options.scales).toEqual({ x: { stacked: true }, y: { stacked: true } });
+        expect(config.options.scales).toMatchObject({ x: { stacked: true }, y: { stacked: true } });
+    });
+
+    // jsdom resolves every theme colour to black, so "ink" is rgb(0, 0, 0) here.
+    it('colours lines, titles and axes with the theme colour "ink"', async () => {
+        (await load(barStacked(1, rows))).init();
+        const { data, options } = Chart.mock.calls[0][1];
+
+        expect(data.datasets.map((d) => d.borderColor)).toEqual(['rgb(0, 0, 0)', 'rgb(0, 0, 0)']);
+        expect(options.plugins.title.color).toBe('rgb(0, 0, 0)');
+        expect(options.plugins.subtitle.color).toBe('rgb(0, 0, 0)');
+        expect(options.scales.x.ticks.color).toBe('rgb(0, 0, 0)');
+        expect(options.scales.y.grid.color).toBe('rgba(0, 0, 0, 0.1)');
+    });
+
+    it('repaints and redraws its charts when the theme changes', async () => {
+        const update = vi.fn();
+        Chart.mockImplementation(function (canvas, config) {
+            Object.assign(this, { data: config.data, options: config.options, update });
+        });
+        (await load(line(1) + barStacked(2, rows))).init();
+
+        document.dispatchEvent(new CustomEvent('themechange', { detail: { theme: 'dark' } }));
+        expect(update).toHaveBeenCalledTimes(2);
     });
 
     it('stacks "Max" as the difference on top of "Min"', async () => {

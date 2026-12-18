@@ -1,7 +1,7 @@
 {# Mounted by resources/js/components/frontpageFilters.js. data-* attributes are hooks for its tests. #}
 {% set switchClasses = "group/switch shrink-0 cursor-pointer appearance-none border-0 bg-transparent p-0 focus-visible:outline-none" %}
-{% set railClasses = "relative block h-[22px] w-10 rounded-[14px] border-2 border-black bg-white shadow-[0_0_5px_rgba(0,0,0,0.15)] transition-colors duration-200 ease-out group-focus-visible/switch:shadow-[0_0_0_2px_var(--color-accent-light)] group-[.is-on]/switch:border-success group-[.is-on]/switch:bg-success" %}
-{% set handleClasses = "absolute left-[3px] top-1/2 block size-[18px] -translate-y-1/2 rounded-full bg-black transition-[translate,background-color] duration-200 ease-out group-[.is-on]/switch:translate-x-4 group-[.is-on]/switch:bg-white" %}
+{% set railClasses = "relative block h-[22px] w-10 rounded-[14px] border-2 border-ink bg-field shadow-[0_0_5px_rgba(0,0,0,0.15)] transition-colors duration-200 ease-out group-focus-visible/switch:shadow-[0_0_0_2px_var(--color-accent-light)] group-[.is-on]/switch:border-success group-[.is-on]/switch:bg-success" %}
+{% set handleClasses = "absolute left-[3px] top-1/2 block size-[18px] -translate-y-1/2 rounded-full bg-ink transition-[translate,background-color] duration-200 ease-out group-[.is-on]/switch:translate-x-4 group-[.is-on]/switch:bg-white" %}
 {% set toggleLabelClasses = "select-none pb-[3px] text-[13px] leading-none text-content max-md:text-base" %}
 {% set spinnerClasses = "animate-spin bg-[url(/resources/svg/refresh.svg)] bg-cover" %}
 
@@ -15,7 +15,7 @@
     <div class="mx-3.5 flex flex-col max-md:pt-5">
         <div data-search-form class="relative flex items-center justify-center">
             <input type="search" aria-label="search" :placeholder="searchPlaceholder" v-model="searchQuery" @keyup.enter="askAi"
-                class="w-full rounded-[3px] border-2 border-black py-1.5 pl-2.5 pr-[118px] text-base leading-5 shadow-[0_0_5px_rgba(0,0,0,0.15)] focus-visible:outline-none max-md:pr-2.5"/>
+                class="w-full rounded-[3px] border-2 border-ink bg-field py-1.5 pl-2.5 text-ink pr-[118px] text-base leading-5 shadow-[0_0_5px_rgba(0,0,0,0.15)] focus-visible:outline-none max-md:pr-2.5"/>
             <div class="absolute right-2.5 top-1/2 flex -translate-y-1/2 items-center gap-2 max-md:hidden">
                 <span class="{{ toggleLabelClasses }}">{{ 'AI-search'|t }}</span>
                 <button type="button" data-ai-switch
@@ -44,11 +44,11 @@
             <span class="{{ toggleLabelClasses }}">{{ 'AI-search'|t }}</span>
         </div>
         <button v-if="!aiSearchEnabled" @click="showFilters = !showFilters" data-filters-button
-            class="mx-auto mb-0 mt-3 w-full rounded-[3px] border-2 border-b-0 border-black bg-black px-2.5 py-1.5 text-base leading-5 text-white shadow-[0_0_5px_rgba(0,0,0,0.15)] md:hidden [&.active]:rounded-b-none"
+            class="mx-auto mb-0 mt-3 w-full rounded-[3px] border-2 border-b-0 border-bar bg-bar px-2.5 py-1.5 text-base leading-5 text-white shadow-[0_0_5px_rgba(0,0,0,0.15)] md:hidden [&.active]:rounded-b-none"
             :class="showFilters ? 'active' : ''"
         >Filter</button>
         <div v-if="!aiSearchEnabled" data-filters-wrapper
-            class="mx-auto flex max-h-0 w-full flex-col justify-between gap-6 overflow-hidden transition-[height] duration-300 md:max-h-fit md:flex-row md:gap-0 [&.active]:max-h-fit [&.active]:w-[calc(100%-4px)] [&.active]:rounded-b-[3px] [&.active]:border-2 [&.active]:border-t-0 [&.active]:border-black [&.active]:pb-[18px]"
+            class="mx-auto flex max-h-0 w-full flex-col justify-between gap-6 overflow-hidden transition-[height] duration-300 md:max-h-fit md:flex-row md:gap-0 [&.active]:max-h-fit [&.active]:w-[calc(100%-4px)] [&.active]:rounded-b-[3px] [&.active]:border-2 [&.active]:border-t-0 [&.active]:border-ink [&.active]:pb-[18px]"
             :class="showFilters ? 'active' : ''">
             <div data-filters class="mb-5 mt-3 flex flex-wrap items-center justify-center gap-2.5 max-md:mb-0 max-md:mt-5 max-md:px-3">
                 <article-filter v-for="subject in articleSubjects" :key="subject"
@@ -70,8 +70,8 @@
     </div>
 
     {# The AI answer is rendered Markdown (sanitized in frontpageFilters.js) #}
-    <div data-ai-result class="mx-3.5 mt-4 overflow-hidden rounded-[5px] border-2 border-black bg-white text-content md:mb-4 md:max-w-content" v-if="aiSearchEnabled && (askLoading || askSubmitted)">
-        <div data-ai-result-header class="bg-black py-2 pl-4 pr-2 text-xs font-bold uppercase tracking-[0.06em] text-white">{{ 'AI Answer'|t }}</div>
+    <div data-ai-result class="mx-3.5 mt-4 overflow-hidden rounded-[5px] border-2 border-ink bg-field text-content md:mb-4 md:max-w-content" v-if="aiSearchEnabled && (askLoading || askSubmitted)">
+        <div data-ai-result-header class="bg-bar py-2 pl-4 pr-2 text-xs font-bold uppercase tracking-[0.06em] text-white">{{ 'AI Answer'|t }}</div>
         <div data-ai-result-body class="flex flex-col p-6" ref="aiResultBody" :style="{ minHeight: askResultMinHeight }">
             <section v-if="askLoading" class="flex flex-1 items-center justify-center">
                 <div class="my-2 flex w-full items-center justify-center">
@@ -81,7 +81,7 @@
             <template v-else-if="!askAnswerPending">
                 <p v-if="askError" data-ai-error class="m-0 text-danger">[[askError]]</p>
                 <div v-else-if="askAnswer" data-ai-answer ref="aiAnswerEl" :style="{ maxHeight: askAnswerMaxHeight }" v-html="renderedAskAnswer"
-                    class="max-h-0 overflow-hidden text-[17px] leading-[1.6] transition-[max-height] duration-1200 ease-[ease] [&>*:first-child]:mt-0 [&>*:last-child]:mb-0 [&_li]:mb-1.5 [&_ol]:mx-0 [&_ol]:mb-3.5 [&_ol]:mt-0 [&_ol]:pl-6 [&_p]:mx-0 [&_p]:mb-3.5 [&_p]:mt-0 [&_strong]:text-black [&_ul]:mx-0 [&_ul]:mb-3.5 [&_ul]:mt-0 [&_ul]:pl-6 [&_a]:-mx-[3px] [&_a]:rounded-md [&_a]:bg-[#989898] [&_a]:px-[5px] [&_a]:pb-1 [&_a]:pt-0 [&_a]:font-normal [&_a]:text-white [&_a]:no-underline [&_a]:text-shadow-[0_0_3px_#000] [&_a:hover]:underline"></div>
+                    class="max-h-0 overflow-hidden text-[17px] leading-[1.6] transition-[max-height] duration-1200 ease-[ease] [&>*:first-child]:mt-0 [&>*:last-child]:mb-0 [&_li]:mb-1.5 [&_ol]:mx-0 [&_ol]:mb-3.5 [&_ol]:mt-0 [&_ol]:pl-6 [&_p]:mx-0 [&_p]:mb-3.5 [&_p]:mt-0 [&_strong]:text-ink [&_ul]:mx-0 [&_ul]:mb-3.5 [&_ul]:mt-0 [&_ul]:pl-6 [&_a]:-mx-[3px] [&_a]:rounded-md [&_a]:bg-pill [&_a]:px-[5px] [&_a]:pb-1 [&_a]:pt-0 [&_a]:font-normal [&_a]:text-white [&_a]:no-underline [&_a]:text-shadow-[0_0_3px_#000] [&_a:hover]:underline"></div>
                 <p v-else data-ai-error class="m-0 text-danger">[[aiSearchNoResultsMessage]]</p>
             </template>
         </div>

@@ -1,7 +1,7 @@
 <article class="articleBody">
     
     {% set books = craft.entries.section("books").orderBy("postDate  DESC").all() %}
-    <h1 class="text-center font-raleway font-extralight text-accent-dark">{{entry.title}}</h1>
+    <h1 class="text-center font-raleway font-extralight text-heading">{{entry.title}}</h1>
     <div class="relative mx-auto my-5 max-w-[1000px] max-md:my-0">
         {% for book in books %}
         {% include "components/parts/_book.twig" with {"chapter": 1} %}

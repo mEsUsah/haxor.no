@@ -26,22 +26,6 @@
     --font-raleway: "Raleway", "Segoe UI", Tahoma, sans-serif;
     --font-regensburg: "Regensburg", serif;
 
-    --color-page: rgb(231, 231, 231);
-    --color-main: #000;
-    --color-menu-top: #3a3a3a;
-    --color-menu-bottom: #303231;
-    --color-highlight: #7a7e7c;
-    --color-content: #303030;
-    --color-content-bg: rgb(238, 231, 221);
-    --color-insane: #a91ce1;
-    --color-critical: #af1010;
-    --color-danger: #e74c3c;
-    --color-warning: #ff9800;
-    --color-success: #4caf50;
-    --color-accent: #03a9f4;
-    --color-accent-light: rgba(3, 168, 244, 0.4);
-    --color-accent-dark: #34495e;
-
     --container-content: 1000px;
     --container-sidebar: 200px;
 
@@ -56,6 +40,82 @@
     }
     @keyframes spin {
         to { transform: rotate(360deg); }
+    }
+}
+
+/*
+ * Colours. Documented in docs/styleguide.md: add a colour there when you add one here.
+ *
+ * Every colour has a role, never a look: use bg-surface, not bg-[#ccc]. A role
+ * that changes in dark mode is written light-dark(<light>, <dark>); the browser
+ * picks the value from the page's color-scheme (see "Dark mode" below).
+ * `static` keeps every colour in the CSS, also those no class uses yet, so
+ * scripts and the styleguide can read them.
+ */
+@theme static {
+    /* Surfaces, from back to front */
+    --color-page: light-dark(#e7e7e7, #161818);          /* page background */
+    --color-surface: light-dark(#cccccc, #2b2e2d);       /* cards, panels, table row hover */
+    --color-field: light-dark(#ffffff, #1f2221);         /* inputs, buttons and boxes on a surface */
+    --color-chip: light-dark(#ffffff, #d9d9d9);          /* round icon badges: stay light so black icons show */
+    --color-track: light-dark(rgb(238, 231, 221), #3a3a3a); /* empty part of progress bars */
+    --color-bar: #000;                                   /* header, footer and black title bars */
+    --color-code: #2d2d2d;                               /* code blocks, active/selected rows */
+    --color-code-alt: #3c3f50;                           /* answers in the portfolio quizzes */
+
+    /* Text and lines */
+    --color-ink: light-dark(#000000, #e8e8e8);           /* main text, outlines, switch handles */
+    --color-content: light-dark(#303030, #cfcfcf);       /* longer body text */
+    --color-heading: light-dark(#34495e, #9fb3c8);       /* light page titles (courses, books) */
+    --color-quote: light-dark(#607d8b, #90a4ae);         /* quote marks */
+    --color-on-image: #e7e7e7;                           /* big titles on top of photos */
+    --color-muted: light-dark(#6b7280, #9ca3af);         /* secondary text: hints, notes, close buttons */
+    --color-line: light-dark(#d1d5db, #4a4e4c);          /* borders of buttons and answer cards */
+    --color-subtle: light-dark(#f3f4f6, #26292a);        /* dividers and soft status backgrounds */
+
+    /* Actions */
+    --color-cta: #ea5252;                                /* red "read more / open" labels */
+    --color-pill: light-dark(#989898, #5c605e);          /* link pills in CMS text */
+    --color-score: rgb(73, 73, 167);                     /* score badges in the portfolio quizzes */
+
+    /* Status (same in both modes) */
+    --color-success: #4caf50;
+    --color-warning: #ff9800;
+    --color-danger: #e74c3c;
+    --color-insane: #a91ce1;
+    --color-accent: #03a9f4;
+    --color-accent-light: rgba(3, 168, 244, 0.4);
+}
+
+/*
+ * Dark mode. The page follows the device setting (color-scheme: light dark).
+ * The theme button in the menu overrides it by setting data-theme="light" or
+ * "dark" on <html>; an inline script in layout/default.twig restores the
+ * choice before the page is drawn.
+ *
+ * Prefer colours from @theme: they switch by themselves. Use the dark: variant
+ * only for what a colour cannot do, e.g. dark:invert on a black icon.
+ */
+@custom-variant dark {
+    &:where([data-theme="dark"], [data-theme="dark"] *) {
+        @slot;
+    }
+    @media (prefers-color-scheme: dark) {
+        &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+            @slot;
+        }
+    }
+}
+
+@layer base {
+    :root {
+        color-scheme: light dark;
+    }
+    :root[data-theme="light"] {
+        color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+        color-scheme: dark;
     }
 }
 
@@ -107,7 +167,7 @@
 @layer components {
     /* CTF difficulty, set with data-difficulty="<level>" */
     [data-difficulty] {
-        --difficulty-color: #000;
+        --difficulty-color: var(--color-ink);
     }
     [data-difficulty="veryeasy"] { --difficulty-color: var(--color-accent); }
     [data-difficulty="easy"] { --difficulty-color: var(--color-success); }
@@ -119,7 +179,7 @@
         --subject-icon: none;
         --subject-icon-size: 80%;
         --subject-icon-position: center;
-        --subject-color: #000;
+        --subject-color: var(--color-bar);
     }
     [data-subject="linux"] {
         --subject-icon: url("/resources/svg/linux.svg");
@@ -242,7 +302,7 @@
         margin: 0 -3px;
         padding: 0 5px 4px;
         border-radius: 6px;
-        background-color: #989898;
+        background-color: var(--color-pill);
         color: #fff;
         font-weight: 400;
         text-decoration: none;
@@ -255,9 +315,9 @@
         overflow: auto;
         margin: 10px;
         padding: 10px;
-        border: 2px solid #000;
+        border: 2px solid var(--color-bar);
         border-radius: 5px;
-        background-color: #2d2d2d;
+        background-color: var(--color-code);
         box-shadow: 2px 2px 14px 0 rgba(0, 0, 0, 0.35);
         color: #e7e7e7;
         font-family: monospace;

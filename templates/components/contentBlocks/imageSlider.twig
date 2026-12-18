@@ -42,7 +42,7 @@
                             </picture>
     
                             {% if caption|length or (image.credits is defined and image.credits|length) %}
-                                <figcaption class="m-1 text-right text-[12px] leading-3 max-md:text-[10px] [&_a]:text-black [&_p]:m-0">
+                                <figcaption class="m-1 text-right text-[12px] leading-3 max-md:text-[10px] [&_a]:text-ink [&_p]:m-0">
                                     {% if caption|length %}
                                         <span>
                                             {{ caption }}

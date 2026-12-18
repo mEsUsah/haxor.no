@@ -18,8 +18,8 @@
             
             
             <div class="score-board">
-                <span data-score class="mr-1.5 inline-block rounded-sm bg-[rgb(73,73,167)] p-3.5 text-white">{{ score }} / {{ attempts }}</span>
-                <span data-score class="mr-1.5 inline-block rounded-sm bg-[rgb(73,73,167)] p-3.5 text-white">Streak: {{ streak }}</span>
+                <span data-score class="mr-1.5 inline-block rounded-sm bg-score p-3.5 text-white">{{ score }} / {{ attempts }}</span>
+                <span data-score class="mr-1.5 inline-block rounded-sm bg-score p-3.5 text-white">Streak: {{ streak }}</span>
             </div>
             
             <div class="word-display">
@@ -326,7 +326,7 @@ export default {
     cursor: pointer;
     font-size: 1rem;
     font-weight: 500;
-    color: #333;
+    color: var(--color-content);
     position: relative;
 }
 
@@ -338,7 +338,7 @@ export default {
     cursor: pointer;
     border: 2px solid #4CAF50;
     border-radius: 4px;
-    background: white;
+    background: var(--color-field);
     position: relative;
     transition: all 0.3s ease;
 }
@@ -428,7 +428,7 @@ export default {
 }
 
 .btn-start:disabled {
-    background: #9ca3af;
+    background: var(--color-muted);
     cursor: not-allowed;
 }
 
@@ -440,11 +440,11 @@ export default {
 .status {
     text-align: center;
     padding: 1rem;
-    background: #f3f4f6;
+    background: var(--color-subtle);
     border-radius: 8px;
     margin-bottom: 1rem;
     font-size: 1rem;
-    color: #4b5563;
+    color: var(--color-content);
     min-height: 1.5rem;
 }
 

@@ -15,8 +15,8 @@
     openedg: 'top-[5px] h-5 w-20 bg-[url(/resources/png/open_edg.png)]',
 } %}
 {% set platform = course.coursePlatform.one() %}
-<div class="relative mx-auto my-10 flex max-w-[720px] flex-col rounded-md border-2 border-solid border-[#cccccc] bg-[#cccccc] pb-[50px] text-black md:border-0 md:p-5 md:pb-[50px] max-md:mx-2.5 max-md:my-0 max-sm:mx-5 max-sm:my-[30px]">
-    <div class="absolute left-0 top-0 z-1 size-[50px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-solid border-[#cccccc] bg-white bg-no-repeat max-sm:size-[30px] bg-[url(/resources/svg/education.svg)] bg-center bg-[length:80%]"></div>
+<div class="relative mx-auto my-10 flex max-w-[720px] flex-col rounded-md border-2 border-solid border-surface bg-surface pb-[50px] text-ink md:border-0 md:p-5 md:pb-[50px] max-md:mx-2.5 max-md:my-0 max-sm:mx-5 max-sm:my-[30px]">
+    <div class="absolute left-0 top-0 z-1 size-[50px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-solid border-surface bg-chip bg-no-repeat max-sm:size-[30px] bg-[url(/resources/svg/education.svg)] bg-center bg-[length:80%]"></div>
     <div class="flex flex-col md:flex-row">
         <div class="relative">
             {% if course.courseTheme|length %}
@@ -28,7 +28,7 @@
                 transform: 'articleThumbnail',
             } %}
             <img class="h-[150px] w-full rounded-t-[5px] object-cover object-center md:w-[230px] md:rounded-[3px]" src="{{course.courseImage.one().getUrl(thumb)}}" alt="course logo" loading="lazy">
-            <div class="absolute right-[5px] top-[5px] z-1 size-[30px] rounded-full bg-white opacity-90">
+            <div class="absolute right-[5px] top-[5px] z-1 size-[30px] rounded-full bg-chip opacity-90">
                 <div data-subject="{{ theme }}" class="h-[inherit] bg-(image:--subject-icon) bg-(position:--subject-icon-position) bg-(size:--subject-icon-size) bg-no-repeat"></div>
             </div>
             
@@ -62,7 +62,7 @@
 
     
     <button class="group absolute bottom-2.5 right-2.5 h-[30px] w-[245px] cursor-pointer border-0 bg-transparent text-white outline-none md:bottom-[14px] md:right-[14px]" data-button-accordian="{{chapter}}-{{loop.index0}}">
-        <div class="absolute right-5 top-1/2 -translate-y-1/2 rounded-l-xl bg-[#ea5252] py-[3px] pl-2.5 pr-5 text-[16px] leading-[16px] font-semibold {{course.courseCertificate|length ? 'w-[193px] rounded-r-xl' : 'w-[181px]'}}">{{'Review'|t}} {{course.courseCertificate|length ? "and certificate"|t : "and result"|t}}</div>
-        <div class="absolute right-0 top-1/2 size-[30px] -translate-y-1/2 rounded-full border-2 border-solid border-[#ea5252] bg-white bg-[url(/resources/svg/plus.svg)] bg-center bg-[length:80%] bg-no-repeat group-[.is-active]:bg-[url(/resources/svg/minus.svg)]"></div>
+        <div class="absolute right-5 top-1/2 -translate-y-1/2 rounded-l-xl bg-cta py-[3px] pl-2.5 pr-5 text-[16px] leading-[16px] font-semibold {{course.courseCertificate|length ? 'w-[193px] rounded-r-xl' : 'w-[181px]'}}">{{'Review'|t}} {{course.courseCertificate|length ? "and certificate"|t : "and result"|t}}</div>
+        <div class="absolute right-0 top-1/2 size-[30px] -translate-y-1/2 rounded-full border-2 border-solid border-cta bg-chip bg-[url(/resources/svg/plus.svg)] bg-center bg-[length:80%] bg-no-repeat group-[.is-active]:bg-[url(/resources/svg/minus.svg)]"></div>
     </button>
 </div>

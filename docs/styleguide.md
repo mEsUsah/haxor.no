@@ -1,0 +1,213 @@
+# haxor.no styleguide
+
+The design tokens and rules behind the site's look. Everything here is defined in
+`resources/css/site.css` (Tailwind CSS v4, `@theme` blocks): when you change a
+token there, change it here too.
+
+- [Colours](#colours)
+- [Dark mode](#dark-mode)
+- [Typography](#typography)
+- [Layout](#layout)
+- [Fixed colours (exceptions)](#fixed-colours-exceptions)
+- [Checking a change](#checking-a-change)
+- [Known limitations](#known-limitations)
+
+## Colours
+
+Colours are named by **role**, not by look. Each one is a Tailwind colour, so it
+works with every colour utility: `bg-surface`, `text-ink`, `border-cta`,
+`hover:bg-surface`, `bg-ink/50`… In CSS and scoped Vue styles use the variable:
+`var(--color-surface)`.
+
+Never write a raw colour (`bg-[#ccc]`, `text-black`, `#fff` in CSS) for
+something that belongs to the page. A raw colour does not change in dark mode.
+
+### Surfaces (back to front)
+
+| Token | Light | Dark | Use for |
+|---|---|---|---|
+| `page` | `#e7e7e7` | `#161818` | The page background (`<body>`). Also lines that must "cut" into the page, such as the line under article banners. |
+| `surface` | `#cccccc` | `#2b2e2d` | Cards and panels: info boxes, courses, books, certificates, tasks, entry links, TryHackMe/HackerRank, portfolio panels. Also table row hover. |
+| `field` | `#ffffff` | `#1f2221` | Things that sit on a surface and take input or stand out: inputs, outlined buttons, the AI answer box, the switch rail, the CTF difficulty pill. |
+| `chip` | `#ffffff` | `#d9d9d9` | Round icon badges (the circles with info/question/book/diploma/subject icons). They stay light in dark mode because the icons are black SVGs. |
+| `track` | `rgb(238 231 221)` | `#3a3a3a` | The empty part of progress bars (lesson modules). |
+| `bar` | `#000` | `#000` | The header, footer and black title bars (file content, AI answer, mobile filter button). Also the frame of terminal boxes. |
+| `code` | `#2d2d2d` | `#2d2d2d` | Code blocks in CMS text, the active chapter in the sidebar, the targeted scoreboard row. |
+| `code-alt` | `#3c3f50` | `#3c3f50` | Answer boxes in the portfolio quizzes (service2port, prefix2netmask). |
+
+### Text and lines
+
+| Token | Light | Dark | Use for |
+|---|---|---|---|
+| `ink` | `#000` | `#e8e8e8` | Main text (set on `<body>`, so most text inherits it), outlines (progress rails, search box, filter icons), switch handles, slider dots. |
+| `content` | `#303030` | `#cfcfcf` | Longer body text: the AI answer, quiz labels. |
+| `muted` | `#6b7280` | `#9ca3af` | Secondary text: hints, notes, close buttons, reference lists in the quizzes. |
+| `heading` | `#34495e` | `#9fb3c8` | The thin page titles on the course and book overviews. |
+| `quote` | `#607d8b` | `#90a4ae` | The large quote marks around quotes. |
+| `on-image` | `#e7e7e7` | `#e7e7e7` | Big titles placed over photos (article banners, portfolio headers). In dark mode also the 3px frame around article banners and portfolio headers (`dark:border-3 dark:border-on-image`): the title stands on the bottom of the frame, as it stands on the page-coloured strip in light mode. In both modes the title sinks 3px into that line, which is drawn on top of it in the title's own colour, so letters and line read as one solid shape with no seam. The title is clipped at the line (`[clip-path:inset(-20px_-20px_0_-20px)]`), so neither its shadow nor letter tails (the Q) show below it. Portfolio headers (`sections/portfolio/aboveContent.twig`) copy the banner exactly, with the grey panel in place of the photo. |
+| `line` | `#d1d5db` | `#4a4e4c` | Borders of pill buttons and answer cards in the quizzes. |
+| `subtle` | `#f3f4f6` | `#26292a` | Dividers and soft status backgrounds in the quizzes. |
+
+`text-white` is fine on a background that is a fixed colour in both modes:
+`bar`, `cta`, `pill`, `score`, `code`, status colours and article tiles.
+
+### Actions
+
+| Token | Light | Dark | Use for |
+|---|---|---|---|
+| `cta` | `#ea5252` | `#ea5252` | The red "open / read more" labels and their round plus buttons, profile links, your own row on the scoreboard. |
+| `pill` | `#989898` | `#5c605e` | Link "pills" in CMS text, the links to the course and book overviews. Always with white text. |
+| `score` | `rgb(73 73 167)` | `rgb(73 73 167)` | Score and streak badges in the portfolio quizzes. |
+
+### Status
+
+The same in both modes. Use them for borders, fills and coloured text.
+
+| Token | Value | Use for |
+|---|---|---|
+| `success` | `#4caf50` | Correct answers, finished tasks, progress, submit buttons, the "updated" dot. CTF "easy". |
+| `warning` | `#ff9800` | CTF "medium". |
+| `danger` | `#e74c3c` | Errors, wrong answers, the 404 code. CTF "hard". |
+| `insane` | `#a91ce1` | CTF "insane". |
+| `accent` | `#03a9f4` | CTF "very easy", the "victim" terminal. |
+| `accent-light` | `rgb(3 168 244 / 0.4)` | Focus rings. |
+
+### Content colours
+
+Set by data attributes in `site.css`, because they come from content:
+
+- `data-subject="<slug>"` sets `--subject-color` (the article tile colour) and
+  the subject icon. The default tile colour is `bar`.
+- `data-difficulty="<level>"` sets `--difficulty-color` from the status colours.
+  The default is `ink`.
+
+### Adding a colour
+
+1. Look for an existing role first. Two greys that look almost alike are one
+   role.
+2. Add it to the `@theme static` colour block in `site.css` with a comment that
+   says what it is for. If it should change in dark mode, write it as
+   `light-dark(<light>, <dark>)`.
+3. Add it to the tables above.
+
+## Dark mode
+
+The site follows the visitor's device setting. The sun/moon button in the header
+overrides it.
+
+How it works:
+
+1. `:root` has `color-scheme: light dark`. Each colour that differs is written
+   `light-dark(<light>, <dark>)`, and the browser picks the value that matches
+   the colour scheme. Form controls and scrollbars follow too.
+2. The theme button (`[data-theme-toggle]` in `templates/partials/header.twig`)
+   is handled by `resources/js/components/theme.js`. It sets
+   `<html data-theme="light|dark">`, which forces the colour scheme, and stores
+   the choice in `localStorage` under `theme`. Picking the theme the device
+   already uses clears the choice, so the site follows the device again.
+3. A one-line inline script at the top of `templates/layout/default.twig` puts
+   the stored choice back on `<html>` before the page is drawn, so there is no
+   flash of the wrong theme.
+4. Without JavaScript the device setting still applies, because it is pure CSS.
+
+### The `dark:` variant
+
+`dark:` is set up to match both the device setting and the button
+(`@custom-variant dark` in `site.css`). Use it only for what a colour token
+cannot do, such as swapping icons (the header button shows `dark:hidden` and
+`dark:block` icons) or `dark:invert` on a black image. For colours, use a token.
+
+### Colours in JavaScript
+
+Scripts that paint their own colours (such as Chart.js) cannot read
+`light-dark()` values directly. Use the helpers in `theme.js`:
+
+```js
+import { themeColor, currentTheme } from './theme';
+
+themeColor('ink');   // "rgb(232, 232, 232)" in dark mode, as the browser draws it
+currentTheme();      // "light" or "dark"
+
+// Repaint when the theme changes:
+document.addEventListener('themechange', (event) => {
+    event.detail.theme; // "light" or "dark"
+});
+```
+
+`resources/js/components/chart.js` is the example: it paints chart lines,
+titles, axes and legends with `ink` and redraws on `themechange`.
+
+## Typography
+
+| Token | Font | Use for |
+|---|---|---|
+| `font-sans` | Open Sans, Segoe UI, Tahoma | Body text (default on `<body>`). |
+| `font-display` | Oswald | Headlines, article teasers, labels. |
+| `font-raleway` | Raleway | Article tile titles, thin page titles. |
+| `font-regensburg` | Regensburg (`resources/font/regensburg.ttf`) | Decorative use only. |
+
+Code uses the monospace stack from the Prism theme (Consolas, Monaco…).
+
+## Layout
+
+| Token | Value | Notes |
+|---|---|---|
+| `sm` breakpoint | 450px | Phones. Most rules use `max-sm:`. |
+| `md` breakpoint | 800px | Tablets and smaller. Most rules use `max-md:`. |
+| `lg` breakpoint | 1000px | |
+| `max-w-content` | 1000px | Main content width. |
+| `max-w-sidebar` | 200px | Article sidebar. |
+
+Tailwind's preflight reset is not loaded: the design builds on the browser's
+default margins and list styles.
+
+## Fixed colours (exceptions)
+
+These stay the same in both modes on purpose, and are written as raw values:
+
+- **The header menu** (`partials/header.twig`) is dark in both modes and uses
+  Tailwind's `neutral-*`, `white` and `white/10` shades.
+- **Overlays and shadows:** `bg-black/50` behind modals and the menu, black text
+  shadows on text over photos, `rgba(0,0,0,0.15)` box shadows.
+- **Brand colours:** the TryHackMe gold circles (`#f9d641 → #f8bc36`) and avatar
+  background (`#212c42`), and the purple gradient (`#667eea → #764ba2`) in the
+  Q-code and phonetic alphabet quizzes.
+- **Self-contained status boxes** in the quizzes: pale green, red and yellow
+  backgrounds with their own dark text (`#d1fae5`/`#065f46`,
+  `#fee2e2`/`#991b1b`, `#fef3c7`/`#92400e`). They read well on both themes.
+- **Image slider arrows:** black circles over photos.
+- **Flags and subject icons** (SVG data in `site.css`).
+- **Prism code highlighting** (`resources/css/prism.css`) is a dark theme
+  already.
+- **`theme-color`** in `partials/favicon.twig` has one value per device setting.
+
+## Checking a change
+
+Take screenshots of the key pages before and after a change, in both modes, and
+compare them:
+
+```bash
+ddev npm run dev                                                   # in another terminal
+ddev exec node tests/visual/capture.mjs before                     # light mode
+ddev exec COLOR_SCHEME=dark node tests/visual/capture.mjs before-dark
+# ...make the change...
+ddev exec node tests/visual/capture.mjs after
+ddev exec node tests/visual/compare.mjs before after               # lists pages that changed
+```
+
+The Q-code quiz picks a random question, so it always shows some difference.
+
+If Playwright cannot start Chromium after the container was rebuilt, run
+`ddev exec npx playwright install --only-shell chromium` and
+`ddev exec 'sudo npx playwright install-deps chromium'`.
+
+## Known limitations
+
+- Images from the CMS are not changed. Logos with dark lettering (such as the
+  TryHackMe logo on course cards) are hard to read on dark cards. Upload a
+  version with a light or transparent-friendly look if needed.
+- Colours written inline in CMS rich text are not changed.
+- `light-dark()` needs a browser from 2024 or later (Chrome 123, Firefox 120,
+  Safari 17.5). Older browsers show the colours as unset.
+- The mobile browser bar colour (`theme-color`) follows the device setting, not
+  the theme button.

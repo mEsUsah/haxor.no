@@ -23,14 +23,14 @@
     </thead>
     <tbody>
     {% for writeup in writeups %}
-        <tr class="transition-colors duration-250 hover:bg-[#cccccc] [&>td]:h-10 [&>td]:p-0.5 [&>td]:align-middle [&>td:first-child]:w-2.5 [&>td:first-child]:rounded-l-lg [&>td:first-child]:pl-2.5 [&>td:first-child]:text-left [&>td:first-child]:font-semibold [&>td:last-child]:rounded-r-lg">
+        <tr class="transition-colors duration-250 hover:bg-surface [&>td]:h-10 [&>td]:p-0.5 [&>td]:align-middle [&>td:first-child]:w-2.5 [&>td:first-child]:rounded-l-lg [&>td:first-child]:pl-2.5 [&>td:first-child]:text-left [&>td:first-child]:font-semibold [&>td:last-child]:rounded-r-lg">
             <td><span class="inline-block h-9 w-[75px] bg-contain bg-center bg-no-repeat {{ platformClasses[writeup.ctfPlatform.one().slug] ?? '' }}"></span></td>
             <td data-difficulty="{{ writeup.ctfDifficulty }}" class="w-[140px]">
-                <img src="{{ writeup.ctfImage.one().getUrl(ctfImageThumb) }}" class="m-1 size-9 rounded-full border-2 border-solid border-(--difficulty-color) bg-white object-cover align-middle max-md:ml-0"> 
-                <span class="mr-1 text-[12px] relative w-fit rounded-xl bg-white py-px pr-[7px] pl-4 font-semibold text-(--difficulty-color) before:absolute before:left-[5px] before:top-1/2 before:size-2 before:-translate-y-1/2 before:rounded-full before:bg-(--difficulty-color) before:content-['']">{{ writeup.ctfDifficulty|capitalize }}</span>
+                <img src="{{ writeup.ctfImage.one().getUrl(ctfImageThumb) }}" class="m-1 size-9 rounded-full border-2 border-solid border-(--difficulty-color) bg-chip object-cover align-middle max-md:ml-0"> 
+                <span class="mr-1 text-[12px] relative w-fit rounded-xl bg-field py-px pr-[7px] pl-4 font-semibold text-(--difficulty-color) before:absolute before:left-[5px] before:top-1/2 before:size-2 before:-translate-y-1/2 before:rounded-full before:bg-(--difficulty-color) before:content-['']">{{ writeup.ctfDifficulty|capitalize }}</span>
             </td>
             <td>
-                <span><a href="{{ writeup.getUrl() }}" class="text-inherit no-underline hover:text-black hover:text-shadow-[0_0_1px_#000]">{{ writeup.title }}</a></span>
+                <span><a href="{{ writeup.getUrl() }}" class="text-inherit no-underline hover:text-ink hover:text-shadow-[0_0_1px_currentColor]">{{ writeup.title }}</a></span>
             </td>
             <td>{{ writeup.ctfPoints }}</td>
         </tr> 

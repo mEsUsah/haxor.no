@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 
-const components = ['accordian', 'chapterHighlight', 'chart', 'lessonTasks', 'menu', 'thmList', 'modal', 'siema', 'frontpageFilters'];
+const components = ['accordian', 'chapterHighlight', 'chart', 'lessonTasks', 'menu', 'theme', 'thmList', 'modal', 'siema', 'frontpageFilters'];
 
 const { calls } = vi.hoisted(() => ({ calls: [] }));
 
@@ -9,6 +9,7 @@ vi.mock('../../resources/js/components/chapterHighlight', () => ({ default: { in
 vi.mock('../../resources/js/components/chart', () => ({ default: { init: () => calls.push('chart') } }));
 vi.mock('../../resources/js/components/lessonTasks', () => ({ default: { init: () => calls.push('lessonTasks') } }));
 vi.mock('../../resources/js/components/menu', () => ({ default: { init: () => calls.push('menu') } }));
+vi.mock('../../resources/js/components/theme', () => ({ default: { init: () => calls.push('theme') } }));
 vi.mock('../../resources/js/components/thmList', () => ({ default: { init: () => calls.push('thmList') } }));
 vi.mock('../../resources/js/components/modal', () => ({ default: { init: () => calls.push('modal') } }));
 vi.mock('../../resources/js/components/siema', () => ({ default: { init: () => calls.push('siema') } }));

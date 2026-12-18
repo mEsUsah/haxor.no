@@ -1,6 +1,6 @@
 {% set article = block.selectedEntry.one() %}
 
-<div class="relative mx-auto my-10 flex max-w-[720px] rounded-md bg-[#ccc] p-5 text-black max-md:mx-2.5 max-md:my-0 max-md:flex-col max-sm:mx-5 max-sm:my-[30px] max-sm:items-center">
+<div class="relative mx-auto my-10 flex max-w-[720px] rounded-md bg-surface p-5 text-ink max-md:mx-2.5 max-md:my-0 max-md:flex-col max-sm:mx-5 max-sm:my-[30px] max-sm:items-center">
     {% include "components/parts/_article.twig" with {article: article, inline: true} %}
     <div class="rich-text ml-5 w-full max-w-[340px] [&_h3]:m-0 [&_p]:m-0 max-md:ml-0 max-md:mt-4 max-md:max-w-[310px]">
         {% if block.headline and block.headline|length %}
@@ -10,5 +10,5 @@
             {{ block.text }}
         {% endif %}
     </div>
-    <div class="absolute left-0 top-0 size-[50px] -translate-1/2 rounded-full border-2 border-[#ccc] bg-white bg-icon-link bg-[length:55%] bg-center bg-no-repeat max-sm:size-[30px]"></div>
+    <div class="absolute left-0 top-0 size-[50px] -translate-1/2 rounded-full border-2 border-surface bg-chip bg-icon-link bg-[length:55%] bg-center bg-no-repeat max-sm:size-[30px]"></div>
 </div>

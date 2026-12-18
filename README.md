@@ -28,6 +28,9 @@ ddev npm run dev
 ddev craft install
 ```
 
+## Styleguide
+Colours, dark mode, typography and layout tokens are documented in [docs/styleguide.md](docs/styleguide.md).
+
 ## Testing
 To run all test i dev, run these commands:
 ```bash

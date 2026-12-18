@@ -15,6 +15,6 @@
     neutral: "border-4 border-success before:text-success",
 } %}
 
-<div class="relative mx-auto my-2.5 max-w-[700px] overflow-hidden rounded-[5px] before:absolute before:left-[5px] before:z-2 before:text-[12px] before:content-[attr(data-terminal-info)] max-md:m-2.5 {{ terminalClasses[block.terminalColor] ?? "border-2 border-black before:content-none" }}" data-terminal-info="{{terminalComment}}">
+<div class="relative mx-auto my-2.5 max-w-[700px] overflow-hidden rounded-[5px] before:absolute before:left-[5px] before:z-2 before:text-[12px] before:content-[attr(data-terminal-info)] max-md:m-2.5 {{ terminalClasses[block.terminalColor] ?? "border-2 border-bar before:content-none" }}" data-terminal-info="{{terminalComment}}">
     <pre class="command-line language-{{block.terminalLanguage}}"  {{block.terminalInputOnly == false ? 'data-output="2-100"'}}><code class="language-{{block.terminalLanguage}}" data-user="{{ block.terminalUserName }}}">{{block.terminalDump}}</code></pre>
 </div> 

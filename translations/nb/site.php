@@ -6,6 +6,7 @@ return [
     'Search Results'                        => 'Søkeresultat',
     'results on'                            => 'treff på',
     'Search'                                => 'Søk',
+    'Dark mode'                             => 'Mørk modus',
     '✨ Search or ask using AI...'          => '✨Søk eller spør ved hjelp av KI...',
     'Enable AI search'                      => 'Aktiver KI-søk',
     'AI-search'                             => 'KI-søk',

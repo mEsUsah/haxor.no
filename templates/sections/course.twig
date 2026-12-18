@@ -1,6 +1,6 @@
 <article class="articleBody">
     {% set courses = craft.entries.section("courses").orderBy("courseCompletedDate DESC").all() %}
-    <h1 class="text-center font-raleway font-extralight text-accent-dark">{{entry.title}}</h1>
+    <h1 class="text-center font-raleway font-extralight text-heading">{{entry.title}}</h1>
     <div class="relative mx-auto my-5 max-w-[1000px] max-md:my-0">
         {% for course in courses %}
         {% include "components/parts/_course.twig" with {"chapter": 1} %}
