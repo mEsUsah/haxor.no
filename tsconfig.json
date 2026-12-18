@@ -1,12 +1,32 @@
 {
     // Type checking only (`npm run typecheck`): Vite and Vitest strip the types
     // themselves, and Node runs tests/visual/*.ts directly.
-    "extends": "@vue/tsconfig/tsconfig.dom.json",
+    //
+    // Vite's production build reads this file too, and the server installs without
+    // devDependencies: so no "extends" from a package. The options below are
+    // @vue/tsconfig's tsconfig.dom.json, written out.
     "compilerOptions": {
+        "noEmit": true,
+        "target": "ESNext",
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+        "moduleDetection": "force",
+        "resolveJsonModule": true,
+        "allowImportingTsExtensions": true,
+        "verbatimModuleSyntax": true,
+        "useDefineForClassFields": true,
+        "esModuleInterop": true,
+        "forceConsistentCasingInFileNames": true,
+        "libReplacement": false,
+        "skipLibCheck": true,
+        "jsx": "preserve",
+        "jsxImportSource": "vue",
+
         "lib": ["ES2023", "DOM", "DOM.Iterable"],
         "types": ["node"],
 
         "strict": true,
+        "noImplicitThis": true,
         "noUncheckedIndexedAccess": true,
         "exactOptionalPropertyTypes": true,
         "noImplicitOverride": true,
