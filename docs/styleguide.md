@@ -92,15 +92,16 @@ Set by data attributes in `site.css`, because they come from content:
 
 ## Dark mode
 
-The site follows the visitor's device setting. The sun/moon button in the header
-overrides it.
+The site follows the visitor's device setting. The "Dark mode" switch at the
+bottom of the menu overrides it. It is the frontpage's AI-search switch in the
+menu's colours: grey when off, green when on.
 
 How it works:
 
 1. `:root` has `color-scheme: light dark`. Each colour that differs is written
    `light-dark(<light>, <dark>)`, and the browser picks the value that matches
    the colour scheme. Form controls and scrollbars follow too.
-2. The theme button (`[data-theme-toggle]` in `templates/partials/header.twig`)
+2. The switch (`[data-theme-toggle]` in `templates/partials/header.twig`)
    is handled by `resources/js/components/theme.js`. It sets
    `<html data-theme="light|dark">`, which forces the colour scheme, and stores
    the choice in `localStorage` under `theme`. Picking the theme the device
@@ -114,8 +115,9 @@ How it works:
 
 `dark:` is set up to match both the device setting and the button
 (`@custom-variant dark` in `site.css`). Use it only for what a colour token
-cannot do, such as swapping icons (the header button shows `dark:hidden` and
-`dark:block` icons) or `dark:invert` on a black image. For colours, use a token.
+cannot do, such as the state of the "Dark mode" switch (`dark:translate-x-4`,
+`dark:bg-success`: it shows the theme even before scripts run) or `dark:invert`
+on a black image. For colours, use a token.
 
 ### Colours in JavaScript
 
@@ -210,4 +212,4 @@ If Playwright cannot start Chromium after the container was rebuilt, run
 - `light-dark()` needs a browser from 2024 or later (Chrome 123, Firefox 120,
   Safari 17.5). Older browsers show the colours as unset.
 - The mobile browser bar colour (`theme-color`) follows the device setting, not
-  the theme button.
+  the "Dark mode" switch.

@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { importFresh, click } from '../helpers.js';
 
-// Mirrors the theme button in templates/partials/header.twig.
-const button = `<button type="button" data-theme-toggle aria-pressed="false"></button>`;
+// Mirrors the "Dark mode" switch in the menu (templates/partials/header.twig).
+const button = `<button type="button" role="switch" data-theme-toggle aria-checked="false"></button>`;
 
 // jsdom has no matchMedia: stand in for the device's colour setting.
 let listeners = [];
@@ -39,7 +39,7 @@ describe('theme', () => {
 
         expect(theme.currentTheme()).toBe('dark');
         expect(root.dataset.theme).toBeUndefined();
-        expect($('[data-theme-toggle]').getAttribute('aria-pressed')).toBe('true');
+        expect($('[data-theme-toggle]').getAttribute('aria-checked')).toBe('true');
     });
 
     it('switches to the other theme and remembers the choice', async () => {
@@ -50,7 +50,7 @@ describe('theme', () => {
         click($('[data-theme-toggle]'));
         expect(root.dataset.theme).toBe('dark');
         expect(localStorage.getItem('theme')).toBe('dark');
-        expect($('[data-theme-toggle]').getAttribute('aria-pressed')).toBe('true');
+        expect($('[data-theme-toggle]').getAttribute('aria-checked')).toBe('true');
     });
 
     it('forgets the choice when switching back to the device theme', async () => {
@@ -62,7 +62,7 @@ describe('theme', () => {
         click($('[data-theme-toggle]'));
         expect(root.dataset.theme).toBeUndefined();
         expect(localStorage.getItem('theme')).toBeNull();
-        expect($('[data-theme-toggle]').getAttribute('aria-pressed')).toBe('false');
+        expect($('[data-theme-toggle]').getAttribute('aria-checked')).toBe('false');
     });
 
     it('keeps a choice restored by the layout script over the device theme', async () => {
@@ -72,7 +72,7 @@ describe('theme', () => {
         theme.default.init();
 
         expect(theme.currentTheme()).toBe('light');
-        expect($('[data-theme-toggle]').getAttribute('aria-pressed')).toBe('false');
+        expect($('[data-theme-toggle]').getAttribute('aria-checked')).toBe('false');
     });
 
     it('announces every change with a themechange event', async () => {

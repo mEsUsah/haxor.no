@@ -89,7 +89,7 @@
 
 /*
  * Dark mode. The page follows the device setting (color-scheme: light dark).
- * The theme button in the menu overrides it by setting data-theme="light" or
+ * The "Dark mode" switch in the menu overrides it by setting data-theme="light" or
  * "dark" on <html>; an inline script in layout/default.twig restores the
  * choice before the page is drawn.
  *
