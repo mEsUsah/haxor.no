@@ -123,13 +123,14 @@ describe('thmList', () => {
         expect(usernames()).toEqual([]);
     });
 
-    it('keeps the spinner and logs when the request fails', async () => {
+    it('replaces the spinner with a message and logs when the request fails', async () => {
         const error = new Error('network');
         await mountWith(error);
 
         expect(console.log).toHaveBeenCalledWith(error);
-        expect(find('[data-thm-spinner]')).not.toBeNull();
+        expect(find('[data-thm-spinner]')).toBeNull();
         expect(find('[data-thm-table]')).toBeNull();
+        expect($('[data-thm-error]').textContent).toBe('The TryHackMe scoreboard is unavailable right now. Please try again later.');
     });
 
     it('is a no-op without the scoreboard block', async () => {

@@ -34,6 +34,9 @@
             </tbody>
         </table>
     </section>
+    <section v-else-if="failed">
+        <p data-thm-error class="my-[50px] text-center">{{ 'The TryHackMe scoreboard is unavailable right now. Please try again later.'|t }}</p>
+    </section>
     <section v-else>
         <div data-thm-loading class="my-[50px] flex h-[100px] w-full flex-row items-center justify-center">
             <div data-thm-spinner class="size-[100px] animate-spin bg-[url(/resources/svg/refresh.svg)] bg-cover bg-no-repeat"></div>

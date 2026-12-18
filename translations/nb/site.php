@@ -13,6 +13,7 @@ return [
     'AI search is temporarily unavailable. Please try again.' => 'KI-søk er ikke tilgjengelig for øyeblikket. Vennligst prøv igjen.',
     'No answer found for that question.'    => 'Fant ikke noe svar på det spørsmålet.',
     'AI Answer'                             => 'KI-svar',
+    'The TryHackMe scoreboard is unavailable right now. Please try again later.' => 'TryHackMe-resultatlisten er ikke tilgjengelig akkurat nå. Prøv igjen senere.',
     'Completed'                             => 'Fullført',
     'Complete'                              => 'Fullfør',
     'Submit'                                => 'Send inn',

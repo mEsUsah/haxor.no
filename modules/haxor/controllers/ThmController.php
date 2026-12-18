@@ -59,6 +59,12 @@ class ThmController extends Controller
     public function actionIndex()
     {
         $locations = ["no","se","dk","fi","is"];
-        return $this->asJson(Haxor::getInstance()->thm->getScoreboard($locations));
+        $scoreboard = Haxor::getInstance()->thm->getScoreboard($locations);
+        if ($scoreboard === null) {
+            // TryHackMe could not be reached and there is no earlier scoreboard to show.
+            $this->response->setStatusCode(503);
+            return $this->asJson(["error" => "The TryHackMe scoreboard is unavailable."]);
+        }
+        return $this->asJson($scoreboard);
     }
 }

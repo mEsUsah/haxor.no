@@ -20,6 +20,8 @@ interface ThmData {
     countries: string[];
     checkedCountries: string[] | null;
     loaded: boolean;
+    // The request failed: the template shows a message instead of the spinner.
+    failed: boolean;
 }
 
 // The template is in the page: templates/components/contentBlocks/thmScoreboard.twig.
@@ -31,6 +33,7 @@ const ThmScoreboard = defineComponent({
             countries: [],
             checkedCountries: null,
             loaded: false,
+            failed: false,
         };
     },
     mounted() {
@@ -57,6 +60,7 @@ const ThmScoreboard = defineComponent({
                 })
                 .catch((e: unknown) => {
                     console.log(e);
+                    this.failed = true;
                 });
         },
     },
