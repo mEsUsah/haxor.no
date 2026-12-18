@@ -118,7 +118,7 @@ How it works:
    `light-dark(<light>, <dark>)`, and the browser picks the value that matches
    the colour scheme. Form controls and scrollbars follow too.
 2. The switch (`[data-theme-toggle]` in `templates/partials/header.twig`)
-   is handled by `resources/js/components/theme.js`. It sets
+   is handled by `resources/js/components/theme.ts`. It sets
    `<html data-theme="light|dark">`, which forces the colour scheme, and stores
    the choice in `localStorage` under `theme`. Picking the theme the device
    already uses clears the choice, so the site follows the device again.
@@ -138,7 +138,7 @@ on a black image. For colours, use a token.
 ### Colours in JavaScript
 
 Scripts that paint their own colours (such as Chart.js) cannot read
-`light-dark()` values directly. Use the helpers in `theme.js`:
+`light-dark()` values directly. Use the helpers in `theme.ts`:
 
 ```js
 import { themeColor, currentTheme } from './theme';
@@ -152,7 +152,7 @@ document.addEventListener('themechange', (event) => {
 });
 ```
 
-`resources/js/components/chart.js` is the example: it paints chart lines,
+`resources/js/components/chart.ts` is the example: it paints chart lines,
 titles, axes and legends with `ink` and redraws on `themechange`.
 
 ## Typography
@@ -228,11 +228,11 @@ compare them:
 
 ```bash
 ddev npm run dev                                                   # in another terminal
-ddev exec node tests/visual/capture.mjs before                     # light mode
-ddev exec COLOR_SCHEME=dark node tests/visual/capture.mjs before-dark
+ddev exec node tests/visual/capture.ts before                     # light mode
+ddev exec COLOR_SCHEME=dark node tests/visual/capture.ts before-dark
 # ...make the change...
-ddev exec node tests/visual/capture.mjs after
-ddev exec node tests/visual/compare.mjs before after               # lists pages that changed
+ddev exec node tests/visual/capture.ts after
+ddev exec node tests/visual/compare.ts before after               # lists pages that changed
 ```
 
 The Q-code quiz picks a random question, so it always shows some difference.

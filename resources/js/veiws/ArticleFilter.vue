@@ -11,8 +11,10 @@
         :aria-label="(selected ? 'Deselect ' : 'Select ') + (subject ? subject : (language == 'nb' ? 'Norwegian' : 'English')) + ' filter'"
     ></input>
 </template>
-<script>
-export default {
+<script lang="ts">
+import { defineComponent } from 'vue';
+
+export default defineComponent({
     props: {
         subject: {
             type: String,
@@ -32,6 +34,8 @@ export default {
             default: false
         }
     },
-    emits: ['change'],
-};
+    emits: {
+        change: (name: string) => typeof name === 'string',
+    },
+});
 </script>

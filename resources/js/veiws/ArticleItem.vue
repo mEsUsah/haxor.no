@@ -14,18 +14,21 @@
             class="absolute left-1/2 top-[72%] box-border h-[22px] w-[22px] translate-x-[calc(-50%-15px)] translate-y-[89%] rounded-full border border-white bg-flag-no bg-[length:35px_26px] bg-[position:-7px_-3px] transition-[translate] duration-300 ease-[cubic-bezier(0.175,0.885,0.32,1.175)] md:group-hover:-translate-x-[170%] md:group-hover:-translate-y-[455%] md:group-hover:delay-100"></i>
     </a>
 </template>
-<script>
-export default {
+<script lang="ts">
+import { defineComponent, type PropType } from 'vue';
+import type { Article } from '../types/article';
+
+export default defineComponent({
     props: {
         article: {
-            type: Object,
+            type: Object as PropType<Article>,
             required: true
         }
     },
     computed: {
-        isNorwegian() {
+        isNorwegian(): boolean {
             return this.article.language == 'nb';
         }
     }
-};
+});
 </script>

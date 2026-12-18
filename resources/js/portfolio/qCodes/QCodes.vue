@@ -58,7 +58,7 @@
             </button>
         </div>
 
-        <div v-if="answered" :class="['feedback', isCorrect ? 'success' : 'error']">
+        <div v-if="answered && currentQuestion" :class="['feedback', isCorrect ? 'success' : 'error']">
             <div class="feedback__status">{{ isCorrect ? '✅ Correct!' : '❌ Incorrect!' }}</div>
             <div class="feedback__examples">
                 <span class="feedback__ex-q">{{ currentQuestion.questionExample }}</span>
@@ -120,11 +120,45 @@
     </div>
 </template>
 
-<script>
-export default {
+<script lang="ts">
+import { defineComponent } from 'vue';
+
+type Mode = 'codeToMeaning' | 'meaningToCode';
+type Filter = 'all' | 'important';
+
+interface QCode {
+    code: string;
+    important: boolean;
+    question: string;
+    answer: string;
+    questionExample: string;
+    answerExample: string;
+    // Meanings of 1, 2, 3... for codes answered with a number; empty for the rest.
+    scale: string[];
+    explanation: string;
+}
+
+interface QCodesData {
+    mode: Mode;
+    score: number;
+    attempts: number;
+    streak: number;
+    answered: boolean;
+    isCorrect: boolean;
+    selectedAnswer: QCode | null;
+    currentQuestion: QCode | null;
+    currentAnswers: QCode[];
+    questionPool: QCode[];
+    questionIndex: number;
+    showModal: boolean;
+    filter: Filter;
+    qCodes: QCode[];
+}
+
+export default defineComponent({
     name: 'QCodes',
 
-    data() {
+    data(): QCodesData {
         return {
             mode: 'codeToMeaning',
             score: 0,
@@ -506,7 +540,7 @@ export default {
     },
 
     computed: {
-        questionText() {
+        questionText(): string {
             if (!this.currentQuestion) return '';
             return this.mode === 'codeToMeaning'
                 ? this.currentQuestion.code
@@ -520,7 +554,7 @@ export default {
     },
 
     methods: {
-        setMode(newMode) {
+        setMode(newMode: Mode): void {
             if (newMode === this.mode) return;
             this.mode = newMode;
             this.score = 0;
@@ -531,7 +565,7 @@ export default {
             this.nextQuestion();
         },
 
-        buildPool() {
+        buildPool(): void {
             const source = this.filter === 'important'
                 ? this.qCodes.filter(q => q.important)
                 : this.qCodes;
@@ -540,18 +574,18 @@ export default {
             this.questionIndex = 0;
         },
 
-        setFilter(f) {
+        setFilter(f: Filter): void {
             this.filter = f;
             this.buildPool();
             this.nextQuestion();
         },
 
-        nextQuestion() {
+        nextQuestion(): void {
             if (this.questionIndex >= this.questionPool.length) {
                 this.buildPool();
             }
 
-            this.currentQuestion = this.questionPool[this.questionIndex++];
+            this.currentQuestion = this.questionPool[this.questionIndex++] ?? null;
             this.answered = false;
             this.isCorrect = false;
             this.selectedAnswer = null;
@@ -559,18 +593,19 @@ export default {
             this.generateAnswers();
         },
 
-        generateAnswers() {
+        generateAnswers(): void {
             const correct = this.currentQuestion;
+            if (!correct) return;
             const others = this.qCodes.filter(q => q.code !== correct.code);
             const wrongThree = others.sort(() => Math.random() - 0.5).slice(0, 3);
             this.currentAnswers = [...wrongThree, correct].sort(() => Math.random() - 0.5);
         },
 
-        selectAnswer(answer) {
+        selectAnswer(answer: QCode): void {
             if (this.answered) return;
             this.answered = true;
             this.selectedAnswer = answer;
-            this.isCorrect = answer.code === this.currentQuestion.code;
+            this.isCorrect = answer.code === this.currentQuestion?.code;
             this.attempts++;
             if (this.isCorrect) {
                 this.score++;
@@ -580,14 +615,14 @@ export default {
             }
         },
 
-        getAnswerClass(answer) {
+        getAnswerClass(answer: QCode): string {
             if (!this.answered) return '';
-            if (answer.code === this.currentQuestion.code) return 'answer-btn--correct';
+            if (answer.code === this.currentQuestion?.code) return 'answer-btn--correct';
             if (answer === this.selectedAnswer) return 'answer-btn--wrong';
             return 'answer-btn--disabled';
         },
     },
-};
+});
 </script>
 
 <style scoped>

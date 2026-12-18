@@ -65,11 +65,52 @@
     </div>
 </template>
 
-<script>
-export default {
+<script lang="ts">
+import { defineComponent } from 'vue';
+
+type FeedbackType = '' | 'success' | 'error';
+
+interface PhoneticAlphabetData {
+    phoneticAlphabet: Record<string, string>;
+    phoneticNumbers: Record<string, string>;
+    showLetters: boolean;
+    showNumbers: boolean;
+    currentLetter: string | null;
+    currentWord: string | null;
+    recognition: SpeechRecognition | null;
+    isListening: boolean;
+    score: number;
+    streak: number;
+    attempts: number;
+    statusMessage: string;
+    feedback: boolean;
+    feedbackType: FeedbackType;
+    transcript: string;
+    showAnswer: boolean;
+    browserSupported: boolean;
+    currentCharacterSeries: string[];
+    currentCharacterIndex: number;
+}
+
+// Words that speech recognition may hear for a digit's phonetic word.
+const DIGIT_ALTERNATIVES: Record<string, string[]> = {
+    'zero': ['0', 'zero'],
+    'one': ['1', 'one', 'won'],
+    'two': ['2', 'two', 'to', 'too'],
+    'three': ['3', 'three'],
+    'four': ['4', 'four', 'for', 'fore'],
+    'five': ['5', 'five'],
+    'six': ['6', 'six'],
+    'seven': ['7', 'seven'],
+    'eight': ['8', 'eight', 'ate'],
+    'nine': ['9', 'nine'],
+    'niner': ['9', 'nine', 'niner']
+};
+
+export default defineComponent({
     name: 'PhoneticAlphabet',
     
-    data() {
+    data(): PhoneticAlphabetData {
         return {
             phoneticAlphabet: {
                 'A': 'Alpha',
@@ -146,8 +187,8 @@ export default {
     },
     
     methods: {
-        createNewCharacterSeries() {
-            let characters = [];
+        createNewCharacterSeries(): void {
+            let characters: string[] = [];
             
             if (this.showLetters) {
                 characters = characters.concat(Object.keys(this.phoneticAlphabet));
@@ -160,7 +201,7 @@ export default {
             this.currentCharacterSeries = characters.sort(() => Math.random() - 0.5);
         },
         
-        onModeChange() {
+        onModeChange(): void {
             if (!this.showLetters && !this.showNumbers) {
                 // At least one must be selected - do nothing, just show warning
                 return;
@@ -174,34 +215,38 @@ export default {
             this.showNewWord();
         },
         
-        initSpeechRecognition() {
+        initSpeechRecognition(): void {
             // Check for browser support
-            if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
                 this.browserSupported = false;
                 return;
             }
             
             // Initialize Speech Recognition
-            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-            this.recognition = new SpeechRecognition();
-            this.recognition.continuous = false;
-            this.recognition.interimResults = false;
-            this.recognition.lang = 'en-US';
+            const recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = 'en-US';
             
             // Set up event listeners
-            this.recognition.onresult = (event) => this.handleResult(event);
-            this.recognition.onerror = (event) => this.handleError(event);
-            this.recognition.onend = () => this.handleEnd();
+            recognition.onresult = (event) => this.handleResult(event);
+            recognition.onerror = (event) => this.handleError(event);
+            recognition.onend = () => this.handleEnd();
+            this.recognition = recognition;
         },
         
-        showNewWord() {
-            this.currentLetter = this.currentCharacterSeries[this.currentCharacterIndex];
+        showNewWord(): void {
+            const letter = this.currentCharacterSeries[this.currentCharacterIndex] ?? null;
+            this.currentLetter = letter;
             
             // Check which dictionary to use
-            if (this.phoneticAlphabet[this.currentLetter]) {
-                this.currentWord = this.phoneticAlphabet[this.currentLetter];
+            if (letter === null) {
+                this.currentWord = null;
+            } else if (this.phoneticAlphabet[letter]) {
+                this.currentWord = this.phoneticAlphabet[letter];
             } else {
-                this.currentWord = this.phoneticNumbers[this.currentLetter];
+                this.currentWord = this.phoneticNumbers[letter] ?? null;
             }
             
             this.currentCharacterIndex++;
@@ -218,23 +263,23 @@ export default {
             this.statusMessage = 'Click "Start Speaking" and say the phonetic word';
         },
         
-        startListening() {
+        startListening(): void {
             if (this.isListening) return;
             
             this.isListening = true;
             this.statusMessage = '🎤 Listening...';
             
             try {
-                this.recognition.start();
+                this.recognition?.start();
             } catch (error) {
                 console.error('Recognition start error:', error);
                 this.isListening = false;
             }
         },
         
-        handleResult(event) {
-            this.transcript = event.results[0][0].transcript.trim().toLowerCase();
-            const correctWord = this.currentWord.toLowerCase();
+        handleResult(event: SpeechRecognitionEvent): void {
+            this.transcript = (event.results[0]?.[0]?.transcript ?? '').trim().toLowerCase();
+            const correctWord = (this.currentWord ?? '').toLowerCase();
             
             this.attempts++;
             
@@ -242,22 +287,8 @@ export default {
             let isCorrect = this.transcript === correctWord || this.transcript.includes(correctWord);
             
             // For numbers, also accept the digit itself (e.g., "1" for "one", "2" for "two")
-            if (!isCorrect && this.phoneticNumbers[this.currentLetter]) {
-                const digitAlternatives = {
-                    'zero': ['0', 'zero'],
-                    'one': ['1', 'one', 'won'],
-                    'two': ['2', 'two', 'to', 'too'],
-                    'three': ['3', 'three'],
-                    'four': ['4', 'four', 'for', 'fore'],
-                    'five': ['5', 'five'],
-                    'six': ['6', 'six'],
-                    'seven': ['7', 'seven'],
-                    'eight': ['8', 'eight', 'ate'],
-                    'nine': ['9', 'nine'],
-                    'niner': ['9', 'nine', 'niner']
-                };
-                
-                const alternatives = digitAlternatives[correctWord] || [];
+            if (!isCorrect && this.currentLetter !== null && this.phoneticNumbers[this.currentLetter]) {
+                const alternatives = DIGIT_ALTERNATIVES[correctWord] || [];
                 isCorrect = alternatives.some(alt => 
                     this.transcript === alt || 
                     this.transcript.includes(alt) ||
@@ -275,14 +306,14 @@ export default {
             }
         },
         
-        showFeedback(isCorrect) {
+        showFeedback(isCorrect: boolean): void {
             this.feedback = true;
             this.feedbackType = isCorrect ? 'success' : 'error';
             this.showAnswer = true;
             this.statusMessage = 'Click "Next Word" to continue';
         },
         
-        handleError(event) {
+        handleError(event: SpeechRecognitionErrorEvent): void {
             console.error('Speech recognition error:', event.error);
             
             if (event.error === 'no-speech') {
@@ -294,11 +325,11 @@ export default {
             }
         },
         
-        handleEnd() {
+        handleEnd(): void {
             this.isListening = false;
         }
     }
-};
+});
 </script>
 
 <style scoped>
