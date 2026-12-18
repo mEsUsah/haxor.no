@@ -3,8 +3,9 @@
 // The page follows the device setting until the visitor presses the theme
 // "Dark mode" switch ([data-theme-toggle] in the menu, templates/partials/header.twig). The choice is
 // kept in localStorage and put on <html data-theme="..."> before the page is
-// drawn by the inline script in templates/layout/default.twig. Picking the same
-// theme as the device forgets the choice, so the page follows the device again.
+// drawn by the inline script in templates/layout/default.twig. Every choice is
+// kept, also one that matches the device now, so the page stays in the chosen
+// theme when the device switches later (e.g. automatic dark mode at night).
 //
 // Whenever the theme changes, a "themechange" event is sent on document, with
 // { theme: "light" | "dark" } as its detail, for scripts that paint their own
@@ -30,20 +31,12 @@ export function setTheme(theme: Theme): void {
     const root = document.documentElement;
 
     try {
-        if (theme === systemTheme()) {
-            localStorage.removeItem(STORAGE_KEY);
-        } else {
-            localStorage.setItem(STORAGE_KEY, theme);
-        }
+        localStorage.setItem(STORAGE_KEY, theme);
     } catch {
         // Storage can be blocked; the choice then lasts until the next page.
     }
 
-    if (theme === systemTheme()) {
-        delete root.dataset["theme"];
-    } else {
-        root.dataset["theme"] = theme;
-    }
+    root.dataset["theme"] = theme;
     changed();
 }
 

@@ -51,16 +51,30 @@ describe('theme', () => {
         expect($('[data-theme-toggle]').getAttribute('aria-checked')).toBe('true');
     });
 
-    it('forgets the choice when switching back to the device theme', async () => {
-        deviceTheme('light');
+    it('remembers switching back to the device theme', async () => {
+        const device = deviceTheme('light');
         const theme = await load();
         theme.default.init();
 
         click($('[data-theme-toggle]'));
         click($('[data-theme-toggle]'));
-        expect(root.dataset['theme']).toBeUndefined();
-        expect(localStorage.getItem('theme')).toBeNull();
+        expect(root.dataset['theme']).toBe('light');
+        expect(localStorage.getItem('theme')).toBe('light');
         expect($('[data-theme-toggle]').getAttribute('aria-checked')).toBe('false');
+
+        // Stays light when the device turns dark later.
+        device.change('dark');
+        expect(theme.currentTheme()).toBe('light');
+    });
+
+    it('remembers light mode chosen on a dark device', async () => {
+        deviceTheme('dark');
+        const theme = await load();
+        theme.default.init();
+
+        click($('[data-theme-toggle]'));
+        expect(root.dataset['theme']).toBe('light');
+        expect(localStorage.getItem('theme')).toBe('light');
     });
 
     it('keeps a choice restored by the layout script over the device theme', async () => {
@@ -80,9 +94,9 @@ describe('theme', () => {
         const seen: Theme[] = [];
         document.addEventListener('themechange', (e) => seen.push(e.detail.theme));
 
-        click($('[data-theme-toggle]'));
-        click($('[data-theme-toggle]'));
         device.change('dark');
+        click($('[data-theme-toggle]'));
+        click($('[data-theme-toggle]'));
         expect(seen).toEqual(['dark', 'light', 'dark']);
     });
 

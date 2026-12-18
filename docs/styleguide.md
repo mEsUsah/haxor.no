@@ -120,8 +120,9 @@ How it works:
 2. The switch (`[data-theme-toggle]` in `templates/partials/header.twig`)
    is handled by `resources/js/components/theme.ts`. It sets
    `<html data-theme="light|dark">`, which forces the colour scheme, and stores
-   the choice in `localStorage` under `theme`. Picking the theme the device
-   already uses clears the choice, so the site follows the device again.
+   the choice in `localStorage` under `theme`. Every choice is kept, also one
+   that matches the device, so the site stays in it when the device switches
+   later. Only a visitor who never pressed the switch follows the device.
 3. A one-line inline script at the top of `templates/layout/default.twig` puts
    the stored choice back on `<html>` before the page is drawn, so there is no
    flash of the wrong theme.
