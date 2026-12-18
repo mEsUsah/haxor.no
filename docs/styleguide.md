@@ -44,7 +44,7 @@ something that belongs to the page. A raw colour does not change in dark mode.
 | `muted` | `#6b7280` | `#9ca3af` | Secondary text: hints, notes, close buttons, reference lists in the quizzes. |
 | `heading` | `#34495e` | `#9fb3c8` | The thin page titles on the course and book overviews. |
 | `quote` | `#607d8b` | `#90a4ae` | The large quote marks around quotes. |
-| `on-image` | `#e7e7e7` | `#e7e7e7` | Big titles placed over photos (article banners, portfolio headers). In dark mode also the 3px frame around article banners and portfolio headers (`dark:border-3 dark:border-on-image`; on phones only its bottom line): the title stands on the bottom of the frame, as it stands on the page-coloured strip in light mode. In both modes the title sinks 3px into that line, which is drawn on top of it in the title's own colour, so letters and line read as one solid shape with no seam. The title is clipped 1px inside the line (`[clip-path:inset(-20px_-20px_1px_-20px)]`, so pixel rounding never shows a sliver below it), so neither its shadow nor letter tails (the Q) show below it. Portfolio headers (`sections/portfolio/aboveContent.twig`) copy the banner exactly, with the grey panel in place of the photo. |
+| `on-image` | `#e7e7e7` | `#e7e7e7` | Big titles on article banners and portfolio headers, and in dark mode the frame around them. See [Article banners and portfolio headers](#article-banners-and-portfolio-headers). |
 | `line` | `#d1d5db` | `#4a4e4c` | Borders of pill buttons and answer cards in the quizzes. |
 | `subtle` | `#f3f4f6` | `#26292a` | Dividers and soft status backgrounds in the quizzes. |
 
@@ -178,6 +178,29 @@ Code uses the monospace stack from the Prism theme (Consolas, Monaco…).
 
 Tailwind's preflight reset is not loaded: the design builds on the browser's
 default margins and list styles.
+
+### Article banners and portfolio headers
+
+Portfolio headers (`sections/portfolio/aboveContent.twig`) copy article banners
+(`components/articleBanner.twig`) exactly, with a `surface` panel in place of
+the photo. Change both together.
+
+- **Shape:** square corners. On phones (`max-md:`) both run edge to edge,
+  directly under the header bar (71px from the top), with no margin.
+- **Title:** `font-display`, uppercase, `on-image`, 110px on 100px line height
+  (50px on 46px on phones), 30px from the left edge (5px on phones).
+- **The line under the title:** a strip that cuts into the bottom edge: in
+  light mode in the page colour (5px, 4px on phones), in dark mode the bottom
+  of the frame. The title sinks 3px into it and is drawn below it, so letters
+  and line read as one solid shape with no seam.
+- **Clipping:** the title is clipped 1px inside the line
+  (`[clip-path:inset(-20px_-20px_1px_-20px)]`), so its shadow and letter tails
+  (the Q) never show below it, also with pixel rounding.
+- **Dark mode frame:** 3px in `on-image` around the photo or panel. On phones
+  only its bottom line.
+- **Shadow:** `text-shadow-[0_0_3px_#000]`. Portfolio headers use a softer
+  shadow in light mode (`rgb(0 0 0 / 0.4)`), since their title sits on a light
+  grey panel instead of a photo.
 
 ## Fixed colours (exceptions)
 
