@@ -4,14 +4,16 @@ import { importFresh, click } from '../helpers.js';
 // Mirrors templates/partials/header.twig and the sidebar in components/contentBlocks.twig.
 const header = `
     <header data-header class="active">
-        <button class="hamburger hamburger--collapse" type="button" data-menu-button data-button-accordian="hamburger-menu"></button>
-        <div data-site-menu data-target-accordian="hamburger-menu"></div>
+        <button type="button" data-menu-button aria-expanded="false" aria-controls="site-menu"></button>
+        <div data-menu-backdrop></div>
+        <aside id="site-menu" data-site-menu></aside>
     </header>
 `;
 const sidebar = `<div data-article-sidebar></div>`;
 
 const load = (html) => importFresh('/resources/js/components/menu.js', html);
 const $ = (s) => document.querySelector(s);
+const active = (s) => $(s).classList.contains('is-active');
 
 function scrollTo(y) {
     Object.defineProperty(window, 'pageYOffset', { value: y, configurable: true, writable: true });
@@ -25,19 +27,48 @@ afterEach(() => {
 });
 
 describe('menu', () => {
-    // Note: templates never render [data-menu-content], so in production this listener is never
-    // attached — the hamburger is toggled by accordian.js via data-button-accordian instead.
-    it('toggles the hamburger button on click when [data-menu-content] exists', async () => {
-        (await load(header.replace('data-target-accordian="hamburger-menu"', 'data-target-accordian="hamburger-menu" data-menu-content'))).init();
+    it('opens and closes the menu from the header button', async () => {
+        (await load(header)).init();
         const button = $('[data-menu-button]');
 
         click(button);
-        expect(button.classList.contains('is-active')).toBe(true);
+        expect(active('[data-menu-button]')).toBe(true);
+        expect(active('[data-site-menu]')).toBe(true);
+        expect(active('[data-menu-backdrop]')).toBe(true);
+        expect(button.getAttribute('aria-expanded')).toBe('true');
+
         click(button);
-        expect(button.classList.contains('is-active')).toBe(false);
+        expect(active('[data-menu-button]')).toBe(false);
+        expect(active('[data-site-menu]')).toBe(false);
+        expect(active('[data-menu-backdrop]')).toBe(false);
+        expect(button.getAttribute('aria-expanded')).toBe('false');
     });
 
-    it('hides the header and sidebar when scrolling down past 100px', async () => {
+    it('closes the menu when the backdrop is clicked', async () => {
+        (await load(header)).init();
+        click($('[data-menu-button]'));
+        click($('[data-menu-backdrop]'));
+        expect(active('[data-site-menu]')).toBe(false);
+    });
+
+    it('closes the menu on Escape and returns focus to the button', async () => {
+        (await load(header)).init();
+        click($('[data-menu-button]'));
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+        expect(active('[data-site-menu]')).toBe(false);
+        expect(document.activeElement).toBe($('[data-menu-button]'));
+    });
+
+    it('close() closes an open menu', async () => {
+        const menu = await load(header);
+        menu.init();
+        click($('[data-menu-button]'));
+        menu.close();
+        expect(active('[data-site-menu]')).toBe(false);
+        expect(active('[data-menu-backdrop]')).toBe(false);
+    });
+
+    it('hides the header and sidebar when scrolling down past the header', async () => {
         (await load(header + sidebar)).init();
         $('[data-article-sidebar]').classList.add('menuOpen');
 
@@ -56,21 +87,22 @@ describe('menu', () => {
         expect($('[data-article-sidebar]').classList.contains('menuOpen')).toBe(true);
     });
 
-    it('keeps the header visible within the first 100px', async () => {
+    it('ignores small scroll reversals', async () => {
         (await load(header)).init();
-        scrollTo(80);
-        expect($('[data-header]').classList.contains('active')).toBe(true);
+        scrollTo(500);
+        scrollTo(495);
+        expect($('[data-header]').classList.contains('active')).toBe(false);
     });
 
-    it('does not wire the hamburger without [data-menu-content] (real header markup)', async () => {
+    it('keeps the header visible within its own height', async () => {
         (await load(header)).init();
-        click($('[data-menu-button]'));
-        expect($('[data-menu-button]').classList.contains('is-active')).toBe(false);
+        scrollTo(60);
+        expect($('[data-header]').classList.contains('active')).toBe(true);
     });
 
     it('keeps the header visible while the menu is open, even when scrolling down', async () => {
         (await load(header)).init();
-        $('[data-menu-button]').classList.add('is-active'); // set by accordian.js in production
+        click($('[data-menu-button]'));
         scrollTo(1000);
         expect($('[data-header]').classList.contains('active')).toBe(true);
     });
@@ -81,10 +113,10 @@ describe('menu', () => {
         expect($('[data-header]').classList.contains('active')).toBe(false);
     });
 
-    it('init does not throw without header markup', async () => {
+    it('does nothing without header markup', async () => {
         const menu = await load('<main></main>');
         expect(() => menu.init()).not.toThrow();
-        // NOTE: a subsequent scroll event would throw (no null check on the hamburger/header in
-        // the scroll handler) — see report. Every real page renders the header, so not asserted.
+        expect(() => scrollTo(700)).not.toThrow();
+        expect(() => menu.close()).not.toThrow();
     });
 });

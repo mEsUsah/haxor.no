@@ -5,7 +5,8 @@ import { importFresh, click } from '../helpers.js';
 // components/contentBlocks/chapter.twig and the chapter menu in partials/header.twig.
 const markup = `
     <button data-menu-button class="is-active"></button>
-    <div data-site-menu class="is-active" style="max-height:500px">
+    <div data-menu-backdrop class="is-active"></div>
+    <div data-site-menu class="is-active">
         <a href="#" data-chapter-button-menu="0" class="active">Intro</a>
         <a href="#ch_1" data-chapter-button-menu="1">One</a>
         <a href="#ch_2" data-chapter-button-menu="2">Two</a>
@@ -71,7 +72,7 @@ describe('chapterHighlight', () => {
 
         const menu = $('[data-site-menu]');
         expect(menu.classList.contains('is-active')).toBe(false);
-        expect(menu.style.maxHeight).toMatch(/^0(px)?$/);
+        expect($('[data-menu-backdrop]').classList.contains('is-active')).toBe(false);
         expect($('[data-menu-button]').classList.contains('is-active')).toBe(false);
     });
 

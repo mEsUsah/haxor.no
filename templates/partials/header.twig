@@ -1,108 +1,95 @@
 {% cache %}
 {# "active" is toggled by menu.js: the header hides when scrolling down. #}
-<header data-header class="active fixed inset-x-0 -top-[145px] z-9 transition-all duration-200 [&.active]:top-0">
-    <div class="flex justify-between bg-black">
-        <a href="/" class="ml-2.5 flex items-center no-underline" aria-label="Go to frontpage">
-            <div class="mr-2.5 h-[125px] w-[75px] bg-[url(/resources/svg/haxor-logo-only-white.svg)] bg-[position:0_33px] bg-no-repeat"></div>
-            <div class="h-[125px] w-[180px] bg-[url(/resources/svg/haxor_no-white.svg)] bg-[position:0_47px] bg-no-repeat"></div>
+{# "active" is toggled by menu.js: the header slides up out of view when scrolling down. #}
+<header data-header class="active fixed inset-x-0 -top-[71px] z-9 transition-[top] duration-200 ease-out motion-reduce:transition-none [&.active]:top-0">
+    <div class="flex h-[71px] items-center justify-between bg-black">
+        <a href="/" class="ml-[5px] flex flex-row items-center no-underline" aria-label="Go to frontpage">
+            <div class="mr-[5px] h-[62.5px] w-[37.5px] bg-[url(/resources/svg/haxor-logo-only-white.svg)] bg-[position:0_16.5px] bg-no-repeat"></div>
+            <div class="h-[71px] w-[150px] bg-[url(/resources/svg/haxor_no-white.svg)] bg-[position:0_23.5px] bg-no-repeat"></div>
         </a>
-        <div class="mr-2.5 flex items-center">
-            {# "is-active" is toggled by accordian.js #}
-            <button class="group my-auto cursor-pointer border-0 bg-transparent p-3.75 focus:outline-none" type="button" data-menu-button data-button-accordian="hamburger-menu" aria-label="Navigation menu">
-                <span class="relative block h-6 w-10">
-                    <span class="absolute left-0 top-0 h-1 w-10 rounded bg-white transition-all duration-200 group-[.is-active]:top-2.5 group-[.is-active]:rotate-45"></span>
-                    <span class="absolute left-0 top-2.5 h-1 w-10 rounded bg-white transition-opacity duration-100 group-[.is-active]:opacity-0"></span>
-                    <span class="absolute left-0 top-5 h-1 w-10 rounded bg-white transition-all duration-200 group-[.is-active]:top-2.5 group-[.is-active]:-rotate-45"></span>
-                </span>
+        <div class="mr-2 flex items-center lg:mr-5">
+            {# "is-active" is toggled by menu.js while the menu is open #}
+            <button type="button" data-menu-button aria-label="Navigation menu" aria-expanded="false" aria-controls="site-menu"
+                class="group flex size-12 cursor-pointer items-center justify-center rounded-[0.25rem] border-0 bg-transparent p-0 text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                <svg class="size-6 group-[.is-active]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                </svg>
+                <svg class="hidden size-6 group-[.is-active]:block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                </svg>
             </button>
         </div>
     </div>
-    {# max-height is set inline by accordian.js; "is-active" while open #}
-    <div data-site-menu data-target-accordian="hamburger-menu"
-        class="absolute right-0 top-[125px] z-9 max-h-0 overflow-hidden rounded-bl-lg bg-neutral-600 px-2.5 shadow-lg transition-all duration-250 max-sm:h-[calc(100vh-145px)] max-sm:w-[calc(100vw-20px)] max-sm:rounded-none [&.is-active]:border-b [&.is-active]:border-highlight [&.is-active]:p-2.5">
-        <div>
+
+    {# Closes the menu when clicked; shown with the menu by menu.js #}
+    <div data-menu-backdrop class="fixed inset-x-0 bottom-0 top-[71px] hidden bg-black/50 [&.is-active]:block" aria-hidden="true"></div>
+
+    {# The menu slides in from the right below the header; "is-active" while open #}
+    <aside id="site-menu" data-site-menu
+        class="invisible fixed bottom-0 right-0 top-[71px] box-border flex w-72 max-w-full translate-x-full flex-col gap-6 overflow-y-auto border-l border-white/10 bg-neutral-900 p-4 text-neutral-200 transition-[translate,visibility] duration-200 ease-out motion-reduce:transition-none [&.is-active]:visible [&.is-active]:translate-x-0">
+<div class="flex flex-col gap-6">
             {% if currentSite.handle == "default" %}
                 {% set serchUrl = "/" %}
             {% else %}
                 {% set serchUrl = "/en" %}
             {% endif %}
 
-            <form action="{{ url(serchUrl) }}" class="mb-5 flex items-center justify-center">
-                <input type="search" name="q" aria-label="Søk" placeholder="{{ 'Search'|t }}" value="{{ craft.app.request.getParam('q')|length ? craft.app.request.getParam('q') }}"
-                    class="w-full rounded-l-[3px] border-2 border-r-0 border-black px-2.5 py-1.5 text-base leading-5 shadow-[0_0_5px_rgba(0,0,0,0.15)] focus-visible:outline-none">
-                <button type="submit" class="cursor-pointer rounded-r-[3px] border-2 border-black bg-black px-2.5 py-1.5 text-base leading-5 text-white shadow-[0_0_5px_rgba(0,0,0,0.15)] focus-visible:outline-none">Go</button>
+            <form action="{{ url(serchUrl) }}" role="search" class="flex items-center">
+                <input type="search" name="q" aria-label="{{ 'Search'|t }}" placeholder="{{ 'Search'|t }}" value="{{ craft.app.request.getParam('q')|length ? craft.app.request.getParam('q') }}"
+                    class="box-border h-10 min-w-0 flex-1 rounded-l-[0.25rem] border border-r-0 border-white bg-white px-3 text-sm text-neutral-900 placeholder:text-neutral-500 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-neutral-400">
+                <button type="submit" aria-label="{{ 'Search'|t }}" class="box-border flex h-10 cursor-pointer items-center justify-center rounded-r-[0.25rem] border border-success bg-success px-3 text-white hover:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                    <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                    </svg>
+                </button>
             </form>
-        </div>
-        {% if entry is defined %}
-            {% if entry.contentBlocks or entry.lessonBlocks %}
-                {% if entry.contentBlocks and entry.contentBlocks|length %}
-                    {% set contentBlocks = entry.contentBlocks %}
-                {% endif %}
-                {% if entry.lessonBlocks and entry.lessonBlocks|length %}
-                    {% set contentBlocks = entry.lessonBlocks.all() %}
-                {% endif %}
 
-                {% if contentBlocks is defined %}
-                    <div class="md:hidden">
-                        <nav>
-                            <ul class="flex flex-col border-b-3 border-black pb-2.5 text-right">
-                                <li class="flex justify-end">
-                                    <h3 class="m-0 pr-2 text-right font-display text-[22px] font-normal text-white">{{ 'Content'|t }}:</h3>
-                                </li>
-                                <li class="flex justify-end">
-                                    <a href="#" data-chapter-button-menu="0" class="active block py-[3px] pl-5 pr-2 text-[20px] text-white no-underline [&.active]:rounded-[5px] [&.active]:bg-[#2d2d2d]">Intro</a>
+            {% set menuItems = globals.menuLink.all() %}
+            <nav>
+                <ul class="m-0 flex list-none flex-col gap-1 p-0">
+                    {% for menuItem in menuItems %}
+                        {% set link = menuItem.linkEntry.one() %}
+                        {# A menu link may have no entry on this site #}
+                        {% if link %}
+                            {% set current = entry is defined and entry and entry.id == link.id %}
+                            <li><a href="{{ link.getUrl() }}" class="flex items-center rounded-[0.25rem] px-3 py-2 text-sm font-medium text-neutral-200 no-underline hover:bg-white/10 hover:text-white {{ current ? 'bg-white/15 text-white' }}" {{ current ? 'aria-current="page"' }}>{{ menuItem.linkText|length ? menuItem.linkText : link.title }}</a></li>
+                        {% endif %}
+                    {% endfor %}
+                </ul>
+            </nav>
+
+            {% if entry is defined %}
+                {% if entry.contentBlocks or entry.lessonBlocks %}
+                    {% if entry.contentBlocks and entry.contentBlocks|length %}
+                        {% set contentBlocks = entry.contentBlocks %}
+                    {% endif %}
+                    {% if entry.lessonBlocks and entry.lessonBlocks|length %}
+                        {% set contentBlocks = entry.lessonBlocks.all() %}
+                    {% endif %}
+
+                    {% if contentBlocks is defined %}
+                        {# On wider screens the article sidebar lists the chapters instead #}
+                        <nav class="md:hidden" aria-label="{{ 'Content'|t }}">
+                            <h3 class="m-0 px-3 pb-1 font-sans text-xs font-semibold uppercase tracking-wide text-neutral-400">{{ 'Content'|t }}</h3>
+                            <ul class="m-0 flex list-none flex-col gap-1 p-0">
+                                <li>
+                                    <a href="#" data-chapter-button-menu="0" class="active flex items-center rounded-[0.25rem] px-3 py-2 text-sm font-medium text-neutral-200 no-underline hover:bg-white/10 hover:text-white [&.active]:bg-white/15 [&.active]:text-white [&_p]:m-0">Intro</a>
                                 </li>
                                 {% set chapterNr = 0 %}
                                 {% for block in contentBlocks %}
                                     {% if block.type == "chapter" %}
                                         {% set chapterNr = chapterNr + 1 %}
-                                        <li class="flex justify-end">
-                                            <a href="#ch_{{chapterNr}}" data-chapter-button-menu="{{chapterNr}}" class="block py-[3px] pl-5 pr-2 text-[20px] text-white no-underline [&.active]:rounded-[5px] [&.active]:bg-[#2d2d2d]">{{ block.headline }}</a>
+                                        <li>
+                                            <a href="#ch_{{chapterNr}}" data-chapter-button-menu="{{chapterNr}}" class="flex items-center rounded-[0.25rem] px-3 py-2 text-sm font-medium text-neutral-200 no-underline hover:bg-white/10 hover:text-white [&.active]:bg-white/15 [&.active]:text-white [&_p]:m-0">{{ block.headline }}</a>
                                         </li>
                                     {% endif %}
                                 {% endfor %}
                             </ul>
                         </nav>
-                    </div>
+                    {% endif %}
                 {% endif %}
             {% endif %}
-        {% endif %}
-        <div class="pr-2.5">
-            <nav>
-                <ul class="m-0 flex justify-end p-0">
-                    {% for site in craft.app.sites.getAllSites() %}
-                        {% if site.handle == "default" %}
-                            {% set siteName = "Norsk" %}
-                            {% set flag = "bg-flag-no" %}
-                        {% else %}
-                            {% set siteName = "English" %}
-                            {% set flag = "bg-flag-uk" %}
-                        {% endif %}
-                        <li class="ml-2.5 inline-block">
-                            {% if site.id != currentSite.id %}
-                                <a href="{{ site.getBaseUrl() }}" class="block h-[30px] w-[45px] bg-cover bg-center bg-no-repeat {{ flag }}" aria-label="{{ siteName }}"></a>
-                            {% else %}
-                                <span class="block h-[30px] w-[45px] bg-cover bg-center bg-no-repeat {{ flag }}"></span>
-                            {% endif %}
-                        </li>
-                    {% endfor %}
-                </ul>
-            </nav>
         </div>
-        <div class="mt-2.5 pr-2.5 text-right">
-            {% set menuItems = globals.menuLink.all() %}
-            <nav>
-                <ul class="m-0 mt-2.5 flex flex-col p-0">
-                    {% for menuItem in menuItems %}
-                        {% set link = menuItem.linkEntry.one() %}
-                        {# A menu link may have no entry on this site #}
-                        {% if link %}
-                            <li><a href="{{link.getUrl()}}" class="block text-[20px] font-normal text-white no-underline hover:underline">{{menuItem.linkText|length ? menuItem.linkText : link.title }}</a></li>
-                        {% endif %}
-                    {% endfor %}
-                </ul>
-            </nav>
-        </div>
-    </div>
+    </aside>
 </header>
 {% endcache %}

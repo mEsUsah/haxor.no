@@ -12,8 +12,9 @@ vi.mock('chart.js', () => {
 // Bare page from templates/layout/default.twig + partials/header.twig, with no components.
 const layout = `
     <header data-header class="active">
-        <button class="hamburger" type="button" data-menu-button data-button-accordian="hamburger-menu"></button>
-        <div data-site-menu data-target-accordian="hamburger-menu"></div>
+        <button type="button" data-menu-button aria-expanded="false"></button>
+        <div data-menu-backdrop></div>
+        <aside data-site-menu></aside>
     </header>
     <main></main>
     <div data-modal-shadow class="modal__shadow"></div>
@@ -28,7 +29,7 @@ describe('site.js (real components)', () => {
         await expect(import('../../resources/js/site.js')).resolves.toBeDefined();
 
         expect(axios.get).not.toHaveBeenCalled();
-        // The header's hamburger is wired up through both menu.js and accordian.js.
+        // The header's menu button opens the menu (menu.js).
         const button = document.querySelector('[data-menu-button]');
         button.click();
         expect(button.classList.contains('is-active')).toBe(true);

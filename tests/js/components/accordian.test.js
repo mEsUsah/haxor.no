@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { importFresh, click } from '../helpers.js';
 
-// Mirrors templates/components/parts/_course.twig (and the hamburger in partials/header.twig).
+// Mirrors templates/components/parts/_course.twig.
 const markup = `
     <div class="courseList__item">
         <div class="courseList__item--expanded" data-target-accordian="1-0">Review one</div>

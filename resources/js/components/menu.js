@@ -1,37 +1,68 @@
-export default {
-	init() {
-        let lastScrollTop = 0;
-        let hamburgerButton = document.querySelector("[data-menu-button]");
-        let sidebar = document.querySelector("[data-article-sidebar]");
-        const header = document.querySelector("[data-header]");
-        const menu = document.querySelector("[data-menu-content]");
+// The header's height (templates/partials/header.twig). Within it the header
+// always shows, since hiding it would only uncover the top of the page.
+const HEADER = 71;
 
-        window.addEventListener("scroll", function(){ // or window.addEventListener("scroll"....
-            //let activeMenu = this._hamburger.classList.contains("is-active");
-            let hamburgerButtonActive = hamburgerButton.classList.contains("is-active");
+// Small scroll reversals, like a trackpad settling, are not a change of direction.
+const JITTER = 8;
 
-            let st = window.pageYOffset || document.documentElement.scrollTop; // Credits: "https://github.com/qeremy/so/blob/master/so.dom.js#L426"
-            if (!hamburgerButtonActive && window.pageYOffset > 100 && st > lastScrollTop){
-                // downscroll code
-                header.classList.remove("active")
-                if(sidebar){
-                    sidebar.classList.remove("menuOpen");
-                }
-            } else {
-                // upscroll code
-                header.classList.add("active");
-                if(sidebar){
-                    sidebar.classList.add("menuOpen");
-                }
-            }
-            lastScrollTop = st <= 0 ? 0 : st; // For Mobile or negative scrolling
-        }, false);
-
-
-        if(hamburgerButton && menu){
-            hamburgerButton.addEventListener("click", () => {
-                hamburgerButton.classList.toggle("is-active");
-            })
-        }
-    }
+function elements() {
+    return {
+        button: document.querySelector("[data-menu-button]"),
+        menu: document.querySelector("[data-site-menu]"),
+        backdrop: document.querySelector("[data-menu-backdrop]"),
+    };
 }
+
+function isOpen() {
+    return elements().button?.classList.contains("is-active") ?? false;
+}
+
+function setOpen(open) {
+    const { button, menu, backdrop } = elements();
+
+    [button, menu, backdrop].forEach((element) => element?.classList.toggle("is-active", open));
+    button?.setAttribute("aria-expanded", String(open));
+}
+
+export default {
+    init() {
+        const header = document.querySelector("[data-header]");
+        const sidebar = document.querySelector("[data-article-sidebar]");
+        const { button, backdrop } = elements();
+
+        if (!header) {
+            return;
+        }
+
+        let last = 0;
+
+        window.addEventListener("scroll", () => {
+            const top = Math.max(window.pageYOffset || document.documentElement.scrollTop, 0);
+
+            if (Math.abs(top - last) < JITTER) {
+                return;
+            }
+
+            // The header stays while the menu hangs from it.
+            const show = isOpen() || top < HEADER || top < last;
+            last = top;
+
+            header.classList.toggle("active", show);
+            sidebar?.classList.toggle("menuOpen", show);
+        }, { passive: true });
+
+        button?.addEventListener("click", () => setOpen(!isOpen()));
+        backdrop?.addEventListener("click", () => setOpen(false));
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && isOpen()) {
+                setOpen(false);
+                elements().button?.focus();
+            }
+        });
+    },
+
+    close() {
+        setOpen(false);
+    },
+};

@@ -1,3 +1,5 @@
+import menu from "./menu";
+
 export default {
     init(){
         let chapterTargets = document.querySelectorAll("[data-chapter-target]");
@@ -24,14 +26,8 @@ export default {
                 }
             });
         });
-        let siteMenu = document.querySelector("[data-site-menu]");
-        let siteHamburgerButton = document.querySelector("[data-menu-button]");
         chapterButtonsMenu.forEach(button => {
-            button.addEventListener("click", () => {
-                siteMenu.classList.remove("is-active");
-                siteMenu.style = "max-height:0";
-                siteHamburgerButton.classList.remove("is-active");
-            });
+            button.addEventListener("click", () => menu.close());
         })
     }
 }
