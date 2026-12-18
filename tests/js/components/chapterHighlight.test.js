@@ -31,39 +31,78 @@ function placeChapters(tops) {
 }
 
 const activeSidebar = () => [...document.querySelectorAll('[data-chapter-button].active')].map((a) => a.dataset.chapterButton);
+const activeMenu = () => [...document.querySelectorAll('[data-chapter-button-menu].active')].map((a) => a.dataset.chapterButtonMenu);
+
+// Scroll events are handled on the next animation frame.
+async function scroll() {
+    window.dispatchEvent(new Event('scroll'));
+    await new Promise((r) => requestAnimationFrame(r));
+}
 
 describe('chapterHighlight', () => {
-    it('highlights the chapter in the top third of the viewport', async () => {
+    it('highlights the chapter in the top third of the viewport in the sidebar and the menu', async () => {
         (await load()).init();
         window.innerHeight = 900;
         placeChapters({ 1: 100, 2: 800 });
 
-        window.dispatchEvent(new Event('scroll'));
+        await scroll();
 
         expect(activeSidebar()).toEqual(['1']);
-        // All menu chapter links are cleared (the menu one is intentionally not re-activated).
-        expect(document.querySelectorAll('[data-chapter-button-menu].active')).toHaveLength(0);
+        expect(activeMenu()).toEqual(['1']);
     });
 
     it('moves the highlight as the next chapter scrolls into the top third', async () => {
         (await load()).init();
         window.innerHeight = 900;
         placeChapters({ 1: 100, 2: 800 });
-        window.dispatchEvent(new Event('scroll'));
+        await scroll();
 
         placeChapters({ 1: -400, 2: 250 });
-        window.dispatchEvent(new Event('scroll'));
+        await scroll();
 
         expect(activeSidebar()).toEqual(['2']);
+        expect(activeMenu()).toEqual(['2']);
     });
 
-    it('leaves the current highlight when no chapter is in the top third', async () => {
+    it('keeps the chapter being read highlighted when its heading has scrolled out of view', async () => {
         (await load()).init();
         window.innerHeight = 900;
         placeChapters({ 1: -50, 2: 600 });
-        window.dispatchEvent(new Event('scroll'));
+        await scroll();
+
+        expect(activeSidebar()).toEqual(['1']);
+        expect(activeMenu()).toEqual(['1']);
+    });
+
+    it('catches up when scrolling skips past several chapters at once', async () => {
+        (await load()).init();
+        window.innerHeight = 900;
+        placeChapters({ 1: -3000, 2: -1500 });
+        await scroll();
+
+        expect(activeMenu()).toEqual(['2']);
+    });
+
+    it('highlights the intro again when scrolled back above the first chapter', async () => {
+        (await load()).init();
+        window.innerHeight = 900;
+        placeChapters({ 1: 100, 2: 800 });
+        await scroll();
+
+        placeChapters({ 1: 700, 2: 1400 });
+        await scroll();
 
         expect(activeSidebar()).toEqual(['0']);
+        expect(activeMenu()).toEqual(['0']);
+    });
+
+    it('highlights the current chapter on load, e.g. when opened at #ch_2', async () => {
+        window.innerHeight = 900;
+        placeChapters({ 1: -800, 2: 0 });
+        (await load()).init();
+
+        expect(activeSidebar()).toEqual(['2']);
+        expect(activeMenu()).toEqual(['2']);
     });
 
     it('closes the site menu when a chapter is picked from it', async () => {
@@ -79,6 +118,6 @@ describe('chapterHighlight', () => {
     it('is a no-op on pages without chapters', async () => {
         const chapterHighlight = await load('<main></main>');
         expect(() => chapterHighlight.init()).not.toThrow();
-        expect(() => window.dispatchEvent(new Event('scroll'))).not.toThrow();
+        await expect(scroll()).resolves.not.toThrow();
     });
 });
