@@ -28,5 +28,8 @@ return [
     'Go to my linkedin account'             => 'Besøk min linkedin profil',
     'Go to my github account'               => 'Besøk min github profil',
     'Icons by'                              => 'Ikoner fra',
-    'and'                                   => 'og'
+    'and'                                   => 'og',
+    'Signed in as'                          => 'Innlogget som',
+    'Dashboard'                             => 'Dashbord',
+    'Edit entry'                            => 'Rediger innlegg'
 ];

@@ -49,13 +49,14 @@ something that belongs to the page. A raw colour does not change in dark mode.
 | `subtle` | `#f3f4f6` | `#26292a` | Dividers and soft status backgrounds in the quizzes. |
 
 `text-white` is fine on a background that is a fixed colour in both modes:
-`bar`, `cta`, `pill`, `score`, `code`, status colours and article tiles.
+`bar`, `cta`, `haxor-red`, `pill`, `score`, `code`, status colours and article tiles.
 
 ### Actions
 
 | Token | Light | Dark | Use for |
 |---|---|---|---|
 | `cta` | `#ea5252` | `#ea5252` | The red "open / read more" labels and their round plus buttons, profile links, your own row on the scoreboard. |
+| `haxor-red` | `#ea5252` | `#ea5252` | The admin bar at the top of the header for users signed in to Craft (`partials/adminBar.twig`). Always with white text. |
 | `pill` | `#989898` | `#5c605e` | Link "pills" in CMS text, the links to the course and book overviews. Always with white text. |
 | `score` | `rgb(73 73 167)` | `rgb(73 73 167)` | Score and streak badges in the portfolio quizzes. |
 

@@ -1,7 +1,11 @@
+{# "active" is toggled by menu.js: the header slides up out of view when scrolling down.
+   Its height is 71px, plus --admin-bar when the admin bar shows (layout/default.twig). #}
+<header data-header class="active fixed inset-x-0 top-[calc(-71px_-_var(--admin-bar))] z-9 transition-[top] duration-200 ease-out motion-reduce:transition-none [&.active]:top-0">
+    {# Outside the cache: it depends on who is signed in #}
+    {% if showAdminBar ?? false %}
+        {% include "partials/adminBar" %}
+    {% endif %}
 {% cache %}
-{# "active" is toggled by menu.js: the header hides when scrolling down. #}
-{# "active" is toggled by menu.js: the header slides up out of view when scrolling down. #}
-<header data-header class="active fixed inset-x-0 -top-[71px] z-9 transition-[top] duration-200 ease-out motion-reduce:transition-none [&.active]:top-0">
     <div class="flex h-[71px] items-center justify-between bg-bar">
         <a href="/" class="ml-[5px] flex flex-row items-center no-underline" aria-label="Go to frontpage">
             <div class="mr-[5px] h-[62.5px] w-[37.5px] bg-[url(/resources/svg/haxor-logo-only-white.svg)] bg-[position:0_16.5px] bg-no-repeat"></div>
@@ -22,11 +26,11 @@
     </div>
 
     {# Closes the menu when clicked; shown with the menu by menu.js #}
-    <div data-menu-backdrop class="fixed inset-x-0 bottom-0 top-[71px] hidden bg-black/50 [&.is-active]:block" aria-hidden="true"></div>
+    <div data-menu-backdrop class="fixed inset-x-0 bottom-0 top-[calc(71px_+_var(--admin-bar))] hidden bg-black/50 [&.is-active]:block" aria-hidden="true"></div>
 
     {# The menu slides in from the right below the header; "is-active" while open #}
     <aside id="site-menu" data-site-menu
-        class="invisible fixed bottom-0 right-0 top-[71px] box-border flex w-72 max-w-full max-sm:w-full max-sm:border-l-0 translate-x-full flex-col gap-6 overflow-y-auto border-l border-menu-line bg-menu p-4 text-menu-ink transition-[translate,visibility] duration-200 ease-out motion-reduce:transition-none [&.is-active]:visible [&.is-active]:translate-x-0">
+        class="invisible fixed bottom-0 right-0 top-[calc(71px_+_var(--admin-bar))] box-border flex w-72 max-w-full max-sm:w-full max-sm:border-l-0 translate-x-full flex-col gap-6 overflow-y-auto border-l border-menu-line bg-menu p-4 text-menu-ink transition-[translate,visibility] duration-200 ease-out motion-reduce:transition-none [&.is-active]:visible [&.is-active]:translate-x-0">
 <div class="flex flex-col gap-6">
             {% if currentSite.handle == "default" %}
                 {% set serchUrl = "/" %}
@@ -104,5 +108,5 @@
             </span>
         </button>
     </aside>
-</header>
 {% endcache %}
+</header>

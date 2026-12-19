@@ -2,6 +2,8 @@
 {% set cashebuster = "2.9.2" %}
 {% set devMode = craft.app.config.general.devMode %}
 {% set livePreview = craft.app.request.isPreview %}
+{# The red admin bar at the top of the header (partials/adminBar.twig), for users who can open the control panel #}
+{% set showAdminBar = currentUser and currentUser.can('accessCp') and not livePreview %}
 {% set gtmId = 'GTM-5WM4TRN' %}
 
 <html lang="{{currentSite.language }}" class="scroll-smooth">
@@ -20,7 +22,7 @@
         <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500&family=Raleway:wght@200;300;700&display=swap" rel="stylesheet">
     </head >
 
-    <body data-site-language="{{ currentSite.language }}" class="relative m-0 bg-page p-0 font-sans text-ink">
+    <body data-site-language="{{ currentSite.language }}" class="relative m-0 bg-page p-0 font-sans text-ink {{ showAdminBar ? '[--admin-bar:2rem] pt-(--admin-bar)' }}">
         {% include "partials/analyticsHead" with {
             devMode: devMode,
             livePreview: livePreview,

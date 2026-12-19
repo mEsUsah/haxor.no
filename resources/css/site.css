@@ -83,6 +83,7 @@
 
     /* Actions */
     --color-cta: #ea5252;                                /* red "read more / open" labels */
+    --color-haxor-red: #ea5252;                          /* admin bar for signed-in Craft users */
     --color-pill: light-dark(#989898, #5c605e);          /* link pills in CMS text */
     --color-score: rgb(73, 73, 167);                     /* score badges in the portfolio quizzes */
 
@@ -118,6 +119,8 @@
 @layer base {
     :root {
         color-scheme: light dark;
+        /* Height of the admin bar above the header: set to 2rem on <body> when it shows (layout/default.twig) */
+        --admin-bar: 0px;
     }
     :root[data-theme="light"] {
         color-scheme: light;

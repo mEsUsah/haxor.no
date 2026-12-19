@@ -1,5 +1,4 @@
-// The header's height (templates/partials/header.twig). Within it the header
-// always shows, since hiding it would only uncover the top of the page.
+// The header's height without the admin bar (templates/partials/header.twig).
 const HEADER = 71;
 
 // Small scroll reversals, like a trackpad settling, are not a change of direction.
@@ -32,7 +31,7 @@ function setOpen(open: boolean): void {
 
 export default {
     init(): void {
-        const header = document.querySelector("[data-header]");
+        const header = document.querySelector<HTMLElement>("[data-header]");
         const sidebar = document.querySelector("[data-article-sidebar]");
         const { button, backdrop } = elements();
 
@@ -49,8 +48,10 @@ export default {
                 return;
             }
 
-            // The header stays while the menu hangs from it.
-            const show = isOpen() || top < HEADER || top < last;
+            // The header stays while the menu hangs from it. Within its own height
+            // (taller with the admin bar) it always shows, since hiding it would
+            // only uncover the top of the page.
+            const show = isOpen() || top < Math.max(HEADER, header.offsetHeight) || top < last;
             last = top;
 
             header.classList.toggle("active", show);

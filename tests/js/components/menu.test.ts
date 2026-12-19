@@ -99,6 +99,13 @@ describe('menu', () => {
         expect($('[data-header]').classList.contains('active')).toBe(true);
     });
 
+    it('keeps a header with the admin bar visible within its taller height', async () => {
+        (await load(header)).init();
+        Object.defineProperty($('[data-header]'), 'offsetHeight', { configurable: true, value: 103 });
+        scrollTo(90);
+        expect($('[data-header]').classList.contains('active')).toBe(true);
+    });
+
     it('keeps the header visible while the menu is open, even when scrolling down', async () => {
         (await load(header)).init();
         click($('[data-menu-button]'));

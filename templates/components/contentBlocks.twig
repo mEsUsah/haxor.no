@@ -22,7 +22,7 @@
     {% set sidebarLinkClasses = "block w-fit py-[3px] pl-2 pr-5 text-ink no-underline hover:text-shadow-[0_0_1px_currentColor] [&.active]:rounded-[5px] [&.active]:bg-code [&.active]:font-normal [&.active]:text-white [&_p]:m-0" %}
     <div class="flex h-fit max-w-[1250px] items-start justify-between">
         {# "menuOpen" is toggled by menu.js while the header is visible #}
-        <div data-article-sidebar class="sticky top-[50px] transition-all duration-250 max-md:hidden [&.menuOpen]:top-[121px] {{ entry.sectionId == 10 ? "ml-3" }}">
+        <div data-article-sidebar class="sticky top-[50px] transition-all duration-250 max-md:hidden [&.menuOpen]:top-[calc(121px_+_var(--admin-bar))] {{ entry.sectionId == 10 ? "ml-3" }}">
             <h3 class="m-0 pl-2 font-display text-[22px] font-normal">{{ 'Content'|t }}:</h3>
             <a href="#" data-chapter-button="0" class="active {{ sidebarLinkClasses }}">{{ firstChapter }}</a>
             {% set chapterNr = 0 %}
