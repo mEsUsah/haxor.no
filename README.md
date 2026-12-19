@@ -28,6 +28,21 @@ ddev npm run dev
 ddev craft install
 ```
 
+## Database
+The site runs on PostgreSQL: version 18 in production, and locally in DDEV (`.ddev/config.yaml`),
+on host `db`, port `5432`, with database, user and password `db`. `config/db.php` reads the
+connection from `DB_DSN`, as in `.env.example`:
+
+```bash
+DB_DSN="pgsql:host=db;port=5432;dbname=db"
+DB_SCHEMA="public"
+```
+
+To work on a copy of the real content, import a plain-text dump made with `pg_dump`:
+```bash
+ddev import-db --file=dump.sql
+```
+
 ## Styleguide
 Colours, dark mode, typography and layout tokens are documented in [docs/styleguide.md](docs/styleguide.md).
 
@@ -63,7 +78,7 @@ behind proxies/firewalls that restrict loopback requests, so it's disabled there
 ```ini
 [Unit]
 Description=Craft CMS queue listener for www.haxor.no
-After=network.target mysql.service
+After=network.target postgresql.service
 
 [Service]
 User=haxorwww
