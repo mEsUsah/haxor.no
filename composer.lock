@@ -3176,16 +3176,16 @@
         },
         {
             "name": "mesusah/craft-text2mathml",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mEsUsah/craft-text2mathml.git",
-                "reference": "890c065daf68f5b551780cdbb1d5a6d0d770ebe1"
+                "reference": "83df88e62728eb2341e70050d44c8c1b069ab14b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mEsUsah/craft-text2mathml/zipball/890c065daf68f5b551780cdbb1d5a6d0d770ebe1",
-                "reference": "890c065daf68f5b551780cdbb1d5a6d0d770ebe1",
+                "url": "https://api.github.com/repos/mEsUsah/craft-text2mathml/zipball/83df88e62728eb2341e70050d44c8c1b069ab14b",
+                "reference": "83df88e62728eb2341e70050d44c8c1b069ab14b",
                 "shasum": ""
             },
             "require": {
@@ -3218,8 +3218,7 @@
                 "rss": "https://github.com/mesusah/craft-text2mathml/releases.atom",
                 "source": "https://github.com/mesusah/craft-text2mathml"
             },
-            "time": "2026-06-03T19:22:31+00:00",
-            "published-time": "2026-06-03T19:24:52+00:00"
+            "time": "2026-12-19T14:16:56+00:00"
         },
         {
             "name": "mikehaertl/php-shellcommand",
