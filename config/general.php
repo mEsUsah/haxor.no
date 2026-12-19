@@ -58,5 +58,9 @@ return [
 	// requests — run a persistent worker (systemd `queue/listen` or a cron `queue/run`)
 	// instead.
 	'runQueueAutomatically' => false,
+	// Nginx talks to PHP-FPM directly, with no proxy or CDN in front. Craft's
+	// default (['any']) trusts X-Forwarded-For from every client, which would
+	// let attackers fake the IP that fail2ban sees (see modules/authlog).
+	'trustedHosts' => ['127.0.0.1', '::1'],
     ],
 ];
