@@ -6,7 +6,6 @@
 npm-debug.log
 *.sql
 *.sql.gz
-plugins/tryhackme
 .phpunit.cache
 
 # Vite build files (built on deploy)

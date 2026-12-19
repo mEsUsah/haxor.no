@@ -23,7 +23,6 @@
     "require": {
         "craftcms/cms": "^5.11.5.1",
         "vlucas/phpdotenv": "^5",
-        "mesusah/craft-tryhackme": "dev-master",
         "mesusah/craft-text2mathml": "^1.0.0",
         "mesusah/craft-ai-search": "dev-master",
         "craftcms/ckeditor": "^5.9.0",

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4933e06721f2ebd84c4d58b3e0b41fb9",
+    "content-hash": "800b14c63cec2d080204f1cd2af9b90c",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -3220,61 +3220,6 @@
             },
             "time": "2026-06-03T19:22:31+00:00",
             "published-time": "2026-06-03T19:24:52+00:00"
-        },
-        {
-            "name": "mesusah/craft-tryhackme",
-            "version": "dev-master",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/mEsUsah/craft-tryhackme.git",
-                "reference": "190771bdb98d25511f96e8cfb0d0c1562891bc1d"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/mEsUsah/craft-tryhackme/zipball/190771bdb98d25511f96e8cfb0d0c1562891bc1d",
-                "reference": "190771bdb98d25511f96e8cfb0d0c1562891bc1d",
-                "shasum": ""
-            },
-            "require": {
-                "craftcms/cms": "^5.0.0",
-                "php": ">=8.0.2"
-            },
-            "require-dev": {
-                "craftcms/ecs": "dev-main",
-                "craftcms/phpstan": "dev-main"
-            },
-            "default-branch": true,
-            "type": "craft-plugin",
-            "extra": {
-                "name": "TryHackMe",
-                "class": "mesusah\\crafttryhackme\\TryHackMe",
-                "handle": "tryhackme",
-                "developer": "mEsUsah",
-                "developerUrl": "https://www.haxor.no",
-                "documentationUrl": "https://github.com/mEsUsah/craft-tryhackme"
-            },
-            "autoload": {
-                "psr-4": {
-                    "mesusah\\crafttryhackme\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "mit"
-            ],
-            "authors": [
-                {
-                    "name": "mEsUsah",
-                    "homepage": "https://www.haxor.no"
-                }
-            ],
-            "description": "TryHackMe ranking and score tracker for Craft CMS",
-            "support": {
-                "issues": "https://github.com/mEsUsah/craft-tryhackme/issues",
-                "source": "https://github.com/mEsUsah/craft-tryhackme/tree/master"
-            },
-            "time": "2026-08-05T20:15:39+00:00",
-            "published-time": "2026-08-05T20:15:45+00:00"
         },
         {
             "name": "mikehaertl/php-shellcommand",
@@ -11434,8 +11379,7 @@
     "aliases": [],
     "minimum-stability": "dev",
     "stability-flags": {
-        "mesusah/craft-ai-search": 20,
-        "mesusah/craft-tryhackme": 20
+        "mesusah/craft-ai-search": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,

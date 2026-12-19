@@ -211,9 +211,8 @@ These stay the same in both modes on purpose, and are written as raw values:
 - **The header bar** is black in both modes (`bar`), with white icons.
 - **Overlays and shadows:** `bg-black/50` behind modals and the menu, black text
   shadows on text over photos, `rgba(0,0,0,0.15)` box shadows.
-- **Brand colours:** the TryHackMe gold circles (`#f9d641 → #f8bc36`) and avatar
-  background (`#212c42`), and the purple gradient (`#667eea → #764ba2`) in the
-  Q-code and phonetic alphabet quizzes.
+- **Brand colours:** the TryHackMe avatar background (`#212c42`), and the purple
+  gradient (`#667eea → #764ba2`) in the Q-code and phonetic alphabet quizzes.
 - **Self-contained status boxes** in the quizzes: pale green, red and yellow
   backgrounds with their own dark text (`#d1fae5`/`#065f46`,
   `#fee2e2`/`#991b1b`, `#fef3c7`/`#92400e`). They read well on both themes.

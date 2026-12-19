@@ -57,11 +57,6 @@ settings:
       __assoc__:
         -
           - uid
-          - ea9728b1-b326-481a-810f-1735e2b682cc # TryHackMe
-    -
-      __assoc__:
-        -
-          - uid
           - 34ae23a4-8987-424f-a7af-fc651ee1f28c # HackerRank
     -
       __assoc__:
